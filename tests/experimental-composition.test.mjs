@@ -70,3 +70,18 @@ test('enlarged orchard studies reproduce authored ancestry, ramp lineage, exact 
  for(const frame of record.frames){run.runTo(frame.tick);const rec=run.receipt();assert.equal(rec.rgbaHash,frame.rgbaHash);assert.equal(rec.stateHash,frame.stateHash);assert.deepEqual(decodeRGB(await read(dir+frame.name),r.width,r.height),run.pixels());}
  run.runTo(r.ticks);const rec=run.receipt();assert.deepEqual(rec,await json(dir+'receipt.json'));assert.equal(rec.rgbaHash,record.rgbaHash);assert.deepEqual(decodeRGB(await read(dir+'render.png'),r.width,r.height),run.pixels());assert.equal(rec.recipeHash,record.recipeHash);assert.equal(rec.stateHash,record.stateHash);}
 });
+
+test('exact optimized FNV-1a agrees with independent bigint oracle',()=>{
+ const reference=bytes=>{let h=0xcbf29ce484222325n;for(const b of bytes)h=BigInt.asUintN(64,(h^BigInt(b))*0x100000001b3n);return h.toString(16).padStart(16,'0');};
+ for(const n of [0,1,2,255,256,65536,262144]){const a=Uint8Array.from({length:n},(_,i)=>(i*197+i*i*17)&255);assert.equal(E.hash(a),reference(a));}
+});
+test('versioned ellipse and RGB automation preserve v1, change pixels, and replay exactly',()=>{
+ const p=originals()[0],originalHash=E.recipeHash(p),base=E.upgrade(p);assert.equal(base.version,E.VERSION2);assert.equal(base.lineage.parent,originalHash);assert.equal(E.recipeHash(p),originalHash);
+ const ellipse=E.normalize({...base,fields:base.fields.map((f,i)=>({...f,maskShape:i===1?'ellipse':'rect',mask:i===1?[60,25,260,220]:f.mask}))});
+ assert.notEqual(E.create(ellipse).runTo(240).receipt().rgbaHash,E.create(base).runTo(240).receipt().rgbaHash);
+ const ramp=E.compileRamp(ellipse,{type:'palette-r',target:0,start:10,end:70,stride:1,value:230});
+ assert.equal(ramp.commands.filter(c=>c.type==='palette-r').length,61);assert.equal(ramp.commands.find(c=>c.tick===70&&c.type==='palette-r').value,230);
+ const r=E.compileRamp(ramp,{type:'palette-b',target:1,start:90,end:140,stride:2,value:205});
+ const rec=E.create(r).runTo(240).receipt();assert.equal(rec.version,E.VERSION2);assert.equal(rec.rgbaHash,'b8e45cd1f3376ff1');assert.equal(rec.stateHash,'eb2590d8cacfb181');assert.deepEqual(rec,E.create(E.parse(JSON.stringify(r))).runTo(240).receipt());assert.notEqual(rec.rgbaHash,E.create(ellipse).runTo(240).receipt().rgbaHash);
+ assert.throws(()=>E.normalize({...p,fields:ellipse.fields}));assert.throws(()=>E.compileRamp(p,{type:'palette-r',target:0,start:10,end:70,stride:1,value:230}));assert.throws(()=>E.recombine(p,r,7));
+});

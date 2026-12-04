@@ -9,6 +9,7 @@ on:
       - 'composition-evaluator.html'
       - 'workshop.html'
       - 'scripts/*composition*.mjs'
+      - 'scripts/package-composition-evaluator.py'
       - 'scripts/experimental-png.mjs'
       - 'tests/experimental-composition.test.mjs'
       - '.github/workflows/composition-experimental.yml'
@@ -28,6 +29,8 @@ jobs:
         run: |
           node scripts/build-composition-evaluator.mjs composition-rebuilt.html
           cmp composition-evaluator.html composition-rebuilt.html
+      - name: Build and extract portable owner archive
+        run: python3 scripts/package-composition-evaluator.py composition-owner.zip composition-extracted
       - name: Comparative capacity profiling
         run: node scripts/benchmark-composition.mjs > composition-benchmark.json
       - name: Generate extended temporal frame sequences
@@ -37,6 +40,7 @@ jobs:
           name: composition-portable-evidence
           path: |
             composition-evaluator.html
+            composition-owner.zip
             composition-benchmark.json
             composition-sequences
           retention-days: 14
@@ -68,7 +72,8 @@ jobs:
           exit 1
       - name: Exercise portable file and actual served workshop
         run: |
-          node scripts/composition-browser-smoke.mjs ${{ matrix.browser }} offline
+          python3 scripts/package-composition-evaluator.py composition-owner.zip composition-extracted
+          FIELDWEAVER_COMPOSITION_EVALUATOR=composition-extracted/composition-evaluator.html node scripts/composition-browser-smoke.mjs ${{ matrix.browser }} offline
           node scripts/composition-browser-smoke.mjs ${{ matrix.browser }} served
       - uses: actions/upload-artifact@v4
         if: always()
@@ -77,4 +82,22 @@ jobs:
           path: |
             composition-browser-evidence
             composition-server.log
+          retention-days: 14
+  historical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch immutable donor objects without checking out or executing donor code
+        run: |
+          git fetch --no-tags --depth=1 origin c6f5ecc0995071c45ae90a00d53ee23dc53b6641 23cd907ddf260baf5420b611fe8359d590fcd9dc 25e6de1906e3e5a4ee66345b8210028b47185507
+      - name: Reproduce canonical donor pixels, provenance and 18 mutation lineages
+        run: node scripts/qualify-historical-composition.mjs > composition-historical.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: composition-historical-evidence
+          path: composition-historical.json
           retention-days: 14

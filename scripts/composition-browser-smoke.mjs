@@ -29,7 +29,7 @@ try{
  };
  const completeDownload=async(name,validate)=>{const path=resolve(downloadDir,name);const bytes=await wait(async()=>{const b=await readFile(path);return validate(b)?b:null;},30000);return {path,bytes};};
  const set=(id,value)=>exec("const n=document.getElementById(arguments[0]);n.value=String(arguments[1]);n.dispatchEvent(new Event('change',{bubbles:true}));",[id,value]);
- const url=mode==='offline'?pathToFileURL(resolve('composition-evaluator.html')).href:'http://127.0.0.1:4173/workshop.html';
+ const url=mode==='offline'?pathToFileURL(resolve(process.env.FIELDWEAVER_COMPOSITION_EVALUATOR??'composition-evaluator.html')).href:'http://127.0.0.1:4173/workshop.html';
  await call('POST','/window/rect',{width:1440,height:1000,x:0,y:0});await call('POST','/url',{url});
  const initial=await wait(async()=>{let s=await snapshot();return s.ready==='ready'&&s.rgba?s:null;});
  await click('step');let stepped=await snapshot();assert.equal(stepped.tick,1);assert.notEqual(stepped.rgba,initial.rgba);
@@ -58,6 +58,11 @@ try{
  const expectedRun=E.create(saved).runTo(80);assert.equal(expectedRun.receipt().rgbaHash,final.rgba);
  const expectedPNG=Buffer.from(pngRGB(saved.width,saved.height,expectedRun.pixels()));
  await saveByKeyboard('save-render');const savedPNG=await completeDownload('fieldweaver-experimental-t80.png',bytes=>bytes.equals(expectedPNG));
+ await click('upgrade-v2');assert((await snapshot()).identity.startsWith(E.VERSION2));
+ await set('command-tick',3);await set('command-type','palette-r');await set('command-target',0);await set('command-value',220);await set('ramp-end',12);await set('ramp-stride',1);await click('add-ramp');assert((await snapshot()).status.includes('Added exact linear ramp'));
+ await set('seek',25);await click('seek-go');await wait(async()=>{const s=await snapshot();return s.tick===25&&s.status.includes('Reached tick 25');});
+ await set('command-type','field-strength');await set('command-target',0);await set('command-value',310);await click('record-live');const live=await wait(async()=>{const s=await snapshot();return s.tick===25&&s.status.includes('Reached tick 25')?s:null;});
+ await set('seek',50);await click('seek-go');const v2=await wait(async()=>{const s=await snapshot();return s.tick===50&&s.status.includes('Reached tick 50')?s:null;});assert.notEqual(live.rgba,v2.rgba);
  await writeFile(resolve(dir,'screen.png'),Buffer.from(await call('GET','/screenshot'),'base64'));
- await writeFile(resolve(dir,'evidence.json'),JSON.stringify({browser,mode,capabilities:created.capabilities,initial,sought,replay,edited,placed,pair,family,child,final,savedRecipe:savedPath,savedPNG:savedPNG.path,downloadedPNGBytes:savedPNG.bytes.length},null,2));console.log('Experimental browser workflow passed',browser,mode);
+ await writeFile(resolve(dir,'evidence.json'),JSON.stringify({browser,mode,capabilities:created.capabilities,initial,sought,replay,edited,placed,pair,family,child,final,savedRecipe:savedPath,savedPNG:savedPNG.path,downloadedPNGBytes:savedPNG.bytes.length,live,v2},null,2));console.log('Experimental browser workflow passed',browser,mode);
 }finally{if(session)try{await request('DELETE','/session/'+session);}catch{}driver.kill('SIGTERM');await writeFile(resolve(dir,'webdriver.log'),log);}

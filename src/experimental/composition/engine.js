@@ -1,5 +1,5 @@
 function experimentalEngine() {
-  const VERSION = "fw-composition-experimental-v1", Q=256;
+  const VERSION = "fw-composition-experimental-v1", VERSION2="fw-composition-experimental-v2", Q=256;
   const limits=Object.freeze({width:768,height:768,pixels:262144,ticks:720,agents:3072,work:1500000,fields:16,emitters:96,commands:128,births:120000,recipeBytes:262144});
   const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
   const div=(n,d)=>Math.trunc(n/d);
@@ -14,11 +14,13 @@ function experimentalEngine() {
   const MODES=["ink","filament","dust","shard","erase"];
   const SHAPES=["point","line","box"];
   const COMMANDS=["field-strength","field-x","field-y","emitter-x","emitter-y","emitter-rate","palette-shift","freeze"];
+  const COMMANDS2=[...COMMANDS,"palette-r","palette-g","palette-b"];
   const rgb=(a,label)=>list(a,3,3,label).map((v,i)=>int(v,0,255,label+i));
   function normalize(input){
     const r=obj(input,"recipe");
     fieldsOnly(r,["version","title","seed","width","height","ticks","capacity","background","palette","materials","fields","emitters","commands","lineage"],"recipe");
-    if(r.version!==VERSION)throw new RangeError("Unsupported experimental recipe version");
+    if(r.version!==VERSION&&r.version!==VERSION2)throw new RangeError("Unsupported experimental recipe version");
+    const v2=r.version===VERSION2;
     if(typeof r.title!=="string"||!r.title.trim()||r.title.length>100)throw new RangeError("Invalid title");
     const width=int(r.width,64,limits.width,"width"),height=int(r.height,64,limits.height,"height"),ticks=int(r.ticks,1,limits.ticks,"ticks"),capacity=int(r.capacity,1,limits.agents,"capacity");
     if(width*height>limits.pixels||capacity*ticks>limits.work)throw new RangeError("Pixel or agent-tick resource budget exceeded");
@@ -29,12 +31,13 @@ function experimentalEngine() {
       return {mode:m.mode,memory:int(m.memory,0,256,"memory"),speed:int(m.speed,32,768,"speed"),life:int(m.life,1,720,"life"),alpha:int(m.alpha,1,255,"alpha"),branch:int(m.branch,0,1000,"branch"),color:int(m.color,0,palette.length-1,"color"),width:int(m.width,1,3,"material width"),lut:list(m.lut,4,4,"behavior LUT").map(n=>int(n,0,255,"LUT"))};
     });
     const fields=list(r.fields,1,limits.fields,"fields").map(f=>{
-      obj(f,"field");fieldsOnly(f,["type","x","y","strength","radius","period","dx","dy","mask","start","end"],"field");
+      obj(f,"field");fieldsOnly(f,["type","x","y","strength","radius","period","dx","dy","mask","start","end",...(v2?["maskShape"]:[])],"field");
       if(!TYPES.includes(f.type))throw new RangeError("Unknown field type");
       const mask=list(f.mask,4,4,"mask").map((v,i)=>int(v,0,i%2?height:width,"mask"));
       if(mask[0]>=mask[2]||mask[1]>=mask[3])throw new RangeError("Empty field mask");
+      const maskShape=v2?(f.maskShape??"rect"):"rect";if(!["rect","ellipse"].includes(maskShape))throw new RangeError("Unknown field mask shape");
       const start=int(f.start,0,ticks,"field start"),end=int(f.end,start,ticks,"field end");
-      return {type:f.type,x:int(f.x,0,width-1,"field x"),y:int(f.y,0,height-1,"field y"),strength:int(f.strength,-768,768,"strength"),radius:int(f.radius,1,1024,"radius"),period:int(f.period,8,1024,"period"),dx:int(f.dx,-256,256,"dx"),dy:int(f.dy,-256,256,"dy"),mask,start,end};
+      return {type:f.type,x:int(f.x,0,width-1,"field x"),y:int(f.y,0,height-1,"field y"),strength:int(f.strength,-768,768,"strength"),radius:int(f.radius,1,1024,"radius"),period:int(f.period,8,1024,"period"),dx:int(f.dx,-256,256,"dx"),dy:int(f.dy,-256,256,"dy"),mask,start,end,...(v2?{maskShape}:{})};
     });
     const emitters=list(r.emitters,1,limits.emitters,"emitters").map(e=>{
       obj(e,"emitter");fieldsOnly(e,["shape","x","y","dx","dy","spread","vx","vy","rate","start","end","material"],"emitter");
@@ -46,10 +49,11 @@ function experimentalEngine() {
     const commands=list(r.commands,0,limits.commands,"commands").map(c=>{
       obj(c,"command");fieldsOnly(c,["id","tick","type","target","value"],"command");
       const id=int(c.id,0,65535,"command id");if(seen.has(id))throw new RangeError("Duplicate command id");seen.add(id);
-      if(!COMMANDS.includes(c.type))throw new RangeError("Unknown command type");
+      if(!(v2?COMMANDS2:COMMANDS).includes(c.type))throw new RangeError("Unknown command type");
       const isField=c.type.startsWith("field-"),isEmitter=c.type.startsWith("emitter-");
-      const target=int(c.target,0,isField?fields.length-1:isEmitter?emitters.length-1:0,"target");
-      let range=c.type.endsWith("-x")?[0,width-1]:c.type.endsWith("-y")?[0,height-1]:c.type==="field-strength"?[-768,768]:c.type==="emitter-rate"?[0,32]:c.type==="freeze"?[0,1]:[0,palette.length-1];
+      const isChannel=["palette-r","palette-g","palette-b"].includes(c.type);
+      const target=int(c.target,0,isField?fields.length-1:isEmitter?emitters.length-1:isChannel?palette.length-1:0,"target");
+      let range=c.type.endsWith("-x")?[0,width-1]:c.type.endsWith("-y")?[0,height-1]:c.type==="field-strength"?[-768,768]:c.type==="emitter-rate"?[0,32]:c.type==="freeze"?[0,1]:isChannel?[0,255]:[0,palette.length-1];
       return {id,tick:int(c.tick,0,ticks-1,"command tick"),type:c.type,target,value:int(c.value,...range,"command value")};
     }).sort((a,b)=>a.tick-b.tick||a.id-b.id);
     const worstRate=emitters.map(e=>e.rate);
@@ -61,27 +65,29 @@ function experimentalEngine() {
       if(typeof l.parent!=="string"||!/^[a-f0-9]{16}$/.test(l.parent))throw new RangeError("Invalid parent hash");
       lineage={parent:l.parent,seed:int(l.seed,0,0xffffffff,"mutation seed"),operations:list(l.operations,1,32,"operations").map(v=>{if(typeof v!=="string"||v.length>200)throw new RangeError("Invalid mutation operation");return v;})};
     }
-    return {version:VERSION,title:r.title,seed:int(r.seed,0,0xffffffff,"seed"),width,height,ticks,capacity,background:rgb(r.background,"background"),palette,materials,fields,emitters,commands,lineage};
+    return {version:r.version,title:r.title,seed:int(r.seed,0,0xffffffff,"seed"),width,height,ticks,capacity,background:rgb(r.background,"background"),palette,materials,fields,emitters,commands,lineage};
   }
-  function hash(bytes){let h=0xcbf29ce484222325n;for(const b of bytes)h=BigInt.asUintN(64,(h^BigInt(b))*0x100000001b3n);return h.toString(16).padStart(16,"0");}
+  function hash(bytes){let hi=0xcbf29ce4,lo=0x84222325;for(const b of bytes){lo=(lo^b)>>>0;const product=lo*435;hi=(Math.imul(hi,435)+(lo<<8)+Math.floor(product/4294967296))>>>0;lo=product>>>0;}return hi.toString(16).padStart(8,"0")+lo.toString(16).padStart(8,"0");}
   function ascii(s){const out=[];for(let i=0;i<s.length;i++){let v=s.charCodeAt(i);out.push(v&255,v>>>8);}return out;}
   const recipeHash=r=>hash(ascii(JSON.stringify(normalize(r))));
   function parse(text){if(typeof text!=="string"||text.length>limits.recipeBytes)throw new RangeError("Recipe input exceeds limit");return normalize(JSON.parse(text));}
+  function upgrade(input){const p=normalize(input);if(p.version===VERSION2)return p;return normalize({...p,version:VERSION2,lineage:{parent:recipeHash(p),seed:p.seed,operations:["explicit upgrade to experimental v2"]}});}
   // Compile bounded linear automation into ordinary v1 exact-tick commands.
   // Existing recipes and replay semantics are untouched; no hidden clock.
   function compileRamp(input, spec){
     const p=normalize(input),r=normalize(p);
     const {type,target,start,end,stride,value}=obj(spec,"ramp");
     fieldsOnly(spec,["type","target","start","end","stride","value"],"ramp");
-    if(!["field-strength","field-x","field-y","emitter-x","emitter-y","emitter-rate"].includes(type))throw new RangeError("Ramp requires a numeric field or emitter command");
-    const pool=type.startsWith("field-")?r.fields:r.emitters;
+    const channel=["palette-r","palette-g","palette-b"].indexOf(type);
+    if(!["field-strength","field-x","field-y","emitter-x","emitter-y","emitter-rate"].includes(type)&&!(r.version===VERSION2&&channel>=0))throw new RangeError("Ramp requires numeric field/emitter automation or v2 palette channel");
+    const pool=channel>=0?r.palette:type.startsWith("field-")?r.fields:r.emitters;
     int(target,0,pool.length-1,"ramp target");int(start,0,r.ticks-2,"ramp start");int(end,start+1,r.ticks-1,"ramp end");int(stride,1,end-start,"ramp stride");
     const key=type.slice(type.indexOf("-")+1);
-    let from=pool[target][key];
+    let from=pool[target][channel>=0?channel:key];
     for(const c of r.commands){if(c.type!==type||c.target!==target)continue;if(c.tick>=start&&c.tick<=end)throw new RangeError("Ramp overlaps existing automation");if(c.tick<start)from=c.value;}
     const ticks=[];for(let t=start;t<end;t+=stride)ticks.push(t);ticks.push(end);
     if(r.commands.length+ticks.length>limits.commands)throw new RangeError("Ramp exceeds command budget; increase stride");
-    const bounds=key==="strength"?[-768,768]:key==="x"?[0,r.width-1]:key==="y"?[0,r.height-1]:[0,32];
+    const bounds=channel>=0?[0,255]:key==="strength"?[-768,768]:key==="x"?[0,r.width-1]:key==="y"?[0,r.height-1]:[0,32];
     int(value,...bounds,"ramp endpoint");
     const used=new Set(r.commands.map(c=>c.id));let id=0;
     for(const tick of ticks){while(used.has(id))id++;r.commands.push({id,tick,type,target,value:from+div((value-from)*(tick-start),end-start)});used.add(id);}
@@ -89,7 +95,7 @@ function experimentalEngine() {
     return normalize(r);
   }
   function create(input){
-    const recipe=normalize(input), r=normalize(recipe), W=r.width,H=r.height,N=W*H;
+    const recipe=normalize(input), r=normalize(recipe), W=r.width,H=r.height,N=W*H,v2=r.version===VERSION2;
     const rgba=new Uint8Array(N*4),density=new Uint8Array(N);for(let i=0;i<N;i++){rgba.set(r.background,i*4);rgba[i*4+3]=255;}
     const agents=[],orientation=new Uint32Array(8);let tick=0,nextId=0,ci=0,frozen=false,shift=0,births=0,rejected=0,steps=0,marks=0,erased=0,branches=0;
     function birth(x,y,vx,vy,m,age=0){if(agents.length>=r.capacity||births>=limits.births){rejected++;return false;}if(x<0||y<0||x>=W*Q||y>=H*Q)return false;agents.push({id:nextId++,x,y,vx,vy,m,age});births++;return true;}
@@ -107,7 +113,7 @@ function experimentalEngine() {
       let dx=Math.abs(x1-x0),sx=x0<x1?1:-1,dy=-Math.abs(y1-y0),sy=y0<y1?1:-1,err=dx+dy;
       for(;;){deposit(x0,y0,m,a,salt);if(m.width>1){deposit(x0+1,y0,m,a,salt);if(m.width===3)deposit(x0,y0+1,m,a,salt);}if(x0===x1&&y0===y1)break;let e=2*err;if(e>=dy){err+=dy;x0+=sx;}if(e<=dx){err+=dx;y0+=sy;}}
     }
-    function command(c){switch(c.type){case"field-strength":r.fields[c.target].strength=c.value;break;case"field-x":r.fields[c.target].x=c.value;break;case"field-y":r.fields[c.target].y=c.value;break;case"emitter-x":r.emitters[c.target].x=c.value;break;case"emitter-y":r.emitters[c.target].y=c.value;break;case"emitter-rate":r.emitters[c.target].rate=c.value;break;case"palette-shift":shift=c.value;break;case"freeze":frozen=Boolean(c.value);break;}}
+    function command(c){switch(c.type){case"field-strength":r.fields[c.target].strength=c.value;break;case"field-x":r.fields[c.target].x=c.value;break;case"field-y":r.fields[c.target].y=c.value;break;case"emitter-x":r.emitters[c.target].x=c.value;break;case"emitter-y":r.emitters[c.target].y=c.value;break;case"emitter-rate":r.emitters[c.target].rate=c.value;break;case"palette-shift":shift=c.value;break;case"palette-r":r.palette[c.target][0]=c.value;break;case"palette-g":r.palette[c.target][1]=c.value;break;case"palette-b":r.palette[c.target][2]=c.value;break;case"freeze":frozen=Boolean(c.value);break;}}
     function step(){
       if(tick>=r.ticks)return false;
       while(ci<r.commands.length&&r.commands[ci].tick===tick)command(r.commands[ci++]);
@@ -124,17 +130,17 @@ function experimentalEngine() {
           birth(x,y,e.vx,e.vy,e.material);
         }
       }
-      const initial=agents.length, children=[];
+      const initial=agents.length, children=[],activeFields=r.fields.filter(f=>tick>=f.start&&tick<f.end);
       let kept=0;
       for(let i=0;i<initial;i++){
         const a=agents[i],m=r.materials[a.m];if(a.age>=m.life)continue;
         let px=div(a.x,Q),py=div(a.y,Q),fx=0,fy=0,quant=0;
-        for(const f of r.fields){
-          if(tick<f.start||tick>=f.end||px<f.mask[0]||py<f.mask[1]||px>=f.mask[2]||py>=f.mask[3])continue;
-          let dx=f.x*Q-a.x,dy=f.y*Q-a.y,d=Math.max(Q,Math.abs(dx)+Math.abs(dy)),dist=div(d,Q),s=div(f.strength*Math.max(0,f.radius-dist),f.radius);
+        for(const f of activeFields){
+          if(px<f.mask[0]||py<f.mask[1]||px>=f.mask[2]||py>=f.mask[3])continue;
+          if(v2&&f.maskShape==="ellipse"){const [l,t,rr,b]=f.mask,w=rr-l,h=b-t,u=2*px+1-l-rr,v=2*py+1-t-b;if(u*u*h*h+v*v*w*w>w*w*h*h)continue;}
           if(f.type==="flow"){fx+=div(f.dx*f.strength,Q);fy+=div(f.dy*f.strength,Q);}
-          if(f.type==="radial"){fx+=div(dx*s,d);fy+=div(dy*s,d);}
-          if(f.type==="vortex"){fx+=div(-dy*s,d);fy+=div(dx*s,d);}
+          if(f.type==="radial"||f.type==="vortex"){const dx=f.x*Q-a.x,dy=f.y*Q-a.y,d=Math.max(Q,Math.abs(dx)+Math.abs(dy)),dist=div(d,Q),s=div(f.strength*Math.max(0,f.radius-dist),f.radius);
+            if(f.type==="radial"){fx+=div(dx*s,d);fy+=div(dy*s,d);}else{fx+=div(-dy*s,d);fy+=div(dx*s,d);}}
           if(f.type==="fault"){let side=(px-f.x)*f.dy-(py-f.y)*f.dx>=0?1:-1;fx+=div(f.dx*f.strength*side,Q);fy+=div(f.dy*f.strength*side,Q);}
           if(f.type==="wave"){fx+=div(triangle(py+tick+f.x,f.period)*f.strength,128);fy+=div(triangle(px-tick+f.y,f.period)*f.strength,128);}
           if(f.type==="trail"){fx+=div((sample(px+2,py)-sample(px-2,py))*f.strength,255);fy+=div((sample(px,py+2)-sample(px,py-2))*f.strength,255);}
@@ -165,7 +171,7 @@ function experimentalEngine() {
       for(let y=0;y<H;y++)for(let x=0;x<W;x++){let i=y*W+x;if(density[i]>0){occupied++;quadrants[(y>=H/2?2:0)+(x>=W/2?1:0)]++;for(let k=0;k<3;k++)ch[k]+=rgba[i*4+k];if(x===0||y===0||x===W-1||y===H-1||!density[i-1]||!density[i+1]||!density[i-W]||!density[i+W])edges++;}}
       return {occupied,negativeSpace:N-occupied,boundaryPixels:edges,quadrants,meanColor:ch.map(n=>occupied?div(n,occupied):0),orientation:Array.from(orientation)};
     }
-    function receipt(){return {version:VERSION,classification:"experimental CPU integer raster; not FW-012 canonical",recipeHash:recipeHash(recipe),tick,rgbaHash:hash(rgba),stateHash:hash(ascii(JSON.stringify({tick,ci,frozen,shift,nextId,births,rejected,steps,marks,erased,branches,fields:r.fields,emitters:r.emitters,agents,orientation:Array.from(orientation),densityHash:hash(density)}))),births,rejected,steps,marks,erased,branches,active:agents.length,descriptors:describe()};}
+    function receipt(){return {version:r.version,classification:"experimental CPU integer raster; not FW-012 canonical",recipeHash:recipeHash(recipe),tick,rgbaHash:hash(rgba),stateHash:hash(ascii(JSON.stringify({tick,ci,frozen,shift,nextId,births,rejected,steps,marks,erased,branches,fields:r.fields,emitters:r.emitters,agents,orientation:Array.from(orientation),densityHash:hash(density),...(v2?{palette:r.palette}:{})}))),births,rejected,steps,marks,erased,branches,active:agents.length,descriptors:describe()};}
     const api={get recipe(){return normalize(recipe);},step,runTo,receipt,pixels:()=>rgba.slice(),get tick(){return tick;}};
     return api;
   }
@@ -186,11 +192,11 @@ function experimentalEngine() {
   }
   function recombine(first,second,seed){
     const a=normalize(first),b=normalize(second);int(seed,0,0xffffffff,"recombination seed");
-    if(a.width!==b.width||a.height!==b.height||a.ticks!==b.ticks)throw new RangeError("Recombination requires matched framing and duration");
+    if(a.version!==b.version||a.width!==b.width||a.height!==b.height||a.ticks!==b.ticks)throw new RangeError("Recombination requires matched framing and duration");
     const r=normalize(a),i=seed%a.fields.length,j=rand(seed,1,2,3)%b.fields.length;r.fields[i]={...b.fields[j],mask:[...b.fields[j].mask]};
     r.lineage={parent:recipeHash(a),seed,operations:["field "+i+" from "+recipeHash(b)+" field "+j]};return normalize(r);
   }
-  return {VERSION,limits,TYPES,MODES,SHAPES,COMMANDS,normalize,parse,recipeHash,create,mutate,recombine,compileRamp,hash};
+  return {VERSION,VERSION2,limits,TYPES,MODES,SHAPES,COMMANDS,COMMANDS2,normalize,parse,recipeHash,create,mutate,recombine,compileRamp,upgrade,hash};
 }
 const engine = experimentalEngine();
-export const {VERSION,limits,TYPES,MODES,SHAPES,COMMANDS,normalize,parse,recipeHash,create,mutate,recombine,compileRamp,hash}=engine;
+export const {VERSION,VERSION2,limits,TYPES,MODES,SHAPES,COMMANDS,COMMANDS2,normalize,parse,recipeHash,create,mutate,recombine,compileRamp,upgrade,hash}=engine;

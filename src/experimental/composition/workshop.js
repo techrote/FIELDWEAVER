@@ -18,7 +18,7 @@ function studio(E, originals, pngRGB){
  }
  function edit(why,fn){const next=clone(r);fn(next);adopt(next,why,{edited:true});}
  function reset(){cancel();runner=E.create(r);draw(true);status("Reset to tick 0.");}
- function paint(canvas,run){canvas.width=run.recipe.width;canvas.height=run.recipe.height;const p=run.pixels();canvas.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(p),canvas.width,canvas.height),0,0);}
+ function paint(canvas,run){const recipe=run.recipe;if(canvas.width!==recipe.width||canvas.height!==recipe.height){canvas.width=recipe.width;canvas.height=recipe.height;}const p=run.pixels();canvas.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(p),canvas.width,canvas.height),0,0);}
  function draw(full=false){paint($("plate"),runner);$("seek").value=String(runner.tick);$("progress").value=runner.tick;$("progress").max=r.ticks;
    if(full||runner.tick===r.ticks||runner.tick-rendered>=24){const v=runner.receipt();$("diagnostics").textContent="Tick "+v.tick+" / "+r.ticks+" · "+v.active+" agents · "+v.marks+" marks · "+v.rejected+" refused births · "+v.branches+" branches\nRGBA "+v.rgbaHash+" · State "+v.stateHash+" · "+v.descriptors.occupied+" occupied pixels";$("plate").dataset.rgbaHash=v.rgbaHash;$("plate").dataset.stateHash=v.stateHash;rendered=runner.tick;}
  }
@@ -30,7 +30,9 @@ function studio(E, originals, pngRGB){
    if(live)requestAnimationFrame(frame);else frame();
  }
  function sync(){
-   $("art-title").textContent=r.title;$("identity").textContent=E.VERSION+" · "+E.recipeHash(r);$("title").value=r.title;$("seed").value=r.seed;
+   $("art-title").textContent=r.title;$("identity").textContent=r.version+" · "+E.recipeHash(r);$("title").value=r.title;$("seed").value=r.seed;
+   const cmd=$("command-type"),previous=cmd.value;cmd.replaceChildren();for(const type of (r.version===E.VERSION2?E.COMMANDS2:E.COMMANDS)){const o=document.createElement("option");o.value=type;o.textContent=type;cmd.append(o);}if(Array.from(cmd.options).some(o=>o.value===previous))cmd.value=previous;
+   $("upgrade-v2").disabled=r.version===E.VERSION2;
    $("seek").max=r.ticks;$("command-tick").max=r.ticks-1;$("ramp-end").max=r.ticks-1;
    setup($("field-select"),r.fields.map((f,i)=>i+" · "+f.type),field);
    setup($("emitter-select"),r.emitters.map((e,i)=>i+" · "+e.shape+" / material "+e.material),emitter);
@@ -43,6 +45,7 @@ function studio(E, originals, pngRGB){
    const set=(k,v)=>edit("Field "+field+" "+k,n=>{n.fields[field][k]=v;});
    enumControl(box,"Operator",E.TYPES,f.type,v=>set("type",v));
    for(const [k,label,min,max] of [["x","X",0,r.width-1],["y","Y",0,r.height-1],["strength","Strength",-768,768],["radius","Radius",1,1024],["period","Period",8,1024],["dx","Direction X",-256,256],["dy","Direction Y",-256,256],["start","Start tick",0,r.ticks],["end","End tick",0,r.ticks]])numeric(box,label,f[k],min,max,v=>set(k,v));
+   if(r.version===E.VERSION2)enumControl(box,"Mask shape",["rect","ellipse"],f.maskShape,v=>set("maskShape",v));
    f.mask.forEach((v,i)=>numeric(box,["Mask left","Mask top","Mask right","Mask bottom"][i],v,0,i%2?r.height:r.width,x=>edit("Field mask",n=>{n.fields[field].mask[i]=x;})));
  }
  function emitterEditor(){
@@ -66,6 +69,7 @@ function studio(E, originals, pngRGB){
  function click(id,fn){$(id).addEventListener("click",()=>safe(fn));}
  function change(id,fn){$(id).addEventListener("change",()=>safe(fn));}
  setup($("original"),source.map(x=>x.title));for(const type of E.COMMANDS){const o=document.createElement("option");o.value=type;o.textContent=type;$("command-type").append(o);}
+ click("upgrade-v2",()=>adopt(E.upgrade(r),"Explicit experimental v2 upgrade"));
  click("load-original",()=>{variants=[];$("family").replaceChildren();adopt(source[Number($("original").value)],"Loaded authored original");});
  change("title",()=>edit("Title edit",n=>{n.title=$("title").value;}));
  change("seed",()=>edit("Seed edit",n=>{if(!$("seed").value.trim())throw Error("Seed required");n.seed=Number($("seed").value);}));
@@ -80,6 +84,7 @@ function studio(E, originals, pngRGB){
  click("remove-field",()=>remove("field",field));click("remove-emitter",()=>remove("emitter",emitter));
  click("add-command",()=>edit("Add timeline event",n=>{let id=0;while(n.commands.some(c=>c.id===id))id++;n.commands.push({id,tick:Number($("command-tick").value),type:$("command-type").value,target:Number($("command-target").value),value:Number($("command-value").value)});}));
  click("add-ramp",()=>{const number=id=>{if(!$(id).value.trim())throw Error("Ramp inputs required");return Number($(id).value);};const next=E.compileRamp(r,{type:$("command-type").value,target:number("command-target"),start:number("command-tick"),end:number("ramp-end"),stride:number("ramp-stride"),value:number("command-value")});adopt(next,"Added exact linear ramp");});
+ click("record-live",()=>{const t=runner.tick;if(t>=r.ticks)throw Error("Cannot record beyond final tick");const n=clone(r);let id=0;while(n.commands.some(c=>c.id===id))id++;n.commands.push({id,tick:t,type:$("command-type").value,target:Number($("command-target").value),value:Number($("command-value").value)});adopt(n,"Recorded intervention at tick "+t,{edited:true});animateTo(t);});
  function position(event){const b=$("plate").getBoundingClientRect();return [Math.max(0,Math.min(r.width-1,Math.floor((event.clientX-b.left)*r.width/b.width))),Math.max(0,Math.min(r.height-1,Math.floor((event.clientY-b.top)*r.height/b.height)))];}
  function place(x,y,kind){edit("Place "+kind,n=>{const o=kind==="field"?n.fields[field]:n.emitters[emitter];o.x=x;o.y=y;});}
  $("plate").addEventListener("pointerdown",event=>{if(event.button!==0)return;safe(()=>{const p=position(event),tool=$("canvas-tool").value;if(tool==="field"||tool==="emitter")place(...p,tool);else if(tool==="mask"){drag=p;$("plate").setPointerCapture(event.pointerId);}else status("Plate coordinate "+p.join(", "));});});
