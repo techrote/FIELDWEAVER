@@ -1,0 +1,232 @@
+{
+  "classification": "Experimental exploration family; all candidates retained; not artistic admission",
+  "parentIndex": 4,
+  "parentTitle": "Cellular Palimpsest",
+  "parentHash": "894ee17faaf90078",
+  "seed": 2269802289,
+  "contactSheet": "atlas.png, 3×2 row-major, nearest-neighbour presentation at half resolution",
+  "rows": [
+    {
+      "index": 0,
+      "path": "sibling-01",
+      "recipeHash": "3480a4d4a049cbb8",
+      "rgbaHash": "0fdd1605fb71ef4e",
+      "stateHash": "afc4a01093891ecd",
+      "descriptors": {
+        "occupied": 10090,
+        "negativeSpace": 66710,
+        "boundaryPixels": 5517,
+        "quadrants": [
+          1839,
+          3564,
+          2273,
+          2414
+        ],
+        "meanColor": [
+          109,
+          108,
+          91
+        ],
+        "orientation": [
+          44256,
+          28172,
+          38712,
+          32678,
+          53314,
+          31773,
+          34407,
+          31749
+        ]
+      },
+      "operation": "field geometry and operator substitution",
+      "selected": false,
+      "adverse": false,
+      "artisticNote": "Detached, angular tangled register; compact but flattened."
+    },
+    {
+      "index": 1,
+      "path": "sibling-02",
+      "recipeHash": "d44ce3438702462c",
+      "rgbaHash": "7b76ec48c1ae0e67",
+      "stateHash": "b59ebf47d42ed096",
+      "descriptors": {
+        "occupied": 19292,
+        "negativeSpace": 57508,
+        "boundaryPixels": 6387,
+        "quadrants": [
+          2278,
+          3355,
+          7429,
+          6230
+        ],
+        "meanColor": [
+          115,
+          119,
+          100
+        ],
+        "orientation": [
+          33230,
+          34705,
+          33960,
+          28154,
+          46340,
+          36587,
+          46778,
+          33400
+        ]
+      },
+      "operation": "mirrored and displaced emitter supports, rotated launch vectors",
+      "selected": false,
+      "adverse": false,
+      "artisticNote": "Asymmetric luminous curve with interlaced lower depositions; promising."
+    },
+    {
+      "index": 2,
+      "path": "sibling-03",
+      "recipeHash": "fb5b8897909dc412",
+      "rgbaHash": "b10ee4525c73de50",
+      "stateHash": "21dc4a57c8bba1e1",
+      "descriptors": {
+        "occupied": 8988,
+        "negativeSpace": 67812,
+        "boundaryPixels": 3183,
+        "quadrants": [
+          2179,
+          2573,
+          2021,
+          2215
+        ],
+        "meanColor": [
+          103,
+          99,
+          84
+        ],
+        "orientation": [
+          37959,
+          26243,
+          30373,
+          22311,
+          37083,
+          29749,
+          38059,
+          25321
+        ]
+      },
+      "operation": "phase and birth-window variation with field reversal",
+      "selected": false,
+      "adverse": true,
+      "artisticNote": "Short compressed double knot; deliberately retained adverse outcome."
+    },
+    {
+      "index": 3,
+      "path": "sibling-04",
+      "recipeHash": "c619832da299ef31",
+      "rgbaHash": "07137c0eb6a05962",
+      "stateHash": "5009fd5ed74701a5",
+      "descriptors": {
+        "occupied": 19860,
+        "negativeSpace": 56940,
+        "boundaryPixels": 5242,
+        "quadrants": [
+          4771,
+          5306,
+          5323,
+          4460
+        ],
+        "meanColor": [
+          121,
+          129,
+          108
+        ],
+        "orientation": [
+          39644,
+          29024,
+          40475,
+          30346,
+          41483,
+          30097,
+          37495,
+          27512
+        ]
+      },
+      "operation": "material memory, lifetime, LUT and mode variation",
+      "selected": false,
+      "adverse": false,
+      "artisticNote": "Rounded lattice and dense central swirl; congested."
+    },
+    {
+      "index": 4,
+      "path": "sibling-05",
+      "recipeHash": "c458994b7bbd3c9f",
+      "rgbaHash": "d7afb22644803fed",
+      "stateHash": "eda190bfc6910114",
+      "descriptors": {
+        "occupied": 15739,
+        "negativeSpace": 61061,
+        "boundaryPixels": 4455,
+        "quadrants": [
+          2418,
+          4791,
+          4170,
+          4360
+        ],
+        "meanColor": [
+          124,
+          130,
+          109
+        ],
+        "orientation": [
+          38385,
+          42837,
+          52064,
+          29960,
+          41382,
+          28163,
+          39631,
+          22639
+        ]
+      },
+      "operation": "opposed vortex structural insertion or bounded replacement",
+      "selected": true,
+      "adverse": false,
+      "artisticNote": "Two interlocking lobes, open middle seam and legible filament directions; preferred development."
+    },
+    {
+      "index": 5,
+      "path": "sibling-06",
+      "recipeHash": "f9a815ac69f4a2ca",
+      "rgbaHash": "9a50cbb62cceeb81",
+      "stateHash": "60b435bf66562303",
+      "descriptors": {
+        "occupied": 12320,
+        "negativeSpace": 64480,
+        "boundaryPixels": 5108,
+        "quadrants": [
+          2931,
+          2093,
+          3230,
+          4066
+        ],
+        "meanColor": [
+          112,
+          112,
+          102
+        ],
+        "orientation": [
+          37476,
+          37615,
+          48631,
+          35768,
+          39031,
+          30263,
+          38352,
+          27925
+        ]
+      },
+      "operation": "chromatic rotation with modified field strength",
+      "selected": false,
+      "adverse": false,
+      "artisticNote": "Purple-green counter-sweep, more distinctive palette but less defined structure."
+    }
+  ]
+}

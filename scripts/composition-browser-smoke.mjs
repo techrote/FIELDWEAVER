@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
-import {mkdir,mkdtemp,writeFile,readFile} from 'node:fs/promises';
+import {mkdir,mkdtemp,writeFile,readFile,unlink} from 'node:fs/promises';
 import * as E from '../src/experimental/composition/engine.js';
 import {pngRGB} from './experimental-png.mjs';
 import {resolve} from 'node:path';
@@ -43,7 +43,7 @@ try{
  await set('command-tick',30);await set('command-type','field-strength');await set('command-target',0);await set('command-value',150);await set('ramp-end',46);await set('ramp-stride',4);await click('add-ramp');assert((await snapshot()).status.includes('Added exact linear ramp'));
  await set('seek',60);await click('seek-go');await wait(async()=>{const s=await snapshot();return s.tick===60&&s.status.includes('Reached tick 60');});
  await click('compare');const pair=await wait(async()=>{const s=await snapshot();return s.status.includes('A/B complete')?s:null;});assert(pair.a.startsWith('A ·'));assert(pair.b.startsWith('B ·'));assert.notEqual(pair.a.split(' · ').at(-1),pair.b.split(' · ').at(-1));
- await click('mutate');const family=await wait(async()=>{let s=await snapshot();return s.family===6&&s.status.includes('Six siblings ready')?s:null;},90000);assert.equal(family.identity,pair.identity);
+ await set('mutation-mode','local');await click('mutate');const family=await wait(async()=>{let s=await snapshot();return s.family===6&&s.status.includes('Six siblings ready')?s:null;},90000);assert.equal(family.identity,pair.identity);
  await exec("document.querySelector('.variant button').click()");const child=await snapshot();assert.notEqual(child.identity,pair.identity);
  await saveByKeyboard('save');
  const savedDownload=await completeDownload('fieldweaver-experimental.recipe.json',bytes=>{try{return E.recipeHash(E.parse(bytes.toString('utf8')))===child.identity.split(' · ').at(-1);}catch{return false;}});
@@ -58,11 +58,17 @@ try{
  const expectedRun=E.create(saved).runTo(80);assert.equal(expectedRun.receipt().rgbaHash,final.rgba);
  const expectedPNG=Buffer.from(pngRGB(saved.width,saved.height,expectedRun.pixels()));
  await saveByKeyboard('save-render');const savedPNG=await completeDownload('fieldweaver-experimental-t80.png',bytes=>bytes.equals(expectedPNG));
- await click('upgrade-v2');assert((await snapshot()).identity.startsWith(E.VERSION2));
+ await click('upgrade-v2');assert((await snapshot()).identity.startsWith(E.VERSION2));const beforeMask=await snapshot();await exec("const l=[...document.querySelectorAll('#field-editor label')].find(l=>l.textContent.startsWith('Mask shape'));const n=l.querySelector('select');n.value='ellipse';n.dispatchEvent(new Event('change',{bubbles:true}));");assert.notEqual((await snapshot()).identity,beforeMask.identity);
  await set('command-tick',3);await set('command-type','palette-r');await set('command-target',0);await set('command-value',220);await set('ramp-end',12);await set('ramp-stride',1);await click('add-ramp');assert((await snapshot()).status.includes('Added exact linear ramp'));
  await set('seek',25);await click('seek-go');await wait(async()=>{const s=await snapshot();return s.tick===25&&s.status.includes('Reached tick 25');});
  await set('command-type','field-strength');await set('command-target',0);await set('command-value',310);await click('record-live');const live=await wait(async()=>{const s=await snapshot();return s.tick===25&&s.status.includes('Reached tick 25')?s:null;});
  await set('seek',50);await click('seek-go');const v2=await wait(async()=>{const s=await snapshot();return s.tick===50&&s.status.includes('Reached tick 50')?s:null;});assert.notEqual(live.rgba,v2.rgba);
+ await unlink(savedPath);await saveByKeyboard('save');const v2save=await completeDownload('fieldweaver-experimental.recipe.json',bytes=>{try{const recipe=E.parse(bytes.toString('utf8'));return recipe.version===E.VERSION2&&E.recipeHash(recipe)===v2.identity.split(' · ').at(-1);}catch{return false;}});
+ const v2recipe=E.parse(v2save.bytes.toString('utf8'));assert.equal(E.create(v2recipe).runTo(50).receipt().rgbaHash,v2.rgba);
+ await set('seed',9);await call('POST','/element/'+key+'/value',{text:v2save.path,value:Array.from(v2save.path)});await wait(async()=>{const s=await snapshot();return s.identity===v2.identity&&s.status.includes('Imported exact experimental recipe');});
+ await set('new-width',160);await set('new-height',120);await set('new-ticks',60);await set('new-capacity',256);await click('new-composition');const fresh=await snapshot();assert(fresh.identity.startsWith(E.VERSION2));assert.notEqual(fresh.identity,v2.identity);
+ await click('add-material');await click('remove-material');await click('add-color');await set('mutation-mode','explore');await click('mutate');const explored=await wait(async()=>{const s=await snapshot();return s.family===6&&s.status.includes('Six siblings ready')?s:null;},90000);
+ assert(await exec("return [...document.querySelectorAll('.variant p')].every(p=>p.textContent.includes('orientation')&&p.textContent.includes('boundary'))"));
  await writeFile(resolve(dir,'screen.png'),Buffer.from(await call('GET','/screenshot'),'base64'));
- await writeFile(resolve(dir,'evidence.json'),JSON.stringify({browser,mode,capabilities:created.capabilities,initial,sought,replay,edited,placed,pair,family,child,final,savedRecipe:savedPath,savedPNG:savedPNG.path,downloadedPNGBytes:savedPNG.bytes.length,live,v2},null,2));console.log('Experimental browser workflow passed',browser,mode);
+ await writeFile(resolve(dir,'evidence.json'),JSON.stringify({browser,mode,capabilities:created.capabilities,initial,sought,replay,edited,placed,pair,family,child,final,savedRecipe:savedPath,savedPNG:savedPNG.path,downloadedPNGBytes:savedPNG.bytes.length,live,v2,fresh,explored},null,2));console.log('Experimental browser workflow passed',browser,mode);
 }finally{if(session)try{await request('DELETE','/session/'+session);}catch{}driver.kill('SIGTERM');await writeFile(resolve(dir,'webdriver.log'),log);}

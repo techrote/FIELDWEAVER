@@ -190,13 +190,26 @@ function experimentalEngine() {
     r.seed=rand(p.seed,seed,index,7);operations.push("seed:"+p.seed+"→"+r.seed);
     r.lineage={parent:recipeHash(p),seed,operations};return normalize(r);
   }
+  function explore(input,seed,index=0){
+    const p=normalize(input),r=normalize(p);int(seed,0,0xffffffff,"exploration seed");int(index,0,63,"sibling");
+    const z=rand(seed,index,3,91),group=index%6,operations=[];
+    const signed=(n,s)=>((n>>>s)&255)-128;
+    const f=r.fields[z%r.fields.length],m=r.materials[(z>>>8)%r.materials.length];
+    if(group===0){for(let i=0;i<r.fields.length;i++){const q=r.fields[i],v=rand(seed,index,i,17);q.x=clamp(q.x+signed(v,0),0,r.width-1);q.y=clamp(q.y+signed(v,8),0,r.height-1);q.strength=clamp(div(q.strength*(128+(v>>>24)),256),-768,768);}f.type=["vortex","radial","fault","wave","flow","trail"][z%6];operations.push("field geometry and operator substitution");}
+    if(group===1){for(let i=0;i<r.emitters.length;i++){const e=r.emitters[i],v=rand(seed,index,i,22);e.x=clamp(r.width-1-e.x+div(signed(v,0),3),0,r.width-1);e.y=clamp(e.y+div(signed(v,8),2),0,r.height-1);e.dx=-e.dx;e.vx=-e.vx;if(v&1){const x=e.vx;e.vx=-e.vy;e.vy=x;}}operations.push("mirrored and displaced emitter supports, rotated launch vectors");}
+    if(group===2){for(let i=0;i<r.commands.length;i++){const c=r.commands[i],v=rand(seed,index,i,32);c.tick=clamp(c.tick+div(signed(v,0)*r.ticks,384),0,r.ticks-1);}for(let i=0;i<r.emitters.length;i++){const e=r.emitters[i],v=rand(seed,index,i,37);const shift=div(signed(v,0)*r.ticks,512);e.start=clamp(e.start+shift,0,r.ticks);e.end=clamp(e.end+shift,e.start,r.ticks);}f.strength=-f.strength;operations.push("phase and birth-window variation with field reversal");}
+    if(group===3){for(let i=0;i<r.materials.length;i++){const q=r.materials[i],v=rand(seed,index,i,41);q.memory=clamp(q.memory+signed(v,0),0,256);q.life=clamp(q.life+signed(v,8),1,720);q.lut=q.lut.map((n,j)=>clamp(n+div(signed(rand(seed,index,i,j+43),0),2),0,255));}m.mode=m.mode==="erase"?"dust":m.mode==="dust"?"filament":"shard";operations.push("material memory, lifetime, LUT and mode variation");}
+    if(group===4){const q={...f,mask:[0,0,r.width,r.height],type:"vortex",x:r.width-1-f.x,y:r.height-1-f.y,strength:clamp(f.strength===0?350:-f.strength,-768,768),radius:Math.min(1024,Math.max(1,Math.floor(Math.min(r.width,r.height)*3/4))),start:0,end:r.ticks};if(r.version===VERSION2)q.maskShape="ellipse";if(r.fields.length<limits.fields)r.fields.push(q);else Object.assign(f,q);operations.push("opposed vortex structural insertion or bounded replacement");}
+    if(group===5){for(let i=0;i<r.palette.length;i++){const c=r.palette[i],v=rand(seed,index,i,51);r.palette[i]=[clamp(c[1]+div(signed(v,0),3),0,255),clamp(c[2]+div(signed(v,8),3),0,255),clamp(c[0]+div(signed(v,16),3),0,255)];}f.strength=clamp(f.strength+signed(z,16)*3,-768,768);operations.push("chromatic rotation with modified field strength");}
+    r.seed=rand(p.seed,seed,index,81);r.lineage={parent:recipeHash(p),seed,operations:["exploration family "+index,...operations]};return normalize(r);
+  }
   function recombine(first,second,seed){
     const a=normalize(first),b=normalize(second);int(seed,0,0xffffffff,"recombination seed");
     if(a.version!==b.version||a.width!==b.width||a.height!==b.height||a.ticks!==b.ticks)throw new RangeError("Recombination requires matched framing and duration");
     const r=normalize(a),i=seed%a.fields.length,j=rand(seed,1,2,3)%b.fields.length;r.fields[i]={...b.fields[j],mask:[...b.fields[j].mask]};
     r.lineage={parent:recipeHash(a),seed,operations:["field "+i+" from "+recipeHash(b)+" field "+j]};return normalize(r);
   }
-  return {VERSION,VERSION2,limits,TYPES,MODES,SHAPES,COMMANDS,COMMANDS2,normalize,parse,recipeHash,create,mutate,recombine,compileRamp,upgrade,hash};
+  return {VERSION,VERSION2,limits,TYPES,MODES,SHAPES,COMMANDS,COMMANDS2,normalize,parse,recipeHash,create,mutate,explore,recombine,compileRamp,upgrade,hash};
 }
 const engine = experimentalEngine();
-export const {VERSION,VERSION2,limits,TYPES,MODES,SHAPES,COMMANDS,COMMANDS2,normalize,parse,recipeHash,create,mutate,recombine,compileRamp,upgrade,hash}=engine;
+export const {VERSION,VERSION2,limits,TYPES,MODES,SHAPES,COMMANDS,COMMANDS2,normalize,parse,recipeHash,create,mutate,explore,recombine,compileRamp,upgrade,hash}=engine;

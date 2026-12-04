@@ -1,0 +1,82 @@
+{
+  "classification": "Original experimental v2 composition; not admitted",
+  "baseHash": "bad19a307f7c3f04",
+  "rampChain": [
+    {
+      "name": "ramp-1.recipe.json",
+      "spec": {
+        "type": "palette-r",
+        "target": 0,
+        "start": 40,
+        "end": 160,
+        "stride": 5,
+        "value": 188
+      },
+      "hash": "5f7ccc0fdf735260",
+      "parent": "bad19a307f7c3f04"
+    },
+    {
+      "name": "ramp-2.recipe.json",
+      "spec": {
+        "type": "palette-b",
+        "target": 1,
+        "start": 70,
+        "end": 205,
+        "stride": 5,
+        "value": 193
+      },
+      "hash": "ffc6021c26569748",
+      "parent": "5f7ccc0fdf735260"
+    },
+    {
+      "name": "ramp-3.recipe.json",
+      "spec": {
+        "type": "field-x",
+        "target": 1,
+        "start": 135,
+        "end": 235,
+        "stride": 5,
+        "value": 300
+      },
+      "hash": "7f7c83e58abd90ef",
+      "parent": "ffc6021c26569748"
+    },
+    {
+      "name": "recipe.json",
+      "spec": {
+        "type": "field-strength",
+        "target": 4,
+        "start": 190,
+        "end": 300,
+        "stride": 5,
+        "value": -190
+      },
+      "hash": "0c95c365a0077034",
+      "parent": "7f7c83e58abd90ef"
+    }
+  ],
+  "frames": [
+    {
+      "name": "tick-120.png",
+      "tick": 120,
+      "rgbaHash": "477d1024070faaf5",
+      "stateHash": "d45f97f00b6aa2eb"
+    },
+    {
+      "name": "tick-240.png",
+      "tick": 240,
+      "rgbaHash": "b90e27dfd64f9e72",
+      "stateHash": "bb941f8e86595cd9"
+    },
+    {
+      "name": "render.png",
+      "tick": 360,
+      "rgbaHash": "ba4cb7956fd6664a",
+      "stateHash": "e25f0080f6a5ac6f"
+    }
+  ],
+  "ablations": {
+    "rect": "7b70e2a6af285c98",
+    "fixedPalette": "a2a62cbe4c4564e4"
+  }
+}

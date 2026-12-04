@@ -33,6 +33,10 @@ jobs:
         run: python3 scripts/package-composition-evaluator.py composition-owner.zip composition-extracted
       - name: Comparative capacity profiling
         run: node scripts/benchmark-composition.mjs > composition-benchmark.json
+      - name: Fetch exact experimental performance baseline
+        run: git fetch --no-tags --depth=1 origin 29d286f5a6b35a2e418c6e4661f132ef2e0510b9
+      - name: Matched-work CPU and receipt profiling
+        run: node scripts/benchmark-composition-equivalent.mjs > composition-equivalent-profile.json
       - name: Generate extended temporal frame sequences
         run: node scripts/render-composition-sequences.mjs composition-sequences
       - uses: actions/upload-artifact@v4
@@ -42,6 +46,7 @@ jobs:
             composition-evaluator.html
             composition-owner.zip
             composition-benchmark.json
+            composition-equivalent-profile.json
             composition-sequences
           retention-days: 14
   browser:

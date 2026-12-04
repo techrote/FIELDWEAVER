@@ -1,0 +1,232 @@
+{
+  "classification": "Experimental exploration family; all candidates retained; not artistic admission",
+  "parentIndex": 10,
+  "parentTitle": "Apertures of the Ninth Register",
+  "parentHash": "969fefadc52fe9f1",
+  "seed": 2040732878,
+  "contactSheet": "atlas.png, 3×2 row-major, nearest-neighbour presentation at half resolution",
+  "rows": [
+    {
+      "index": 0,
+      "path": "sibling-01",
+      "recipeHash": "94da7239671712f1",
+      "rgbaHash": "44c5cead0a928113",
+      "stateHash": "617c7e08d1823e58",
+      "descriptors": {
+        "occupied": 46228,
+        "negativeSpace": 30572,
+        "boundaryPixels": 12642,
+        "quadrants": [
+          10996,
+          12103,
+          10611,
+          12518
+        ],
+        "meanColor": [
+          100,
+          98,
+          120
+        ],
+        "orientation": [
+          101850,
+          18591,
+          3057,
+          8323,
+          58779,
+          2948,
+          252,
+          2802
+        ]
+      },
+      "operation": "field geometry and operator substitution",
+      "selected": false,
+      "adverse": true,
+      "artisticNote": "Dense horizontal striations flatten the original apertures and crowd the edges; retained adverse."
+    },
+    {
+      "index": 1,
+      "path": "sibling-02",
+      "recipeHash": "d3172a89e10466e4",
+      "rgbaHash": "6e89cd5de121b9cf",
+      "stateHash": "5524b9b8752ef723",
+      "descriptors": {
+        "occupied": 26352,
+        "negativeSpace": 50448,
+        "boundaryPixels": 7131,
+        "quadrants": [
+          7960,
+          8723,
+          3756,
+          5913
+        ],
+        "meanColor": [
+          113,
+          112,
+          139
+        ],
+        "orientation": [
+          45089,
+          17823,
+          38130,
+          22892,
+          50235,
+          26731,
+          42829,
+          34914
+        ]
+      },
+      "operation": "mirrored and displaced emitter supports, rotated launch vectors",
+      "selected": false,
+      "adverse": false,
+      "artisticNote": "Lateral reversal reorganizes the separated spiral chambers."
+    },
+    {
+      "index": 2,
+      "path": "sibling-03",
+      "recipeHash": "527ffdf5f081d92e",
+      "rgbaHash": "b136f09d11ddb759",
+      "stateHash": "872691c89ed88ac3",
+      "descriptors": {
+        "occupied": 13179,
+        "negativeSpace": 63621,
+        "boundaryPixels": 4665,
+        "quadrants": [
+          2457,
+          6741,
+          1202,
+          2779
+        ],
+        "meanColor": [
+          117,
+          114,
+          131
+        ],
+        "orientation": [
+          18165,
+          16461,
+          42989,
+          12067,
+          44714,
+          39210,
+          61082,
+          23848
+        ]
+      },
+      "operation": "phase and birth-window variation with field reversal",
+      "selected": false,
+      "adverse": false,
+      "artisticNote": "Restrained small right-hand spiral and empty left register; useful sparse alternative."
+    },
+    {
+      "index": 3,
+      "path": "sibling-04",
+      "recipeHash": "328d98c177472279",
+      "rgbaHash": "2c8295bce07a735c",
+      "stateHash": "5ea87a85e3cb65e2",
+      "descriptors": {
+        "occupied": 32300,
+        "negativeSpace": 44500,
+        "boundaryPixels": 8599,
+        "quadrants": [
+          11719,
+          8686,
+          8564,
+          3331
+        ],
+        "meanColor": [
+          112,
+          115,
+          141
+        ],
+        "orientation": [
+          85688,
+          17744,
+          59798,
+          10790,
+          44853,
+          26392,
+          43251,
+          32076
+        ]
+      },
+      "operation": "material memory, lifetime, LUT and mode variation",
+      "selected": true,
+      "adverse": false,
+      "artisticNote": "Large hollow lavender left structure and smaller pink right counterpart, with stronger directional counterpoint; preferred development."
+    },
+    {
+      "index": 4,
+      "path": "sibling-05",
+      "recipeHash": "f54a247a4a50dac5",
+      "rgbaHash": "bdd0d79b87fb935c",
+      "stateHash": "e0c42575380b5aaa",
+      "descriptors": {
+        "occupied": 27758,
+        "negativeSpace": 49042,
+        "boundaryPixels": 6988,
+        "quadrants": [
+          11427,
+          7677,
+          5482,
+          3172
+        ],
+        "meanColor": [
+          110,
+          112,
+          138
+        ],
+        "orientation": [
+          45493,
+          14846,
+          52390,
+          9317,
+          27797,
+          40985,
+          44658,
+          48977
+        ]
+      },
+      "operation": "opposed vortex structural insertion or bounded replacement",
+      "selected": false,
+      "adverse": false,
+      "artisticNote": "Dense opposing forms and compact central texture; retains a readable opening."
+    },
+    {
+      "index": 5,
+      "path": "sibling-06",
+      "recipeHash": "a5bb6e6928af96d8",
+      "rgbaHash": "774023333d07428a",
+      "stateHash": "cd6f239b69333980",
+      "descriptors": {
+        "occupied": 22790,
+        "negativeSpace": 54010,
+        "boundaryPixels": 7165,
+        "quadrants": [
+          7912,
+          7565,
+          4314,
+          2999
+        ],
+        "meanColor": [
+          100,
+          130,
+          112
+        ],
+        "orientation": [
+          36505,
+          21369,
+          54405,
+          12321,
+          35383,
+          38604,
+          59511,
+          39022
+        ]
+      },
+      "operation": "chromatic rotation with modified field strength",
+      "selected": false,
+      "adverse": false,
+      "artisticNote": "Green and cyan curvature with distinct palette; attractive but less formally transformed."
+    }
+  ]
+}
