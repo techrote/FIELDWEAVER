@@ -1,0 +1,369 @@
+{
+  "version": "fw-composition-experimental-v1",
+  "title": "The Suspended Archive",
+  "seed": 1497303045,
+  "width": 320,
+  "height": 240,
+  "ticks": 240,
+  "capacity": 2048,
+  "background": [
+    8,
+    12,
+    17
+  ],
+  "palette": [
+    [
+      212,
+      185,
+      119
+    ],
+    [
+      229,
+      224,
+      200
+    ],
+    [
+      102,
+      115,
+      164
+    ],
+    [
+      151,
+      81,
+      99
+    ]
+  ],
+  "materials": [
+    {
+      "mode": "filament",
+      "memory": 170,
+      "speed": 450,
+      "life": 140,
+      "alpha": 32,
+      "branch": 0,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "ink",
+      "memory": 105,
+      "speed": 450,
+      "life": 140,
+      "alpha": 25,
+      "branch": 0,
+      "color": 1,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "dust",
+      "memory": 170,
+      "speed": 450,
+      "life": 80,
+      "alpha": 70,
+      "branch": 0,
+      "color": 2,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "shard",
+      "memory": 80,
+      "speed": 450,
+      "life": 140,
+      "alpha": 48,
+      "branch": 0,
+      "color": 3,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "erase",
+      "memory": 110,
+      "speed": 450,
+      "life": 140,
+      "alpha": 75,
+      "branch": 0,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "type": "flow",
+      "x": 0,
+      "y": 0,
+      "strength": 370,
+      "radius": 420,
+      "period": 64,
+      "dx": 0,
+      "dy": 256,
+      "mask": [
+        35,
+        22,
+        100,
+        218
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "flow",
+      "x": 0,
+      "y": 0,
+      "strength": -345,
+      "radius": 420,
+      "period": 64,
+      "dx": 0,
+      "dy": 256,
+      "mask": [
+        219,
+        22,
+        280,
+        218
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "flow",
+      "x": 0,
+      "y": 0,
+      "strength": 375,
+      "radius": 420,
+      "period": 64,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        35,
+        22,
+        280,
+        75
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "flow",
+      "x": 0,
+      "y": 0,
+      "strength": -330,
+      "radius": 420,
+      "period": 64,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        35,
+        168,
+        280,
+        218
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "quantize",
+      "x": 0,
+      "y": 0,
+      "strength": 256,
+      "radius": 420,
+      "period": 64,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    }
+  ],
+  "emitters": [
+    {
+      "shape": "line",
+      "x": 36,
+      "y": 26,
+      "dx": 58,
+      "dy": 0,
+      "spread": 1,
+      "vx": 0,
+      "vy": 320,
+      "rate": 7,
+      "start": 0,
+      "end": 80,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 222,
+      "y": 211,
+      "dx": 54,
+      "dy": 0,
+      "spread": 1,
+      "vx": 0,
+      "vy": -320,
+      "rate": 6,
+      "start": 0,
+      "end": 90,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 35,
+      "y": 45,
+      "dx": 0,
+      "dy": 22,
+      "spread": 1,
+      "vx": 450,
+      "vy": 0,
+      "rate": 4,
+      "start": 0,
+      "end": 115,
+      "material": 2
+    },
+    {
+      "shape": "line",
+      "x": 278,
+      "y": 185,
+      "dx": 0,
+      "dy": 20,
+      "spread": 1,
+      "vx": -450,
+      "vy": 0,
+      "rate": 4,
+      "start": 0,
+      "end": 115,
+      "material": 2
+    },
+    {
+      "shape": "line",
+      "x": 42,
+      "y": 90,
+      "dx": 13,
+      "dy": 0,
+      "spread": 1,
+      "vx": 470,
+      "vy": 0,
+      "rate": 1,
+      "start": 60,
+      "end": 175,
+      "material": 3
+    },
+    {
+      "shape": "line",
+      "x": 42,
+      "y": 107,
+      "dx": 13,
+      "dy": 0,
+      "spread": 1,
+      "vx": 470,
+      "vy": 0,
+      "rate": 1,
+      "start": 60,
+      "end": 175,
+      "material": 3
+    },
+    {
+      "shape": "line",
+      "x": 42,
+      "y": 124,
+      "dx": 13,
+      "dy": 0,
+      "spread": 1,
+      "vx": 470,
+      "vy": 0,
+      "rate": 1,
+      "start": 60,
+      "end": 175,
+      "material": 3
+    },
+    {
+      "shape": "line",
+      "x": 42,
+      "y": 141,
+      "dx": 13,
+      "dy": 0,
+      "spread": 1,
+      "vx": 470,
+      "vy": 0,
+      "rate": 1,
+      "start": 60,
+      "end": 175,
+      "material": 3
+    },
+    {
+      "shape": "line",
+      "x": 42,
+      "y": 158,
+      "dx": 13,
+      "dy": 0,
+      "spread": 1,
+      "vx": 470,
+      "vy": 0,
+      "rate": 1,
+      "start": 60,
+      "end": 175,
+      "material": 3
+    },
+    {
+      "shape": "line",
+      "x": 42,
+      "y": 175,
+      "dx": 13,
+      "dy": 0,
+      "spread": 1,
+      "vx": 470,
+      "vy": 0,
+      "rate": 1,
+      "start": 60,
+      "end": 175,
+      "material": 3
+    }
+  ],
+  "commands": [
+    {
+      "id": 0,
+      "tick": 120,
+      "type": "freeze",
+      "target": 0,
+      "value": 1
+    },
+    {
+      "id": 1,
+      "tick": 133,
+      "type": "freeze",
+      "target": 0,
+      "value": 0
+    }
+  ],
+  "lineage": null
+}

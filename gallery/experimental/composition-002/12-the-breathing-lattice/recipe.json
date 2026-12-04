@@ -1,0 +1,456 @@
+{
+  "version": "fw-composition-experimental-v1",
+  "title": "The Breathing Lattice",
+  "seed": 1742504397,
+  "width": 320,
+  "height": 240,
+  "ticks": 240,
+  "capacity": 2048,
+  "background": [
+    8,
+    12,
+    17
+  ],
+  "palette": [
+    [
+      198,
+      219,
+      183
+    ],
+    [
+      223,
+      176,
+      98
+    ],
+    [
+      99,
+      155,
+      143
+    ],
+    [
+      199,
+      107,
+      120
+    ]
+  ],
+  "materials": [
+    {
+      "mode": "filament",
+      "memory": 170,
+      "speed": 450,
+      "life": 140,
+      "alpha": 32,
+      "branch": 0,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "ink",
+      "memory": 105,
+      "speed": 450,
+      "life": 140,
+      "alpha": 25,
+      "branch": 0,
+      "color": 1,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "dust",
+      "memory": 170,
+      "speed": 450,
+      "life": 80,
+      "alpha": 70,
+      "branch": 0,
+      "color": 2,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "shard",
+      "memory": 80,
+      "speed": 450,
+      "life": 140,
+      "alpha": 48,
+      "branch": 0,
+      "color": 3,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "erase",
+      "memory": 110,
+      "speed": 450,
+      "life": 140,
+      "alpha": 75,
+      "branch": 0,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "type": "wave",
+      "x": 0,
+      "y": 0,
+      "strength": 350,
+      "radius": 420,
+      "period": 55,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "quantize",
+      "x": 0,
+      "y": 0,
+      "strength": 256,
+      "radius": 420,
+      "period": 64,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "radial",
+      "x": 160,
+      "y": 120,
+      "strength": -240,
+      "radius": 210,
+      "period": 64,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "trail",
+      "x": 0,
+      "y": 0,
+      "strength": 210,
+      "radius": 420,
+      "period": 64,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    }
+  ],
+  "emitters": [
+    {
+      "shape": "line",
+      "x": 26,
+      "y": 24,
+      "dx": 0,
+      "dy": 6,
+      "spread": 1,
+      "vx": 0,
+      "vy": 380,
+      "rate": 2,
+      "start": 0,
+      "end": 155,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 63,
+      "y": 24,
+      "dx": 0,
+      "dy": 6,
+      "spread": 1,
+      "vx": 0,
+      "vy": 380,
+      "rate": 2,
+      "start": 0,
+      "end": 155,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 100,
+      "y": 24,
+      "dx": 0,
+      "dy": 6,
+      "spread": 1,
+      "vx": 0,
+      "vy": 380,
+      "rate": 2,
+      "start": 0,
+      "end": 155,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 137,
+      "y": 24,
+      "dx": 0,
+      "dy": 6,
+      "spread": 1,
+      "vx": 0,
+      "vy": 380,
+      "rate": 2,
+      "start": 0,
+      "end": 155,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 174,
+      "y": 24,
+      "dx": 0,
+      "dy": 6,
+      "spread": 1,
+      "vx": 0,
+      "vy": 380,
+      "rate": 2,
+      "start": 0,
+      "end": 155,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 211,
+      "y": 24,
+      "dx": 0,
+      "dy": 6,
+      "spread": 1,
+      "vx": 0,
+      "vy": 380,
+      "rate": 2,
+      "start": 0,
+      "end": 155,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 248,
+      "y": 24,
+      "dx": 0,
+      "dy": 6,
+      "spread": 1,
+      "vx": 0,
+      "vy": 380,
+      "rate": 2,
+      "start": 0,
+      "end": 155,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 285,
+      "y": 24,
+      "dx": 0,
+      "dy": 6,
+      "spread": 1,
+      "vx": 0,
+      "vy": 380,
+      "rate": 2,
+      "start": 0,
+      "end": 155,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 26,
+      "y": 218,
+      "dx": 0,
+      "dy": -6,
+      "spread": 1,
+      "vx": 0,
+      "vy": -380,
+      "rate": 2,
+      "start": 30,
+      "end": 190,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 63,
+      "y": 218,
+      "dx": 0,
+      "dy": -6,
+      "spread": 1,
+      "vx": 0,
+      "vy": -380,
+      "rate": 2,
+      "start": 30,
+      "end": 190,
+      "material": 2
+    },
+    {
+      "shape": "line",
+      "x": 100,
+      "y": 218,
+      "dx": 0,
+      "dy": -6,
+      "spread": 1,
+      "vx": 0,
+      "vy": -380,
+      "rate": 2,
+      "start": 30,
+      "end": 190,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 137,
+      "y": 218,
+      "dx": 0,
+      "dy": -6,
+      "spread": 1,
+      "vx": 0,
+      "vy": -380,
+      "rate": 2,
+      "start": 30,
+      "end": 190,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 174,
+      "y": 218,
+      "dx": 0,
+      "dy": -6,
+      "spread": 1,
+      "vx": 0,
+      "vy": -380,
+      "rate": 2,
+      "start": 30,
+      "end": 190,
+      "material": 2
+    },
+    {
+      "shape": "line",
+      "x": 211,
+      "y": 218,
+      "dx": 0,
+      "dy": -6,
+      "spread": 1,
+      "vx": 0,
+      "vy": -380,
+      "rate": 2,
+      "start": 30,
+      "end": 190,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 248,
+      "y": 218,
+      "dx": 0,
+      "dy": -6,
+      "spread": 1,
+      "vx": 0,
+      "vy": -380,
+      "rate": 2,
+      "start": 30,
+      "end": 190,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 285,
+      "y": 218,
+      "dx": 0,
+      "dy": -6,
+      "spread": 1,
+      "vx": 0,
+      "vy": -380,
+      "rate": 2,
+      "start": 30,
+      "end": 190,
+      "material": 2
+    },
+    {
+      "shape": "line",
+      "x": 150,
+      "y": 25,
+      "dx": 20,
+      "dy": 0,
+      "spread": 1,
+      "vx": 0,
+      "vy": 350,
+      "rate": 5,
+      "start": 145,
+      "end": 215,
+      "material": 4
+    }
+  ],
+  "commands": [
+    {
+      "id": 0,
+      "tick": 80,
+      "type": "field-strength",
+      "target": 2,
+      "value": 330
+    },
+    {
+      "id": 1,
+      "tick": 145,
+      "type": "field-strength",
+      "target": 2,
+      "value": -330
+    },
+    {
+      "id": 2,
+      "tick": 180,
+      "type": "palette-shift",
+      "target": 0,
+      "value": 2
+    }
+  ],
+  "lineage": null
+}
