@@ -1,0 +1,3557 @@
+{
+  "parent": "b00ae3cd4ebc6f7d",
+  "seed": 1330791240,
+  "children": [
+    {
+      "recipe": {
+        "version": "fw-composition-experimental-v1",
+        "title": "Magnetic Orchard",
+        "seed": 858920123,
+        "width": 320,
+        "height": 240,
+        "ticks": 240,
+        "capacity": 2048,
+        "background": [
+          8,
+          12,
+          17
+        ],
+        "palette": [
+          [
+            151,
+            204,
+            129
+          ],
+          [
+            229,
+            214,
+            111
+          ],
+          [
+            83,
+            153,
+            143
+          ],
+          [
+            230,
+            229,
+            174
+          ]
+        ],
+        "materials": [
+          {
+            "mode": "filament",
+            "memory": 195,
+            "speed": 450,
+            "life": 190,
+            "alpha": 35,
+            "branch": 190,
+            "color": 0,
+            "width": 1,
+            "lut": [
+              150,
+              220,
+              180,
+              90
+            ]
+          },
+          {
+            "mode": "ink",
+            "memory": 140,
+            "speed": 450,
+            "life": 140,
+            "alpha": 45,
+            "branch": 80,
+            "color": 1,
+            "width": 1,
+            "lut": [
+              150,
+              220,
+              180,
+              90
+            ]
+          },
+          {
+            "mode": "dust",
+            "memory": 185,
+            "speed": 450,
+            "life": 100,
+            "alpha": 65,
+            "branch": 0,
+            "color": 2,
+            "width": 1,
+            "lut": [
+              150,
+              217,
+              180,
+              90
+            ]
+          }
+        ],
+        "fields": [
+          {
+            "type": "radial",
+            "x": 95,
+            "y": 75,
+            "strength": 500,
+            "radius": 170,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "radial",
+            "x": 225,
+            "y": 75,
+            "strength": 500,
+            "radius": 175,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "radial",
+            "x": 160,
+            "y": 195,
+            "strength": -330,
+            "radius": 160,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "vortex",
+            "x": 161,
+            "y": 118,
+            "strength": 310,
+            "radius": 165,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "trail",
+            "x": 21,
+            "y": 0,
+            "strength": 32,
+            "radius": 420,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          }
+        ],
+        "emitters": [
+          {
+            "shape": "line",
+            "x": 64,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 95,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 126,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 157,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 188,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 219,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 250,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 130,
+            "y": 115,
+            "dx": 60,
+            "dy": 4,
+            "spread": 1,
+            "vx": 0,
+            "vy": 0,
+            "rate": 4,
+            "start": 85,
+            "end": 190,
+            "material": 1
+          },
+          {
+            "shape": "line",
+            "x": 35,
+            "y": 124,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 400,
+            "vy": 0,
+            "rate": 3,
+            "start": 40,
+            "end": 200,
+            "material": 2
+          }
+        ],
+        "commands": [
+          {
+            "id": 0,
+            "tick": 108,
+            "type": "field-strength",
+            "target": 0,
+            "value": -290
+          },
+          {
+            "id": 1,
+            "tick": 165,
+            "type": "field-strength",
+            "target": 1,
+            "value": 330
+          }
+        ],
+        "lineage": {
+          "parent": "b00ae3cd4ebc6f7d",
+          "seed": 1330791240,
+          "operations": [
+            "fields.4.strength:160→32",
+            "fields.4.x:0→21",
+            "emitters.8.y:155→124",
+            "materials.2.memory:170→185",
+            "materials.2.lut.1:220→217",
+            "commands.1.tick:160→165",
+            "palette.1.1:193→214",
+            "seed:1558603383→858920123"
+          ]
+        }
+      },
+      "receipt": {
+        "version": "fw-composition-experimental-v1",
+        "classification": "experimental CPU integer raster; not FW-012 canonical",
+        "recipeHash": "42aca4e5383053e8",
+        "tick": 240,
+        "rgbaHash": "0a7108fa42752722",
+        "stateHash": "f5e66e567dc7454e",
+        "births": 2477,
+        "rejected": 1845,
+        "steps": 346880,
+        "marks": 463447,
+        "erased": 0,
+        "branches": 782,
+        "active": 895,
+        "descriptors": {
+          "occupied": 5707,
+          "negativeSpace": 71093,
+          "boundaryPixels": 2345,
+          "quadrants": [
+            375,
+            1547,
+            2618,
+            1167
+          ],
+          "meanColor": [
+            134,
+            154,
+            97
+          ],
+          "orientation": [
+            70915,
+            12021,
+            9889,
+            28720,
+            110101,
+            16919,
+            39347,
+            58725
+          ]
+        }
+      }
+    },
+    {
+      "recipe": {
+        "version": "fw-composition-experimental-v1",
+        "title": "Magnetic Orchard",
+        "seed": 3587272074,
+        "width": 320,
+        "height": 240,
+        "ticks": 240,
+        "capacity": 2048,
+        "background": [
+          8,
+          12,
+          17
+        ],
+        "palette": [
+          [
+            151,
+            204,
+            129
+          ],
+          [
+            229,
+            193,
+            111
+          ],
+          [
+            83,
+            151,
+            143
+          ],
+          [
+            230,
+            229,
+            174
+          ]
+        ],
+        "materials": [
+          {
+            "mode": "filament",
+            "memory": 195,
+            "speed": 450,
+            "life": 190,
+            "alpha": 35,
+            "branch": 190,
+            "color": 0,
+            "width": 1,
+            "lut": [
+              150,
+              220,
+              180,
+              90
+            ]
+          },
+          {
+            "mode": "ink",
+            "memory": 140,
+            "speed": 450,
+            "life": 140,
+            "alpha": 45,
+            "branch": 80,
+            "color": 1,
+            "width": 1,
+            "lut": [
+              150,
+              220,
+              180,
+              90
+            ]
+          },
+          {
+            "mode": "dust",
+            "memory": 168,
+            "speed": 450,
+            "life": 100,
+            "alpha": 65,
+            "branch": 0,
+            "color": 2,
+            "width": 1,
+            "lut": [
+              150,
+              188,
+              180,
+              90
+            ]
+          }
+        ],
+        "fields": [
+          {
+            "type": "radial",
+            "x": 95,
+            "y": 75,
+            "strength": 500,
+            "radius": 170,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "radial",
+            "x": 225,
+            "y": 75,
+            "strength": 500,
+            "radius": 175,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "radial",
+            "x": 160,
+            "y": 195,
+            "strength": -330,
+            "radius": 160,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "vortex",
+            "x": 159,
+            "y": 118,
+            "strength": 128,
+            "radius": 165,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "trail",
+            "x": 0,
+            "y": 0,
+            "strength": 160,
+            "radius": 420,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          }
+        ],
+        "emitters": [
+          {
+            "shape": "line",
+            "x": 64,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 95,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 126,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 157,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 188,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 219,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 250,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 130,
+            "y": 115,
+            "dx": 60,
+            "dy": 4,
+            "spread": 1,
+            "vx": 0,
+            "vy": 0,
+            "rate": 4,
+            "start": 85,
+            "end": 190,
+            "material": 1
+          },
+          {
+            "shape": "line",
+            "x": 35,
+            "y": 152,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 400,
+            "vy": 0,
+            "rate": 3,
+            "start": 40,
+            "end": 200,
+            "material": 2
+          }
+        ],
+        "commands": [
+          {
+            "id": 0,
+            "tick": 122,
+            "type": "field-strength",
+            "target": 0,
+            "value": -290
+          },
+          {
+            "id": 1,
+            "tick": 160,
+            "type": "field-strength",
+            "target": 1,
+            "value": 330
+          }
+        ],
+        "lineage": {
+          "parent": "b00ae3cd4ebc6f7d",
+          "seed": 1330791240,
+          "operations": [
+            "fields.3.strength:310→128",
+            "fields.3.x:161→159",
+            "emitters.8.y:155→152",
+            "materials.2.memory:170→168",
+            "materials.2.lut.1:220→188",
+            "commands.0.tick:108→122",
+            "palette.2.1:153→151",
+            "seed:1558603383→3587272074"
+          ]
+        }
+      },
+      "receipt": {
+        "version": "fw-composition-experimental-v1",
+        "classification": "experimental CPU integer raster; not FW-012 canonical",
+        "recipeHash": "9a84c4d4c98c74ae",
+        "tick": 240,
+        "rgbaHash": "9b170461865f9972",
+        "stateHash": "0b3cd0ff0cf9f9e4",
+        "births": 2475,
+        "rejected": 1850,
+        "steps": 346305,
+        "marks": 508260,
+        "erased": 0,
+        "branches": 776,
+        "active": 903,
+        "descriptors": {
+          "occupied": 3203,
+          "negativeSpace": 73597,
+          "boundaryPixels": 1751,
+          "quadrants": [
+            712,
+            1512,
+            517,
+            462
+          ],
+          "meanColor": [
+            142,
+            141,
+            88
+          ],
+          "orientation": [
+            65950,
+            14544,
+            34866,
+            24318,
+            56153,
+            27015,
+            47938,
+            75286
+          ]
+        }
+      }
+    },
+    {
+      "recipe": {
+        "version": "fw-composition-experimental-v1",
+        "title": "Magnetic Orchard",
+        "seed": 3743807861,
+        "width": 320,
+        "height": 240,
+        "ticks": 240,
+        "capacity": 2048,
+        "background": [
+          8,
+          12,
+          17
+        ],
+        "palette": [
+          [
+            151,
+            204,
+            129
+          ],
+          [
+            229,
+            193,
+            111
+          ],
+          [
+            83,
+            153,
+            143
+          ],
+          [
+            230,
+            208,
+            174
+          ]
+        ],
+        "materials": [
+          {
+            "mode": "filament",
+            "memory": 221,
+            "speed": 450,
+            "life": 190,
+            "alpha": 35,
+            "branch": 190,
+            "color": 0,
+            "width": 1,
+            "lut": [
+              150,
+              248,
+              180,
+              90
+            ]
+          },
+          {
+            "mode": "ink",
+            "memory": 140,
+            "speed": 450,
+            "life": 140,
+            "alpha": 45,
+            "branch": 80,
+            "color": 1,
+            "width": 1,
+            "lut": [
+              150,
+              220,
+              180,
+              90
+            ]
+          },
+          {
+            "mode": "dust",
+            "memory": 170,
+            "speed": 450,
+            "life": 100,
+            "alpha": 65,
+            "branch": 0,
+            "color": 2,
+            "width": 1,
+            "lut": [
+              150,
+              220,
+              180,
+              90
+            ]
+          }
+        ],
+        "fields": [
+          {
+            "type": "radial",
+            "x": 95,
+            "y": 75,
+            "strength": 500,
+            "radius": 170,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "radial",
+            "x": 225,
+            "y": 75,
+            "strength": 500,
+            "radius": 175,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "radial",
+            "x": 160,
+            "y": 195,
+            "strength": -330,
+            "radius": 160,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "vortex",
+            "x": 140,
+            "y": 118,
+            "strength": 270,
+            "radius": 165,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "trail",
+            "x": 0,
+            "y": 0,
+            "strength": 160,
+            "radius": 420,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          }
+        ],
+        "emitters": [
+          {
+            "shape": "line",
+            "x": 64,
+            "y": 227,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 95,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 126,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 157,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 188,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 219,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 250,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 130,
+            "y": 115,
+            "dx": 60,
+            "dy": 4,
+            "spread": 1,
+            "vx": 0,
+            "vy": 0,
+            "rate": 4,
+            "start": 85,
+            "end": 190,
+            "material": 1
+          },
+          {
+            "shape": "line",
+            "x": 35,
+            "y": 155,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 400,
+            "vy": 0,
+            "rate": 3,
+            "start": 40,
+            "end": 200,
+            "material": 2
+          }
+        ],
+        "commands": [
+          {
+            "id": 0,
+            "tick": 108,
+            "type": "field-strength",
+            "target": 0,
+            "value": -290
+          },
+          {
+            "id": 1,
+            "tick": 155,
+            "type": "field-strength",
+            "target": 1,
+            "value": 330
+          }
+        ],
+        "lineage": {
+          "parent": "b00ae3cd4ebc6f7d",
+          "seed": 1330791240,
+          "operations": [
+            "fields.3.strength:310→270",
+            "fields.3.x:161→140",
+            "emitters.0.y:215→227",
+            "materials.0.memory:195→221",
+            "materials.0.lut.1:220→248",
+            "commands.1.tick:160→155",
+            "palette.3.1:229→208",
+            "seed:1558603383→3743807861"
+          ]
+        }
+      },
+      "receipt": {
+        "version": "fw-composition-experimental-v1",
+        "classification": "experimental CPU integer raster; not FW-012 canonical",
+        "recipeHash": "0768edaea56e3612",
+        "tick": 240,
+        "rgbaHash": "f12942565ea4f4f1",
+        "stateHash": "7ea1223edb8f45f7",
+        "births": 2486,
+        "rejected": 1844,
+        "steps": 349090,
+        "marks": 499619,
+        "erased": 0,
+        "branches": 806,
+        "active": 910,
+        "descriptors": {
+          "occupied": 3702,
+          "negativeSpace": 73098,
+          "boundaryPixels": 2105,
+          "quadrants": [
+            606,
+            1435,
+            590,
+            1071
+          ],
+          "meanColor": [
+            134,
+            141,
+            88
+          ],
+          "orientation": [
+            60316,
+            22424,
+            42986,
+            20722,
+            35822,
+            30646,
+            68589,
+            67340
+          ]
+        }
+      }
+    },
+    {
+      "recipe": {
+        "version": "fw-composition-experimental-v1",
+        "title": "Magnetic Orchard",
+        "seed": 2065352606,
+        "width": 320,
+        "height": 240,
+        "ticks": 240,
+        "capacity": 2048,
+        "background": [
+          8,
+          12,
+          17
+        ],
+        "palette": [
+          [
+            151,
+            204,
+            129
+          ],
+          [
+            229,
+            193,
+            111
+          ],
+          [
+            83,
+            127,
+            143
+          ],
+          [
+            230,
+            229,
+            174
+          ]
+        ],
+        "materials": [
+          {
+            "mode": "filament",
+            "memory": 195,
+            "speed": 450,
+            "life": 190,
+            "alpha": 35,
+            "branch": 190,
+            "color": 0,
+            "width": 1,
+            "lut": [
+              150,
+              220,
+              180,
+              90
+            ]
+          },
+          {
+            "mode": "ink",
+            "memory": 129,
+            "speed": 450,
+            "life": 140,
+            "alpha": 45,
+            "branch": 80,
+            "color": 1,
+            "width": 1,
+            "lut": [
+              150,
+              226,
+              180,
+              90
+            ]
+          },
+          {
+            "mode": "dust",
+            "memory": 170,
+            "speed": 450,
+            "life": 100,
+            "alpha": 65,
+            "branch": 0,
+            "color": 2,
+            "width": 1,
+            "lut": [
+              150,
+              220,
+              180,
+              90
+            ]
+          }
+        ],
+        "fields": [
+          {
+            "type": "radial",
+            "x": 69,
+            "y": 75,
+            "strength": 750,
+            "radius": 170,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "radial",
+            "x": 225,
+            "y": 75,
+            "strength": 500,
+            "radius": 175,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "radial",
+            "x": 160,
+            "y": 195,
+            "strength": -330,
+            "radius": 160,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "vortex",
+            "x": 161,
+            "y": 118,
+            "strength": 310,
+            "radius": 165,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "trail",
+            "x": 0,
+            "y": 0,
+            "strength": 160,
+            "radius": 420,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          }
+        ],
+        "emitters": [
+          {
+            "shape": "line",
+            "x": 64,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 95,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 126,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 157,
+            "y": 210,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 188,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 219,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 250,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 130,
+            "y": 115,
+            "dx": 60,
+            "dy": 4,
+            "spread": 1,
+            "vx": 0,
+            "vy": 0,
+            "rate": 4,
+            "start": 85,
+            "end": 190,
+            "material": 1
+          },
+          {
+            "shape": "line",
+            "x": 35,
+            "y": 155,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 400,
+            "vy": 0,
+            "rate": 3,
+            "start": 40,
+            "end": 200,
+            "material": 2
+          }
+        ],
+        "commands": [
+          {
+            "id": 0,
+            "tick": 98,
+            "type": "field-strength",
+            "target": 0,
+            "value": -290
+          },
+          {
+            "id": 1,
+            "tick": 160,
+            "type": "field-strength",
+            "target": 1,
+            "value": 330
+          }
+        ],
+        "lineage": {
+          "parent": "b00ae3cd4ebc6f7d",
+          "seed": 1330791240,
+          "operations": [
+            "fields.0.strength:500→750",
+            "fields.0.x:95→69",
+            "emitters.3.y:215→210",
+            "materials.1.memory:140→129",
+            "materials.1.lut.1:220→226",
+            "commands.0.tick:108→98",
+            "palette.2.1:153→127",
+            "seed:1558603383→2065352606"
+          ]
+        }
+      },
+      "receipt": {
+        "version": "fw-composition-experimental-v1",
+        "classification": "experimental CPU integer raster; not FW-012 canonical",
+        "recipeHash": "e84b08bfbad05885",
+        "tick": 240,
+        "rgbaHash": "db4e667a0c6ef55a",
+        "stateHash": "20b79c39584938a7",
+        "births": 2520,
+        "rejected": 1890,
+        "steps": 347375,
+        "marks": 505015,
+        "erased": 0,
+        "branches": 857,
+        "active": 841,
+        "descriptors": {
+          "occupied": 3224,
+          "negativeSpace": 73576,
+          "boundaryPixels": 1909,
+          "quadrants": [
+            250,
+            1316,
+            1021,
+            637
+          ],
+          "meanColor": [
+            137,
+            145,
+            92
+          ],
+          "orientation": [
+            50428,
+            23569,
+            35166,
+            44199,
+            46690,
+            24901,
+            51570,
+            70418
+          ]
+        }
+      }
+    },
+    {
+      "recipe": {
+        "version": "fw-composition-experimental-v1",
+        "title": "Magnetic Orchard",
+        "seed": 2304752031,
+        "width": 320,
+        "height": 240,
+        "ticks": 240,
+        "capacity": 2048,
+        "background": [
+          8,
+          12,
+          17
+        ],
+        "palette": [
+          [
+            151,
+            204,
+            129
+          ],
+          [
+            229,
+            193,
+            111
+          ],
+          [
+            83,
+            153,
+            143
+          ],
+          [
+            230,
+            216,
+            174
+          ]
+        ],
+        "materials": [
+          {
+            "mode": "filament",
+            "memory": 195,
+            "speed": 450,
+            "life": 190,
+            "alpha": 35,
+            "branch": 190,
+            "color": 0,
+            "width": 1,
+            "lut": [
+              150,
+              220,
+              180,
+              90
+            ]
+          },
+          {
+            "mode": "ink",
+            "memory": 140,
+            "speed": 450,
+            "life": 140,
+            "alpha": 45,
+            "branch": 80,
+            "color": 1,
+            "width": 1,
+            "lut": [
+              150,
+              220,
+              180,
+              90
+            ]
+          },
+          {
+            "mode": "dust",
+            "memory": 158,
+            "speed": 450,
+            "life": 100,
+            "alpha": 65,
+            "branch": 0,
+            "color": 2,
+            "width": 1,
+            "lut": [
+              150,
+              226,
+              180,
+              90
+            ]
+          }
+        ],
+        "fields": [
+          {
+            "type": "radial",
+            "x": 95,
+            "y": 75,
+            "strength": 500,
+            "radius": 170,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "radial",
+            "x": 225,
+            "y": 75,
+            "strength": 500,
+            "radius": 175,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "radial",
+            "x": 160,
+            "y": 195,
+            "strength": -330,
+            "radius": 160,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "vortex",
+            "x": 148,
+            "y": 118,
+            "strength": 238,
+            "radius": 165,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "trail",
+            "x": 0,
+            "y": 0,
+            "strength": 160,
+            "radius": 420,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          }
+        ],
+        "emitters": [
+          {
+            "shape": "line",
+            "x": 64,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 95,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 126,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 157,
+            "y": 208,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 188,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 219,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 250,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 130,
+            "y": 115,
+            "dx": 60,
+            "dy": 4,
+            "spread": 1,
+            "vx": 0,
+            "vy": 0,
+            "rate": 4,
+            "start": 85,
+            "end": 190,
+            "material": 1
+          },
+          {
+            "shape": "line",
+            "x": 35,
+            "y": 155,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 400,
+            "vy": 0,
+            "rate": 3,
+            "start": 40,
+            "end": 200,
+            "material": 2
+          }
+        ],
+        "commands": [
+          {
+            "id": 0,
+            "tick": 108,
+            "type": "field-strength",
+            "target": 0,
+            "value": -290
+          },
+          {
+            "id": 1,
+            "tick": 163,
+            "type": "field-strength",
+            "target": 1,
+            "value": 330
+          }
+        ],
+        "lineage": {
+          "parent": "b00ae3cd4ebc6f7d",
+          "seed": 1330791240,
+          "operations": [
+            "fields.3.strength:310→238",
+            "fields.3.x:161→148",
+            "emitters.3.y:215→208",
+            "materials.2.memory:170→158",
+            "materials.2.lut.1:220→226",
+            "commands.1.tick:160→163",
+            "palette.3.1:229→216",
+            "seed:1558603383→2304752031"
+          ]
+        }
+      },
+      "receipt": {
+        "version": "fw-composition-experimental-v1",
+        "classification": "experimental CPU integer raster; not FW-012 canonical",
+        "recipeHash": "a58d9847e06e0811",
+        "tick": 240,
+        "rgbaHash": "e4435d875ac52d97",
+        "stateHash": "6871578182860a13",
+        "births": 2497,
+        "rejected": 1814,
+        "steps": 348637,
+        "marks": 502806,
+        "erased": 0,
+        "branches": 810,
+        "active": 925,
+        "descriptors": {
+          "occupied": 2980,
+          "negativeSpace": 73820,
+          "boundaryPixels": 1807,
+          "quadrants": [
+            412,
+            1350,
+            527,
+            691
+          ],
+          "meanColor": [
+            134,
+            137,
+            86
+          ],
+          "orientation": [
+            75840,
+            29772,
+            27399,
+            23297,
+            59763,
+            29512,
+            47988,
+            54806
+          ]
+        }
+      }
+    },
+    {
+      "recipe": {
+        "version": "fw-composition-experimental-v1",
+        "title": "Magnetic Orchard",
+        "seed": 4016317640,
+        "width": 320,
+        "height": 240,
+        "ticks": 240,
+        "capacity": 2048,
+        "background": [
+          8,
+          12,
+          17
+        ],
+        "palette": [
+          [
+            151,
+            204,
+            129
+          ],
+          [
+            229,
+            162,
+            111
+          ],
+          [
+            83,
+            153,
+            143
+          ],
+          [
+            230,
+            229,
+            174
+          ]
+        ],
+        "materials": [
+          {
+            "mode": "filament",
+            "memory": 195,
+            "speed": 450,
+            "life": 190,
+            "alpha": 35,
+            "branch": 190,
+            "color": 0,
+            "width": 1,
+            "lut": [
+              150,
+              220,
+              180,
+              90
+            ]
+          },
+          {
+            "mode": "ink",
+            "memory": 140,
+            "speed": 450,
+            "life": 140,
+            "alpha": 45,
+            "branch": 80,
+            "color": 1,
+            "width": 1,
+            "lut": [
+              150,
+              220,
+              180,
+              90
+            ]
+          },
+          {
+            "mode": "dust",
+            "memory": 197,
+            "speed": 450,
+            "life": 100,
+            "alpha": 65,
+            "branch": 0,
+            "color": 2,
+            "width": 1,
+            "lut": [
+              150,
+              220,
+              180,
+              90
+            ]
+          }
+        ],
+        "fields": [
+          {
+            "type": "radial",
+            "x": 95,
+            "y": 75,
+            "strength": 500,
+            "radius": 170,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "radial",
+            "x": 225,
+            "y": 75,
+            "strength": 500,
+            "radius": 175,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "radial",
+            "x": 129,
+            "y": 195,
+            "strength": -406,
+            "radius": 160,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "vortex",
+            "x": 161,
+            "y": 118,
+            "strength": 310,
+            "radius": 165,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "trail",
+            "x": 0,
+            "y": 0,
+            "strength": 160,
+            "radius": 420,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          }
+        ],
+        "emitters": [
+          {
+            "shape": "line",
+            "x": 64,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 95,
+            "y": 234,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 126,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 157,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 188,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 219,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 250,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 130,
+            "y": 115,
+            "dx": 60,
+            "dy": 4,
+            "spread": 1,
+            "vx": 0,
+            "vy": 0,
+            "rate": 4,
+            "start": 85,
+            "end": 190,
+            "material": 1
+          },
+          {
+            "shape": "line",
+            "x": 35,
+            "y": 155,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 400,
+            "vy": 0,
+            "rate": 3,
+            "start": 40,
+            "end": 200,
+            "material": 2
+          }
+        ],
+        "commands": [
+          {
+            "id": 0,
+            "tick": 108,
+            "type": "field-strength",
+            "target": 0,
+            "value": -290
+          },
+          {
+            "id": 1,
+            "tick": 145,
+            "type": "field-strength",
+            "target": 1,
+            "value": 330
+          }
+        ],
+        "lineage": {
+          "parent": "b00ae3cd4ebc6f7d",
+          "seed": 1330791240,
+          "operations": [
+            "fields.2.strength:-330→-406",
+            "fields.2.x:160→129",
+            "emitters.1.y:215→234",
+            "materials.2.memory:170→197",
+            "materials.2.lut.1:220→220",
+            "commands.1.tick:160→145",
+            "palette.1.1:193→162",
+            "seed:1558603383→4016317640"
+          ]
+        }
+      },
+      "receipt": {
+        "version": "fw-composition-experimental-v1",
+        "classification": "experimental CPU integer raster; not FW-012 canonical",
+        "recipeHash": "d68fb32b1bce0719",
+        "tick": 240,
+        "rgbaHash": "85286af71d6c7bd5",
+        "stateHash": "c2ee6311a30f5c24",
+        "births": 2763,
+        "rejected": 1645,
+        "steps": 343108,
+        "marks": 491391,
+        "erased": 0,
+        "branches": 842,
+        "active": 1011,
+        "descriptors": {
+          "occupied": 3046,
+          "negativeSpace": 73754,
+          "boundaryPixels": 1828,
+          "quadrants": [
+            336,
+            1208,
+            583,
+            919
+          ],
+          "meanColor": [
+            138,
+            137,
+            92
+          ],
+          "orientation": [
+            57428,
+            23307,
+            35597,
+            22983,
+            61405,
+            14412,
+            73714,
+            53696
+          ]
+        }
+      }
+    },
+    {
+      "recipe": {
+        "version": "fw-composition-experimental-v1",
+        "title": "Magnetic Orchard",
+        "seed": 4024607446,
+        "width": 320,
+        "height": 240,
+        "ticks": 240,
+        "capacity": 2048,
+        "background": [
+          8,
+          12,
+          17
+        ],
+        "palette": [
+          [
+            151,
+            204,
+            129
+          ],
+          [
+            229,
+            193,
+            111
+          ],
+          [
+            83,
+            153,
+            143
+          ],
+          [
+            230,
+            228,
+            174
+          ]
+        ],
+        "materials": [
+          {
+            "mode": "filament",
+            "memory": 195,
+            "speed": 450,
+            "life": 190,
+            "alpha": 35,
+            "branch": 190,
+            "color": 0,
+            "width": 1,
+            "lut": [
+              150,
+              220,
+              180,
+              90
+            ]
+          },
+          {
+            "mode": "ink",
+            "memory": 111,
+            "speed": 450,
+            "life": 140,
+            "alpha": 45,
+            "branch": 80,
+            "color": 1,
+            "width": 1,
+            "lut": [
+              150,
+              250,
+              180,
+              90
+            ]
+          },
+          {
+            "mode": "dust",
+            "memory": 170,
+            "speed": 450,
+            "life": 100,
+            "alpha": 65,
+            "branch": 0,
+            "color": 2,
+            "width": 1,
+            "lut": [
+              150,
+              220,
+              180,
+              90
+            ]
+          }
+        ],
+        "fields": [
+          {
+            "type": "radial",
+            "x": 94,
+            "y": 75,
+            "strength": 326,
+            "radius": 170,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "radial",
+            "x": 225,
+            "y": 75,
+            "strength": 500,
+            "radius": 175,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "radial",
+            "x": 160,
+            "y": 195,
+            "strength": -330,
+            "radius": 160,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "vortex",
+            "x": 161,
+            "y": 118,
+            "strength": 310,
+            "radius": 165,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "trail",
+            "x": 0,
+            "y": 0,
+            "strength": 160,
+            "radius": 420,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          }
+        ],
+        "emitters": [
+          {
+            "shape": "line",
+            "x": 64,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 95,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 126,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 157,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 188,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 219,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 250,
+            "y": 191,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 130,
+            "y": 115,
+            "dx": 60,
+            "dy": 4,
+            "spread": 1,
+            "vx": 0,
+            "vy": 0,
+            "rate": 4,
+            "start": 85,
+            "end": 190,
+            "material": 1
+          },
+          {
+            "shape": "line",
+            "x": 35,
+            "y": 155,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 400,
+            "vy": 0,
+            "rate": 3,
+            "start": 40,
+            "end": 200,
+            "material": 2
+          }
+        ],
+        "commands": [
+          {
+            "id": 0,
+            "tick": 108,
+            "type": "field-strength",
+            "target": 0,
+            "value": -290
+          },
+          {
+            "id": 1,
+            "tick": 175,
+            "type": "field-strength",
+            "target": 1,
+            "value": 330
+          }
+        ],
+        "lineage": {
+          "parent": "b00ae3cd4ebc6f7d",
+          "seed": 1330791240,
+          "operations": [
+            "fields.0.strength:500→326",
+            "fields.0.x:95→94",
+            "emitters.6.y:215→191",
+            "materials.1.memory:140→111",
+            "materials.1.lut.1:220→250",
+            "commands.1.tick:160→175",
+            "palette.3.1:229→228",
+            "seed:1558603383→4024607446"
+          ]
+        }
+      },
+      "receipt": {
+        "version": "fw-composition-experimental-v1",
+        "classification": "experimental CPU integer raster; not FW-012 canonical",
+        "recipeHash": "714fa99724e507f4",
+        "tick": 240,
+        "rgbaHash": "19a8e42547eec088",
+        "stateHash": "70a01ef94ab509cc",
+        "births": 2500,
+        "rejected": 1784,
+        "steps": 346049,
+        "marks": 501999,
+        "erased": 0,
+        "branches": 776,
+        "active": 931,
+        "descriptors": {
+          "occupied": 2688,
+          "negativeSpace": 74112,
+          "boundaryPixels": 1663,
+          "quadrants": [
+            235,
+            1227,
+            501,
+            725
+          ],
+          "meanColor": [
+            138,
+            142,
+            88
+          ],
+          "orientation": [
+            66426,
+            25623,
+            27588,
+            16623,
+            56929,
+            19108,
+            59908,
+            73577
+          ]
+        }
+      }
+    },
+    {
+      "recipe": {
+        "version": "fw-composition-experimental-v1",
+        "title": "Magnetic Orchard",
+        "seed": 3937470145,
+        "width": 320,
+        "height": 240,
+        "ticks": 240,
+        "capacity": 2048,
+        "background": [
+          8,
+          12,
+          17
+        ],
+        "palette": [
+          [
+            151,
+            204,
+            129
+          ],
+          [
+            229,
+            194,
+            111
+          ],
+          [
+            83,
+            153,
+            143
+          ],
+          [
+            230,
+            229,
+            174
+          ]
+        ],
+        "materials": [
+          {
+            "mode": "filament",
+            "memory": 220,
+            "speed": 450,
+            "life": 190,
+            "alpha": 35,
+            "branch": 190,
+            "color": 0,
+            "width": 1,
+            "lut": [
+              150,
+              228,
+              180,
+              90
+            ]
+          },
+          {
+            "mode": "ink",
+            "memory": 140,
+            "speed": 450,
+            "life": 140,
+            "alpha": 45,
+            "branch": 80,
+            "color": 1,
+            "width": 1,
+            "lut": [
+              150,
+              220,
+              180,
+              90
+            ]
+          },
+          {
+            "mode": "dust",
+            "memory": 170,
+            "speed": 450,
+            "life": 100,
+            "alpha": 65,
+            "branch": 0,
+            "color": 2,
+            "width": 1,
+            "lut": [
+              150,
+              220,
+              180,
+              90
+            ]
+          }
+        ],
+        "fields": [
+          {
+            "type": "radial",
+            "x": 95,
+            "y": 75,
+            "strength": 500,
+            "radius": 170,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "radial",
+            "x": 225,
+            "y": 75,
+            "strength": 500,
+            "radius": 175,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "radial",
+            "x": 161,
+            "y": 195,
+            "strength": -336,
+            "radius": 160,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "vortex",
+            "x": 161,
+            "y": 118,
+            "strength": 310,
+            "radius": 165,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          },
+          {
+            "type": "trail",
+            "x": 0,
+            "y": 0,
+            "strength": 160,
+            "radius": 420,
+            "period": 64,
+            "dx": 256,
+            "dy": 0,
+            "mask": [
+              0,
+              0,
+              320,
+              240
+            ],
+            "start": 0,
+            "end": 240
+          }
+        ],
+        "emitters": [
+          {
+            "shape": "line",
+            "x": 64,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 95,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 126,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 157,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 188,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 219,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 250,
+            "y": 215,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 0,
+            "vy": -500,
+            "rate": 2,
+            "start": 0,
+            "end": 160,
+            "material": 0
+          },
+          {
+            "shape": "line",
+            "x": 130,
+            "y": 126,
+            "dx": 60,
+            "dy": 4,
+            "spread": 1,
+            "vx": 0,
+            "vy": 0,
+            "rate": 4,
+            "start": 85,
+            "end": 190,
+            "material": 1
+          },
+          {
+            "shape": "line",
+            "x": 35,
+            "y": 155,
+            "dx": 5,
+            "dy": 0,
+            "spread": 1,
+            "vx": 400,
+            "vy": 0,
+            "rate": 3,
+            "start": 40,
+            "end": 200,
+            "material": 2
+          }
+        ],
+        "commands": [
+          {
+            "id": 0,
+            "tick": 108,
+            "type": "field-strength",
+            "target": 0,
+            "value": -290
+          },
+          {
+            "id": 1,
+            "tick": 145,
+            "type": "field-strength",
+            "target": 1,
+            "value": 330
+          }
+        ],
+        "lineage": {
+          "parent": "b00ae3cd4ebc6f7d",
+          "seed": 1330791240,
+          "operations": [
+            "fields.2.strength:-330→-336",
+            "fields.2.x:160→161",
+            "emitters.7.y:115→126",
+            "materials.0.memory:195→220",
+            "materials.0.lut.1:220→228",
+            "commands.1.tick:160→145",
+            "palette.1.1:193→194",
+            "seed:1558603383→3937470145"
+          ]
+        }
+      },
+      "receipt": {
+        "version": "fw-composition-experimental-v1",
+        "classification": "experimental CPU integer raster; not FW-012 canonical",
+        "recipeHash": "24d1445cf46d5bcf",
+        "tick": 240,
+        "rgbaHash": "3e5fd6d2b98b6e19",
+        "stateHash": "7eebf83e1dae8160",
+        "births": 2513,
+        "rejected": 1835,
+        "steps": 348986,
+        "marks": 490727,
+        "erased": 0,
+        "branches": 843,
+        "active": 903,
+        "descriptors": {
+          "occupied": 3725,
+          "negativeSpace": 73075,
+          "boundaryPixels": 1949,
+          "quadrants": [
+            9,
+            1263,
+            956,
+            1497
+          ],
+          "meanColor": [
+            134,
+            148,
+            93
+          ],
+          "orientation": [
+            45828,
+            28596,
+            26150,
+            39560,
+            55031,
+            29688,
+            72564,
+            51297
+          ]
+        }
+      }
+    }
+  ],
+  "cross": {
+    "recipe": {
+      "version": "fw-composition-experimental-v1",
+      "title": "The Fracture Choir",
+      "seed": 1405352538,
+      "width": 320,
+      "height": 240,
+      "ticks": 240,
+      "capacity": 2048,
+      "background": [
+        8,
+        12,
+        17
+      ],
+      "palette": [
+        [
+          79,
+          194,
+          186
+        ],
+        [
+          229,
+          149,
+          91
+        ],
+        [
+          234,
+          220,
+          177
+        ],
+        [
+          74,
+          90,
+          147
+        ]
+      ],
+      "materials": [
+        {
+          "mode": "filament",
+          "memory": 170,
+          "speed": 450,
+          "life": 140,
+          "alpha": 32,
+          "branch": 0,
+          "color": 0,
+          "width": 1,
+          "lut": [
+            150,
+            220,
+            180,
+            90
+          ]
+        },
+        {
+          "mode": "ink",
+          "memory": 105,
+          "speed": 450,
+          "life": 140,
+          "alpha": 25,
+          "branch": 0,
+          "color": 1,
+          "width": 1,
+          "lut": [
+            150,
+            220,
+            180,
+            90
+          ]
+        },
+        {
+          "mode": "dust",
+          "memory": 170,
+          "speed": 450,
+          "life": 80,
+          "alpha": 70,
+          "branch": 0,
+          "color": 2,
+          "width": 1,
+          "lut": [
+            150,
+            220,
+            180,
+            90
+          ]
+        },
+        {
+          "mode": "shard",
+          "memory": 80,
+          "speed": 450,
+          "life": 140,
+          "alpha": 48,
+          "branch": 0,
+          "color": 3,
+          "width": 1,
+          "lut": [
+            150,
+            220,
+            180,
+            90
+          ]
+        },
+        {
+          "mode": "erase",
+          "memory": 110,
+          "speed": 450,
+          "life": 140,
+          "alpha": 75,
+          "branch": 0,
+          "color": 0,
+          "width": 1,
+          "lut": [
+            150,
+            220,
+            180,
+            90
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "type": "fault",
+          "x": 161,
+          "y": 118,
+          "strength": 370,
+          "radius": 420,
+          "period": 64,
+          "dx": 256,
+          "dy": 76,
+          "mask": [
+            0,
+            0,
+            320,
+            240
+          ],
+          "start": 0,
+          "end": 240
+        },
+        {
+          "type": "flow",
+          "x": 0,
+          "y": 0,
+          "strength": 360,
+          "radius": 420,
+          "period": 64,
+          "dx": 235,
+          "dy": 35,
+          "mask": [
+            0,
+            0,
+            320,
+            240
+          ],
+          "start": 0,
+          "end": 240
+        },
+        {
+          "type": "quantize",
+          "x": 0,
+          "y": 0,
+          "strength": 180,
+          "radius": 420,
+          "period": 64,
+          "dx": 256,
+          "dy": 0,
+          "mask": [
+            0,
+            0,
+            320,
+            240
+          ],
+          "start": 0,
+          "end": 240
+        },
+        {
+          "type": "flow",
+          "x": 0,
+          "y": 0,
+          "strength": 140,
+          "radius": 420,
+          "period": 64,
+          "dx": 70,
+          "dy": 180,
+          "mask": [
+            0,
+            118,
+            320,
+            240
+          ],
+          "start": 0,
+          "end": 240
+        }
+      ],
+      "emitters": [
+        {
+          "shape": "line",
+          "x": 20,
+          "y": 30,
+          "dx": 15,
+          "dy": 0,
+          "spread": 1,
+          "vx": 430,
+          "vy": 0,
+          "rate": 2,
+          "start": 0,
+          "end": 155,
+          "material": 0
+        },
+        {
+          "shape": "line",
+          "x": 20,
+          "y": 49,
+          "dx": 15,
+          "dy": 0,
+          "spread": 1,
+          "vx": 430,
+          "vy": 0,
+          "rate": 2,
+          "start": 0,
+          "end": 155,
+          "material": 0
+        },
+        {
+          "shape": "line",
+          "x": 20,
+          "y": 68,
+          "dx": 15,
+          "dy": 0,
+          "spread": 1,
+          "vx": 430,
+          "vy": 0,
+          "rate": 2,
+          "start": 0,
+          "end": 155,
+          "material": 0
+        },
+        {
+          "shape": "line",
+          "x": 20,
+          "y": 87,
+          "dx": 15,
+          "dy": 0,
+          "spread": 1,
+          "vx": 430,
+          "vy": 0,
+          "rate": 2,
+          "start": 0,
+          "end": 155,
+          "material": 0
+        },
+        {
+          "shape": "line",
+          "x": 20,
+          "y": 106,
+          "dx": 15,
+          "dy": 0,
+          "spread": 1,
+          "vx": 430,
+          "vy": 0,
+          "rate": 2,
+          "start": 0,
+          "end": 155,
+          "material": 0
+        },
+        {
+          "shape": "line",
+          "x": 20,
+          "y": 125,
+          "dx": 15,
+          "dy": 0,
+          "spread": 1,
+          "vx": 430,
+          "vy": 0,
+          "rate": 2,
+          "start": 0,
+          "end": 155,
+          "material": 0
+        },
+        {
+          "shape": "line",
+          "x": 20,
+          "y": 144,
+          "dx": 15,
+          "dy": 0,
+          "spread": 1,
+          "vx": 430,
+          "vy": 0,
+          "rate": 2,
+          "start": 0,
+          "end": 155,
+          "material": 0
+        },
+        {
+          "shape": "line",
+          "x": 20,
+          "y": 163,
+          "dx": 15,
+          "dy": 0,
+          "spread": 1,
+          "vx": 430,
+          "vy": 0,
+          "rate": 2,
+          "start": 0,
+          "end": 155,
+          "material": 0
+        },
+        {
+          "shape": "line",
+          "x": 20,
+          "y": 182,
+          "dx": 15,
+          "dy": 0,
+          "spread": 1,
+          "vx": 430,
+          "vy": 0,
+          "rate": 2,
+          "start": 0,
+          "end": 155,
+          "material": 0
+        },
+        {
+          "shape": "line",
+          "x": 295,
+          "y": 42,
+          "dx": -14,
+          "dy": 0,
+          "spread": 1,
+          "vx": -420,
+          "vy": 0,
+          "rate": 2,
+          "start": 0,
+          "end": 165,
+          "material": 1
+        },
+        {
+          "shape": "line",
+          "x": 295,
+          "y": 62,
+          "dx": -14,
+          "dy": 0,
+          "spread": 1,
+          "vx": -420,
+          "vy": 0,
+          "rate": 2,
+          "start": 0,
+          "end": 165,
+          "material": 1
+        },
+        {
+          "shape": "line",
+          "x": 295,
+          "y": 82,
+          "dx": -14,
+          "dy": 0,
+          "spread": 1,
+          "vx": -420,
+          "vy": 0,
+          "rate": 2,
+          "start": 0,
+          "end": 165,
+          "material": 1
+        },
+        {
+          "shape": "line",
+          "x": 295,
+          "y": 102,
+          "dx": -14,
+          "dy": 0,
+          "spread": 1,
+          "vx": -420,
+          "vy": 0,
+          "rate": 2,
+          "start": 0,
+          "end": 165,
+          "material": 1
+        },
+        {
+          "shape": "line",
+          "x": 295,
+          "y": 122,
+          "dx": -14,
+          "dy": 0,
+          "spread": 1,
+          "vx": -420,
+          "vy": 0,
+          "rate": 2,
+          "start": 0,
+          "end": 165,
+          "material": 1
+        },
+        {
+          "shape": "line",
+          "x": 295,
+          "y": 142,
+          "dx": -14,
+          "dy": 0,
+          "spread": 1,
+          "vx": -420,
+          "vy": 0,
+          "rate": 2,
+          "start": 0,
+          "end": 165,
+          "material": 1
+        },
+        {
+          "shape": "line",
+          "x": 295,
+          "y": 162,
+          "dx": -14,
+          "dy": 0,
+          "spread": 1,
+          "vx": -420,
+          "vy": 0,
+          "rate": 2,
+          "start": 0,
+          "end": 165,
+          "material": 1
+        },
+        {
+          "shape": "line",
+          "x": 295,
+          "y": 182,
+          "dx": -14,
+          "dy": 0,
+          "spread": 1,
+          "vx": -420,
+          "vy": 0,
+          "rate": 2,
+          "start": 0,
+          "end": 165,
+          "material": 1
+        },
+        {
+          "shape": "line",
+          "x": 145,
+          "y": 16,
+          "dx": 30,
+          "dy": 0,
+          "spread": 1,
+          "vx": 0,
+          "vy": 420,
+          "rate": 4,
+          "start": 75,
+          "end": 190,
+          "material": 2
+        }
+      ],
+      "commands": [
+        {
+          "id": 0,
+          "tick": 91,
+          "type": "field-strength",
+          "target": 0,
+          "value": -285
+        },
+        {
+          "id": 1,
+          "tick": 133,
+          "type": "field-x",
+          "target": 1,
+          "value": 188
+        },
+        {
+          "id": 2,
+          "tick": 174,
+          "type": "field-strength",
+          "target": 1,
+          "value": -380
+        }
+      ],
+      "lineage": {
+        "parent": "0d84b3e716d2a278",
+        "seed": 12345,
+        "operations": [
+          "field 1 from 9430d37b81279b7c field 0"
+        ]
+      }
+    },
+    "receipt": {
+      "version": "fw-composition-experimental-v1",
+      "classification": "experimental CPU integer raster; not FW-012 canonical",
+      "recipeHash": "b944012d7d80aa5a",
+      "tick": 240,
+      "rgbaHash": "3b7be36dec7d1f79",
+      "stateHash": "e2ae4c5614d5b6c8",
+      "births": 3860,
+      "rejected": 2030,
+      "steps": 361726,
+      "marks": 605971,
+      "erased": 0,
+      "branches": 0,
+      "active": 738,
+      "descriptors": {
+        "occupied": 22487,
+        "negativeSpace": 54313,
+        "boundaryPixels": 7842,
+        "quadrants": [
+          5035,
+          5041,
+          8824,
+          3587
+        ],
+        "meanColor": [
+          98,
+          137,
+          120
+        ],
+        "orientation": [
+          158729,
+          53211,
+          67671,
+          3536,
+          52262,
+          256,
+          12710,
+          11612
+        ]
+      }
+    }
+  }
+}

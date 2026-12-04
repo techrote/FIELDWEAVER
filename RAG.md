@@ -599,3 +599,7 @@ These are intentionally outside the committed initial roadmap unless promoted by
 - plugin ecosystem.
 
 Deferred ideas must not distort the initial architecture unless the foundational choice is cheap and clearly beneficial.
+
+## Experimental composition renaissance 002 (Draft/HOLD)
+
+The isolated `fw-composition-experimental-v1` sibling engine adds finite-plate integer field/agent composition, ordered deposition and erasure, mutation and a separate creative workshop. It does not modify or extend the semantics of canonical FW-012 or `fw-recipe-v1`; experimental receipts and rendering are explicitly distinguished. See `docs/COMPOSITION_RENAISSANCE_002.md` for bounds, evaluator launch, lineage and outstanding qualification.

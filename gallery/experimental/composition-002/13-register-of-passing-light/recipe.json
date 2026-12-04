@@ -1,0 +1,1228 @@
+{
+  "version": "fw-composition-experimental-v2",
+  "title": "The Register of Passing Light",
+  "seed": 3186821441,
+  "width": 512,
+  "height": 384,
+  "ticks": 360,
+  "capacity": 2048,
+  "background": [
+    8,
+    13,
+    20
+  ],
+  "palette": [
+    [
+      56,
+      166,
+      180
+    ],
+    [
+      210,
+      142,
+      75
+    ],
+    [
+      212,
+      220,
+      190
+    ],
+    [
+      143,
+      101,
+      187
+    ],
+    [
+      82,
+      117,
+      139
+    ]
+  ],
+  "materials": [
+    {
+      "mode": "filament",
+      "memory": 145,
+      "speed": 500,
+      "life": 190,
+      "alpha": 24,
+      "branch": 0,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        125,
+        210,
+        180,
+        75
+      ]
+    },
+    {
+      "mode": "filament",
+      "memory": 125,
+      "speed": 500,
+      "life": 180,
+      "alpha": 24,
+      "branch": 0,
+      "color": 1,
+      "width": 1,
+      "lut": [
+        125,
+        210,
+        180,
+        75
+      ]
+    },
+    {
+      "mode": "dust",
+      "memory": 155,
+      "speed": 500,
+      "life": 90,
+      "alpha": 58,
+      "branch": 0,
+      "color": 2,
+      "width": 1,
+      "lut": [
+        125,
+        210,
+        180,
+        75
+      ]
+    },
+    {
+      "mode": "shard",
+      "memory": 125,
+      "speed": 500,
+      "life": 115,
+      "alpha": 28,
+      "branch": 0,
+      "color": 3,
+      "width": 1,
+      "lut": [
+        125,
+        210,
+        180,
+        75
+      ]
+    },
+    {
+      "mode": "erase",
+      "memory": 85,
+      "speed": 500,
+      "life": 100,
+      "alpha": 80,
+      "branch": 0,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        125,
+        210,
+        180,
+        75
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "type": "vortex",
+      "x": 154,
+      "y": 139,
+      "strength": 510,
+      "radius": 235,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        22,
+        20,
+        310,
+        290
+      ],
+      "start": 0,
+      "end": 360,
+      "maskShape": "ellipse"
+    },
+    {
+      "type": "vortex",
+      "x": 344,
+      "y": 220,
+      "strength": -500,
+      "radius": 235,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        198,
+        78,
+        490,
+        370
+      ],
+      "start": 0,
+      "end": 360,
+      "maskShape": "ellipse"
+    },
+    {
+      "type": "radial",
+      "x": 154,
+      "y": 139,
+      "strength": 160,
+      "radius": 175,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        22,
+        20,
+        310,
+        290
+      ],
+      "start": 0,
+      "end": 360,
+      "maskShape": "ellipse"
+    },
+    {
+      "type": "radial",
+      "x": 344,
+      "y": 220,
+      "strength": -110,
+      "radius": 190,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        198,
+        78,
+        490,
+        370
+      ],
+      "start": 0,
+      "end": 360,
+      "maskShape": "ellipse"
+    },
+    {
+      "type": "flow",
+      "x": 0,
+      "y": 0,
+      "strength": 230,
+      "radius": 280,
+      "period": 96,
+      "dx": 256,
+      "dy": 38,
+      "mask": [
+        0,
+        95,
+        512,
+        285
+      ],
+      "start": 0,
+      "end": 360,
+      "maskShape": "rect"
+    },
+    {
+      "type": "trail",
+      "x": 0,
+      "y": 0,
+      "strength": -140,
+      "radius": 280,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        512,
+        384
+      ],
+      "start": 0,
+      "end": 360,
+      "maskShape": "rect"
+    },
+    {
+      "type": "quantize",
+      "x": 0,
+      "y": 0,
+      "strength": 155,
+      "radius": 280,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        228,
+        0,
+        285,
+        384
+      ],
+      "start": 0,
+      "end": 360,
+      "maskShape": "rect"
+    }
+  ],
+  "emitters": [
+    {
+      "shape": "line",
+      "x": 27,
+      "y": 57,
+      "dx": 13,
+      "dy": 0,
+      "spread": 2,
+      "vx": 430,
+      "vy": 0,
+      "rate": 2,
+      "start": 0,
+      "end": 210,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 27,
+      "y": 85,
+      "dx": 13,
+      "dy": 0,
+      "spread": 2,
+      "vx": 430,
+      "vy": 0,
+      "rate": 2,
+      "start": 0,
+      "end": 210,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 27,
+      "y": 113,
+      "dx": 13,
+      "dy": 0,
+      "spread": 2,
+      "vx": 430,
+      "vy": 0,
+      "rate": 2,
+      "start": 0,
+      "end": 210,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 27,
+      "y": 141,
+      "dx": 13,
+      "dy": 0,
+      "spread": 2,
+      "vx": 430,
+      "vy": 0,
+      "rate": 2,
+      "start": 0,
+      "end": 210,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 27,
+      "y": 169,
+      "dx": 13,
+      "dy": 0,
+      "spread": 2,
+      "vx": 430,
+      "vy": 0,
+      "rate": 2,
+      "start": 0,
+      "end": 210,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 27,
+      "y": 197,
+      "dx": 13,
+      "dy": 0,
+      "spread": 2,
+      "vx": 430,
+      "vy": 0,
+      "rate": 2,
+      "start": 0,
+      "end": 210,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 27,
+      "y": 225,
+      "dx": 13,
+      "dy": 0,
+      "spread": 2,
+      "vx": 430,
+      "vy": 0,
+      "rate": 2,
+      "start": 0,
+      "end": 210,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 480,
+      "y": 126,
+      "dx": -13,
+      "dy": 0,
+      "spread": 2,
+      "vx": -430,
+      "vy": 0,
+      "rate": 2,
+      "start": 0,
+      "end": 215,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 480,
+      "y": 154,
+      "dx": -13,
+      "dy": 0,
+      "spread": 2,
+      "vx": -430,
+      "vy": 0,
+      "rate": 2,
+      "start": 0,
+      "end": 215,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 480,
+      "y": 182,
+      "dx": -13,
+      "dy": 0,
+      "spread": 2,
+      "vx": -430,
+      "vy": 0,
+      "rate": 2,
+      "start": 0,
+      "end": 215,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 480,
+      "y": 210,
+      "dx": -13,
+      "dy": 0,
+      "spread": 2,
+      "vx": -430,
+      "vy": 0,
+      "rate": 2,
+      "start": 0,
+      "end": 215,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 480,
+      "y": 238,
+      "dx": -13,
+      "dy": 0,
+      "spread": 2,
+      "vx": -430,
+      "vy": 0,
+      "rate": 2,
+      "start": 0,
+      "end": 215,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 480,
+      "y": 266,
+      "dx": -13,
+      "dy": 0,
+      "spread": 2,
+      "vx": -430,
+      "vy": 0,
+      "rate": 2,
+      "start": 0,
+      "end": 215,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 480,
+      "y": 294,
+      "dx": -13,
+      "dy": 0,
+      "spread": 2,
+      "vx": -430,
+      "vy": 0,
+      "rate": 2,
+      "start": 0,
+      "end": 215,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 99,
+      "y": 43,
+      "dx": 130,
+      "dy": 0,
+      "spread": 2,
+      "vx": 0,
+      "vy": 440,
+      "rate": 3,
+      "start": 32,
+      "end": 120,
+      "material": 2
+    },
+    {
+      "shape": "line",
+      "x": 285,
+      "y": 346,
+      "dx": 120,
+      "dy": 0,
+      "spread": 2,
+      "vx": 0,
+      "vy": -440,
+      "rate": 3,
+      "start": 85,
+      "end": 180,
+      "material": 2
+    },
+    {
+      "shape": "line",
+      "x": 237,
+      "y": 37,
+      "dx": 15,
+      "dy": 0,
+      "spread": 2,
+      "vx": 0,
+      "vy": 480,
+      "rate": 3,
+      "start": 70,
+      "end": 210,
+      "material": 3
+    },
+    {
+      "shape": "line",
+      "x": 268,
+      "y": 342,
+      "dx": -15,
+      "dy": 0,
+      "spread": 2,
+      "vx": 0,
+      "vy": -480,
+      "rate": 3,
+      "start": 95,
+      "end": 235,
+      "material": 3
+    },
+    {
+      "shape": "line",
+      "x": 231,
+      "y": 183,
+      "dx": 50,
+      "dy": 0,
+      "spread": 2,
+      "vx": 450,
+      "vy": 0,
+      "rate": 4,
+      "start": 155,
+      "end": 210,
+      "material": 4
+    }
+  ],
+  "commands": [
+    {
+      "id": 2,
+      "tick": 40,
+      "type": "palette-r",
+      "target": 0,
+      "value": 56
+    },
+    {
+      "id": 3,
+      "tick": 45,
+      "type": "palette-r",
+      "target": 0,
+      "value": 61
+    },
+    {
+      "id": 4,
+      "tick": 50,
+      "type": "palette-r",
+      "target": 0,
+      "value": 67
+    },
+    {
+      "id": 5,
+      "tick": 55,
+      "type": "palette-r",
+      "target": 0,
+      "value": 72
+    },
+    {
+      "id": 6,
+      "tick": 60,
+      "type": "palette-r",
+      "target": 0,
+      "value": 78
+    },
+    {
+      "id": 7,
+      "tick": 65,
+      "type": "palette-r",
+      "target": 0,
+      "value": 83
+    },
+    {
+      "id": 8,
+      "tick": 70,
+      "type": "palette-r",
+      "target": 0,
+      "value": 89
+    },
+    {
+      "id": 27,
+      "tick": 70,
+      "type": "palette-b",
+      "target": 1,
+      "value": 75
+    },
+    {
+      "id": 9,
+      "tick": 75,
+      "type": "palette-r",
+      "target": 0,
+      "value": 94
+    },
+    {
+      "id": 28,
+      "tick": 75,
+      "type": "palette-b",
+      "target": 1,
+      "value": 79
+    },
+    {
+      "id": 10,
+      "tick": 80,
+      "type": "palette-r",
+      "target": 0,
+      "value": 100
+    },
+    {
+      "id": 29,
+      "tick": 80,
+      "type": "palette-b",
+      "target": 1,
+      "value": 83
+    },
+    {
+      "id": 11,
+      "tick": 85,
+      "type": "palette-r",
+      "target": 0,
+      "value": 105
+    },
+    {
+      "id": 30,
+      "tick": 85,
+      "type": "palette-b",
+      "target": 1,
+      "value": 88
+    },
+    {
+      "id": 12,
+      "tick": 90,
+      "type": "palette-r",
+      "target": 0,
+      "value": 111
+    },
+    {
+      "id": 31,
+      "tick": 90,
+      "type": "palette-b",
+      "target": 1,
+      "value": 92
+    },
+    {
+      "id": 13,
+      "tick": 95,
+      "type": "palette-r",
+      "target": 0,
+      "value": 116
+    },
+    {
+      "id": 32,
+      "tick": 95,
+      "type": "palette-b",
+      "target": 1,
+      "value": 96
+    },
+    {
+      "id": 14,
+      "tick": 100,
+      "type": "palette-r",
+      "target": 0,
+      "value": 122
+    },
+    {
+      "id": 33,
+      "tick": 100,
+      "type": "palette-b",
+      "target": 1,
+      "value": 101
+    },
+    {
+      "id": 15,
+      "tick": 105,
+      "type": "palette-r",
+      "target": 0,
+      "value": 127
+    },
+    {
+      "id": 34,
+      "tick": 105,
+      "type": "palette-b",
+      "target": 1,
+      "value": 105
+    },
+    {
+      "id": 16,
+      "tick": 110,
+      "type": "palette-r",
+      "target": 0,
+      "value": 133
+    },
+    {
+      "id": 35,
+      "tick": 110,
+      "type": "palette-b",
+      "target": 1,
+      "value": 109
+    },
+    {
+      "id": 17,
+      "tick": 115,
+      "type": "palette-r",
+      "target": 0,
+      "value": 138
+    },
+    {
+      "id": 36,
+      "tick": 115,
+      "type": "palette-b",
+      "target": 1,
+      "value": 114
+    },
+    {
+      "id": 18,
+      "tick": 120,
+      "type": "palette-r",
+      "target": 0,
+      "value": 144
+    },
+    {
+      "id": 37,
+      "tick": 120,
+      "type": "palette-b",
+      "target": 1,
+      "value": 118
+    },
+    {
+      "id": 19,
+      "tick": 125,
+      "type": "palette-r",
+      "target": 0,
+      "value": 149
+    },
+    {
+      "id": 38,
+      "tick": 125,
+      "type": "palette-b",
+      "target": 1,
+      "value": 123
+    },
+    {
+      "id": 20,
+      "tick": 130,
+      "type": "palette-r",
+      "target": 0,
+      "value": 155
+    },
+    {
+      "id": 39,
+      "tick": 130,
+      "type": "palette-b",
+      "target": 1,
+      "value": 127
+    },
+    {
+      "id": 21,
+      "tick": 135,
+      "type": "palette-r",
+      "target": 0,
+      "value": 160
+    },
+    {
+      "id": 40,
+      "tick": 135,
+      "type": "palette-b",
+      "target": 1,
+      "value": 131
+    },
+    {
+      "id": 55,
+      "tick": 135,
+      "type": "field-x",
+      "target": 1,
+      "value": 344
+    },
+    {
+      "id": 22,
+      "tick": 140,
+      "type": "palette-r",
+      "target": 0,
+      "value": 166
+    },
+    {
+      "id": 41,
+      "tick": 140,
+      "type": "palette-b",
+      "target": 1,
+      "value": 136
+    },
+    {
+      "id": 56,
+      "tick": 140,
+      "type": "field-x",
+      "target": 1,
+      "value": 342
+    },
+    {
+      "id": 23,
+      "tick": 145,
+      "type": "palette-r",
+      "target": 0,
+      "value": 171
+    },
+    {
+      "id": 42,
+      "tick": 145,
+      "type": "palette-b",
+      "target": 1,
+      "value": 140
+    },
+    {
+      "id": 57,
+      "tick": 145,
+      "type": "field-x",
+      "target": 1,
+      "value": 340
+    },
+    {
+      "id": 24,
+      "tick": 150,
+      "type": "palette-r",
+      "target": 0,
+      "value": 177
+    },
+    {
+      "id": 43,
+      "tick": 150,
+      "type": "palette-b",
+      "target": 1,
+      "value": 144
+    },
+    {
+      "id": 58,
+      "tick": 150,
+      "type": "field-x",
+      "target": 1,
+      "value": 338
+    },
+    {
+      "id": 25,
+      "tick": 155,
+      "type": "palette-r",
+      "target": 0,
+      "value": 182
+    },
+    {
+      "id": 44,
+      "tick": 155,
+      "type": "palette-b",
+      "target": 1,
+      "value": 149
+    },
+    {
+      "id": 59,
+      "tick": 155,
+      "type": "field-x",
+      "target": 1,
+      "value": 336
+    },
+    {
+      "id": 26,
+      "tick": 160,
+      "type": "palette-r",
+      "target": 0,
+      "value": 188
+    },
+    {
+      "id": 45,
+      "tick": 160,
+      "type": "palette-b",
+      "target": 1,
+      "value": 153
+    },
+    {
+      "id": 60,
+      "tick": 160,
+      "type": "field-x",
+      "target": 1,
+      "value": 333
+    },
+    {
+      "id": 46,
+      "tick": 165,
+      "type": "palette-b",
+      "target": 1,
+      "value": 158
+    },
+    {
+      "id": 61,
+      "tick": 165,
+      "type": "field-x",
+      "target": 1,
+      "value": 331
+    },
+    {
+      "id": 47,
+      "tick": 170,
+      "type": "palette-b",
+      "target": 1,
+      "value": 162
+    },
+    {
+      "id": 62,
+      "tick": 170,
+      "type": "field-x",
+      "target": 1,
+      "value": 329
+    },
+    {
+      "id": 48,
+      "tick": 175,
+      "type": "palette-b",
+      "target": 1,
+      "value": 166
+    },
+    {
+      "id": 63,
+      "tick": 175,
+      "type": "field-x",
+      "target": 1,
+      "value": 327
+    },
+    {
+      "id": 49,
+      "tick": 180,
+      "type": "palette-b",
+      "target": 1,
+      "value": 171
+    },
+    {
+      "id": 64,
+      "tick": 180,
+      "type": "field-x",
+      "target": 1,
+      "value": 325
+    },
+    {
+      "id": 50,
+      "tick": 185,
+      "type": "palette-b",
+      "target": 1,
+      "value": 175
+    },
+    {
+      "id": 65,
+      "tick": 185,
+      "type": "field-x",
+      "target": 1,
+      "value": 322
+    },
+    {
+      "id": 51,
+      "tick": 190,
+      "type": "palette-b",
+      "target": 1,
+      "value": 179
+    },
+    {
+      "id": 66,
+      "tick": 190,
+      "type": "field-x",
+      "target": 1,
+      "value": 320
+    },
+    {
+      "id": 76,
+      "tick": 190,
+      "type": "field-strength",
+      "target": 4,
+      "value": 230
+    },
+    {
+      "id": 52,
+      "tick": 195,
+      "type": "palette-b",
+      "target": 1,
+      "value": 184
+    },
+    {
+      "id": 67,
+      "tick": 195,
+      "type": "field-x",
+      "target": 1,
+      "value": 318
+    },
+    {
+      "id": 77,
+      "tick": 195,
+      "type": "field-strength",
+      "target": 4,
+      "value": 211
+    },
+    {
+      "id": 53,
+      "tick": 200,
+      "type": "palette-b",
+      "target": 1,
+      "value": 188
+    },
+    {
+      "id": 68,
+      "tick": 200,
+      "type": "field-x",
+      "target": 1,
+      "value": 316
+    },
+    {
+      "id": 78,
+      "tick": 200,
+      "type": "field-strength",
+      "target": 4,
+      "value": 192
+    },
+    {
+      "id": 54,
+      "tick": 205,
+      "type": "palette-b",
+      "target": 1,
+      "value": 193
+    },
+    {
+      "id": 69,
+      "tick": 205,
+      "type": "field-x",
+      "target": 1,
+      "value": 314
+    },
+    {
+      "id": 79,
+      "tick": 205,
+      "type": "field-strength",
+      "target": 4,
+      "value": 173
+    },
+    {
+      "id": 70,
+      "tick": 210,
+      "type": "field-x",
+      "target": 1,
+      "value": 311
+    },
+    {
+      "id": 80,
+      "tick": 210,
+      "type": "field-strength",
+      "target": 4,
+      "value": 154
+    },
+    {
+      "id": 71,
+      "tick": 215,
+      "type": "field-x",
+      "target": 1,
+      "value": 309
+    },
+    {
+      "id": 81,
+      "tick": 215,
+      "type": "field-strength",
+      "target": 4,
+      "value": 135
+    },
+    {
+      "id": 72,
+      "tick": 220,
+      "type": "field-x",
+      "target": 1,
+      "value": 307
+    },
+    {
+      "id": 82,
+      "tick": 220,
+      "type": "field-strength",
+      "target": 4,
+      "value": 116
+    },
+    {
+      "id": 73,
+      "tick": 225,
+      "type": "field-x",
+      "target": 1,
+      "value": 305
+    },
+    {
+      "id": 83,
+      "tick": 225,
+      "type": "field-strength",
+      "target": 4,
+      "value": 97
+    },
+    {
+      "id": 74,
+      "tick": 230,
+      "type": "field-x",
+      "target": 1,
+      "value": 303
+    },
+    {
+      "id": 84,
+      "tick": 230,
+      "type": "field-strength",
+      "target": 4,
+      "value": 78
+    },
+    {
+      "id": 75,
+      "tick": 235,
+      "type": "field-x",
+      "target": 1,
+      "value": 300
+    },
+    {
+      "id": 85,
+      "tick": 235,
+      "type": "field-strength",
+      "target": 4,
+      "value": 59
+    },
+    {
+      "id": 86,
+      "tick": 240,
+      "type": "field-strength",
+      "target": 4,
+      "value": 40
+    },
+    {
+      "id": 0,
+      "tick": 245,
+      "type": "freeze",
+      "target": 0,
+      "value": 1
+    },
+    {
+      "id": 87,
+      "tick": 245,
+      "type": "field-strength",
+      "target": 4,
+      "value": 20
+    },
+    {
+      "id": 88,
+      "tick": 250,
+      "type": "field-strength",
+      "target": 4,
+      "value": 1
+    },
+    {
+      "id": 1,
+      "tick": 253,
+      "type": "freeze",
+      "target": 0,
+      "value": 0
+    },
+    {
+      "id": 89,
+      "tick": 255,
+      "type": "field-strength",
+      "target": 4,
+      "value": -18
+    },
+    {
+      "id": 90,
+      "tick": 260,
+      "type": "field-strength",
+      "target": 4,
+      "value": -37
+    },
+    {
+      "id": 91,
+      "tick": 265,
+      "type": "field-strength",
+      "target": 4,
+      "value": -56
+    },
+    {
+      "id": 92,
+      "tick": 270,
+      "type": "field-strength",
+      "target": 4,
+      "value": -75
+    },
+    {
+      "id": 93,
+      "tick": 275,
+      "type": "field-strength",
+      "target": 4,
+      "value": -94
+    },
+    {
+      "id": 94,
+      "tick": 280,
+      "type": "field-strength",
+      "target": 4,
+      "value": -113
+    },
+    {
+      "id": 95,
+      "tick": 285,
+      "type": "field-strength",
+      "target": 4,
+      "value": -132
+    },
+    {
+      "id": 96,
+      "tick": 290,
+      "type": "field-strength",
+      "target": 4,
+      "value": -151
+    },
+    {
+      "id": 97,
+      "tick": 295,
+      "type": "field-strength",
+      "target": 4,
+      "value": -170
+    },
+    {
+      "id": 98,
+      "tick": 300,
+      "type": "field-strength",
+      "target": 4,
+      "value": -190
+    }
+  ],
+  "lineage": {
+    "parent": "7f7c83e58abd90ef",
+    "seed": 3186821441,
+    "operations": [
+      "ramp field-strength[4] 230 to -190 ticks 190..300 stride 5"
+    ]
+  }
+}

@@ -1,0 +1,379 @@
+{
+  "version": "fw-composition-experimental-v1",
+  "title": "Sediment of a Lost Meridian",
+  "seed": 1619903721,
+  "width": 320,
+  "height": 240,
+  "ticks": 240,
+  "capacity": 2048,
+  "background": [
+    8,
+    12,
+    17
+  ],
+  "palette": [
+    [
+      231,
+      202,
+      140
+    ],
+    [
+      157,
+      114,
+      89
+    ],
+    [
+      132,
+      181,
+      170
+    ],
+    [
+      210,
+      211,
+      196
+    ]
+  ],
+  "materials": [
+    {
+      "mode": "filament",
+      "memory": 170,
+      "speed": 450,
+      "life": 140,
+      "alpha": 32,
+      "branch": 0,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "ink",
+      "memory": 105,
+      "speed": 450,
+      "life": 140,
+      "alpha": 25,
+      "branch": 0,
+      "color": 1,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "dust",
+      "memory": 170,
+      "speed": 450,
+      "life": 80,
+      "alpha": 70,
+      "branch": 0,
+      "color": 2,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "shard",
+      "memory": 80,
+      "speed": 450,
+      "life": 140,
+      "alpha": 48,
+      "branch": 0,
+      "color": 3,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "erase",
+      "memory": 110,
+      "speed": 450,
+      "life": 140,
+      "alpha": 75,
+      "branch": 0,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "type": "flow",
+      "x": 0,
+      "y": 0,
+      "strength": 230,
+      "radius": 420,
+      "period": 64,
+      "dx": 256,
+      "dy": 15,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "wave",
+      "x": 50,
+      "y": 2,
+      "strength": 140,
+      "radius": 420,
+      "period": 110,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "fault",
+      "x": 160,
+      "y": 120,
+      "strength": 190,
+      "radius": 420,
+      "period": 64,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "trail",
+      "x": 0,
+      "y": 0,
+      "strength": -180,
+      "radius": 420,
+      "period": 64,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    }
+  ],
+  "emitters": [
+    {
+      "shape": "line",
+      "x": 18,
+      "y": 40,
+      "dx": 35,
+      "dy": 0,
+      "spread": 1,
+      "vx": 380,
+      "vy": 0,
+      "rate": 3,
+      "start": 0,
+      "end": 175,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 18,
+      "y": 57,
+      "dx": 35,
+      "dy": 0,
+      "spread": 1,
+      "vx": 380,
+      "vy": 0,
+      "rate": 3,
+      "start": 0,
+      "end": 175,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 18,
+      "y": 74,
+      "dx": 35,
+      "dy": 0,
+      "spread": 1,
+      "vx": 380,
+      "vy": 0,
+      "rate": 3,
+      "start": 0,
+      "end": 175,
+      "material": 2
+    },
+    {
+      "shape": "line",
+      "x": 18,
+      "y": 91,
+      "dx": 35,
+      "dy": 0,
+      "spread": 1,
+      "vx": 380,
+      "vy": 0,
+      "rate": 3,
+      "start": 0,
+      "end": 175,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 18,
+      "y": 108,
+      "dx": 35,
+      "dy": 0,
+      "spread": 1,
+      "vx": 380,
+      "vy": 0,
+      "rate": 3,
+      "start": 0,
+      "end": 175,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 18,
+      "y": 125,
+      "dx": 35,
+      "dy": 0,
+      "spread": 1,
+      "vx": 380,
+      "vy": 0,
+      "rate": 3,
+      "start": 0,
+      "end": 175,
+      "material": 2
+    },
+    {
+      "shape": "line",
+      "x": 18,
+      "y": 142,
+      "dx": 35,
+      "dy": 0,
+      "spread": 1,
+      "vx": 380,
+      "vy": 0,
+      "rate": 3,
+      "start": 0,
+      "end": 175,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 18,
+      "y": 159,
+      "dx": 35,
+      "dy": 0,
+      "spread": 1,
+      "vx": 380,
+      "vy": 0,
+      "rate": 3,
+      "start": 0,
+      "end": 175,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 18,
+      "y": 176,
+      "dx": 35,
+      "dy": 0,
+      "spread": 1,
+      "vx": 380,
+      "vy": 0,
+      "rate": 3,
+      "start": 0,
+      "end": 175,
+      "material": 2
+    },
+    {
+      "shape": "line",
+      "x": 18,
+      "y": 193,
+      "dx": 35,
+      "dy": 0,
+      "spread": 1,
+      "vx": 380,
+      "vy": 0,
+      "rate": 3,
+      "start": 0,
+      "end": 175,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 148,
+      "y": 18,
+      "dx": 6,
+      "dy": 200,
+      "spread": 1,
+      "vx": 80,
+      "vy": 0,
+      "rate": 2,
+      "start": 80,
+      "end": 190,
+      "material": 3
+    },
+    {
+      "shape": "line",
+      "x": 150,
+      "y": 20,
+      "dx": 12,
+      "dy": 0,
+      "spread": 1,
+      "vx": 0,
+      "vy": 500,
+      "rate": 5,
+      "start": 120,
+      "end": 200,
+      "material": 4
+    }
+  ],
+  "commands": [
+    {
+      "id": 0,
+      "tick": 77,
+      "type": "field-strength",
+      "target": 2,
+      "value": -190
+    },
+    {
+      "id": 1,
+      "tick": 136,
+      "type": "palette-shift",
+      "target": 0,
+      "value": 2
+    }
+  ],
+  "lineage": null
+}

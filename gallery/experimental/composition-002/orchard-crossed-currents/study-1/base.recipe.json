@@ -1,0 +1,535 @@
+{
+  "version": "fw-composition-experimental-v1",
+  "title": "Orchard of Crossed Currents — Study 1",
+  "seed": 426537647,
+  "width": 480,
+  "height": 360,
+  "ticks": 360,
+  "capacity": 2048,
+  "background": [
+    9,
+    14,
+    20
+  ],
+  "palette": [
+    [
+      136,
+      184,
+      142
+    ],
+    [
+      222,
+      170,
+      91
+    ],
+    [
+      107,
+      175,
+      181
+    ],
+    [
+      234,
+      225,
+      177
+    ],
+    [
+      143,
+      118,
+      177
+    ]
+  ],
+  "materials": [
+    {
+      "mode": "filament",
+      "memory": 120,
+      "speed": 550,
+      "life": 160,
+      "alpha": 20,
+      "branch": 100,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        155,
+        215,
+        165,
+        85
+      ]
+    },
+    {
+      "mode": "filament",
+      "memory": 135,
+      "speed": 550,
+      "life": 180,
+      "alpha": 31,
+      "branch": 45,
+      "color": 1,
+      "width": 1,
+      "lut": [
+        155,
+        215,
+        165,
+        85
+      ]
+    },
+    {
+      "mode": "dust",
+      "memory": 170,
+      "speed": 550,
+      "life": 90,
+      "alpha": 64,
+      "branch": 0,
+      "color": 3,
+      "width": 1,
+      "lut": [
+        155,
+        215,
+        165,
+        85
+      ]
+    },
+    {
+      "mode": "ink",
+      "memory": 130,
+      "speed": 550,
+      "life": 180,
+      "alpha": 24,
+      "branch": 0,
+      "color": 2,
+      "width": 1,
+      "lut": [
+        155,
+        215,
+        165,
+        85
+      ]
+    },
+    {
+      "mode": "erase",
+      "memory": 60,
+      "speed": 550,
+      "life": 180,
+      "alpha": 75,
+      "branch": 0,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        155,
+        215,
+        165,
+        85
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "type": "radial",
+      "x": 130,
+      "y": 130,
+      "strength": 180,
+      "radius": 230,
+      "period": 84,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        480,
+        360
+      ],
+      "start": 0,
+      "end": 360
+    },
+    {
+      "type": "radial",
+      "x": 350,
+      "y": 150,
+      "strength": 220,
+      "radius": 220,
+      "period": 84,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        480,
+        360
+      ],
+      "start": 0,
+      "end": 360
+    },
+    {
+      "type": "vortex",
+      "x": 125,
+      "y": 140,
+      "strength": 500,
+      "radius": 200,
+      "period": 84,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        255,
+        360
+      ],
+      "start": 0,
+      "end": 360
+    },
+    {
+      "type": "vortex",
+      "x": 355,
+      "y": 155,
+      "strength": -460,
+      "radius": 200,
+      "period": 84,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        225,
+        0,
+        480,
+        360
+      ],
+      "start": 0,
+      "end": 360
+    },
+    {
+      "type": "flow",
+      "x": 0,
+      "y": 0,
+      "strength": 220,
+      "radius": 240,
+      "period": 84,
+      "dx": 0,
+      "dy": -256,
+      "mask": [
+        0,
+        120,
+        480,
+        360
+      ],
+      "start": 0,
+      "end": 360
+    },
+    {
+      "type": "trail",
+      "x": 0,
+      "y": 0,
+      "strength": -100,
+      "radius": 240,
+      "period": 84,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        480,
+        360
+      ],
+      "start": 0,
+      "end": 360
+    },
+    {
+      "type": "wave",
+      "x": 10,
+      "y": 30,
+      "strength": 65,
+      "radius": 240,
+      "period": 128,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        480,
+        360
+      ],
+      "start": 0,
+      "end": 360
+    }
+  ],
+  "emitters": [
+    {
+      "shape": "line",
+      "x": 45,
+      "y": 300,
+      "dx": 18,
+      "dy": 0,
+      "spread": 2,
+      "vx": 0,
+      "vy": -500,
+      "rate": 2,
+      "start": 0,
+      "end": 220,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 70,
+      "y": 300,
+      "dx": 18,
+      "dy": 0,
+      "spread": 2,
+      "vx": 0,
+      "vy": -500,
+      "rate": 2,
+      "start": 0,
+      "end": 220,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 95,
+      "y": 300,
+      "dx": 18,
+      "dy": 0,
+      "spread": 2,
+      "vx": 0,
+      "vy": -500,
+      "rate": 2,
+      "start": 0,
+      "end": 220,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 120,
+      "y": 300,
+      "dx": 18,
+      "dy": 0,
+      "spread": 2,
+      "vx": 0,
+      "vy": -500,
+      "rate": 2,
+      "start": 0,
+      "end": 220,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 145,
+      "y": 300,
+      "dx": 18,
+      "dy": 0,
+      "spread": 2,
+      "vx": 0,
+      "vy": -500,
+      "rate": 2,
+      "start": 0,
+      "end": 220,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 170,
+      "y": 300,
+      "dx": 18,
+      "dy": 0,
+      "spread": 2,
+      "vx": 0,
+      "vy": -500,
+      "rate": 2,
+      "start": 0,
+      "end": 220,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 195,
+      "y": 300,
+      "dx": 18,
+      "dy": 0,
+      "spread": 2,
+      "vx": 0,
+      "vy": -500,
+      "rate": 2,
+      "start": 0,
+      "end": 220,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 220,
+      "y": 300,
+      "dx": 18,
+      "dy": 0,
+      "spread": 2,
+      "vx": 0,
+      "vy": -500,
+      "rate": 2,
+      "start": 0,
+      "end": 220,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 260,
+      "y": 315,
+      "dx": 18,
+      "dy": 0,
+      "spread": 2,
+      "vx": 0,
+      "vy": -500,
+      "rate": 2,
+      "start": 0,
+      "end": 230,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 285,
+      "y": 315,
+      "dx": 18,
+      "dy": 0,
+      "spread": 2,
+      "vx": 0,
+      "vy": -500,
+      "rate": 2,
+      "start": 0,
+      "end": 230,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 310,
+      "y": 315,
+      "dx": 18,
+      "dy": 0,
+      "spread": 2,
+      "vx": 0,
+      "vy": -500,
+      "rate": 2,
+      "start": 0,
+      "end": 230,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 335,
+      "y": 315,
+      "dx": 18,
+      "dy": 0,
+      "spread": 2,
+      "vx": 0,
+      "vy": -500,
+      "rate": 2,
+      "start": 0,
+      "end": 230,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 360,
+      "y": 315,
+      "dx": 18,
+      "dy": 0,
+      "spread": 2,
+      "vx": 0,
+      "vy": -500,
+      "rate": 2,
+      "start": 0,
+      "end": 230,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 385,
+      "y": 315,
+      "dx": 18,
+      "dy": 0,
+      "spread": 2,
+      "vx": 0,
+      "vy": -500,
+      "rate": 2,
+      "start": 0,
+      "end": 230,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 410,
+      "y": 315,
+      "dx": 18,
+      "dy": 0,
+      "spread": 2,
+      "vx": 0,
+      "vy": -500,
+      "rate": 2,
+      "start": 0,
+      "end": 230,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 35,
+      "y": 125,
+      "dx": 0,
+      "dy": 100,
+      "spread": 2,
+      "vx": 500,
+      "vy": 0,
+      "rate": 5,
+      "start": 55,
+      "end": 200,
+      "material": 3
+    },
+    {
+      "shape": "line",
+      "x": 445,
+      "y": 125,
+      "dx": 0,
+      "dy": 100,
+      "spread": 2,
+      "vx": -500,
+      "vy": 0,
+      "rate": 5,
+      "start": 70,
+      "end": 230,
+      "material": 3
+    },
+    {
+      "shape": "line",
+      "x": 180,
+      "y": 48,
+      "dx": 120,
+      "dy": 0,
+      "spread": 2,
+      "vx": 0,
+      "vy": 340,
+      "rate": 5,
+      "start": 120,
+      "end": 260,
+      "material": 2
+    },
+    {
+      "shape": "line",
+      "x": 236,
+      "y": 345,
+      "dx": 10,
+      "dy": -40,
+      "spread": 2,
+      "vx": 0,
+      "vy": -550,
+      "rate": 5,
+      "start": 185,
+      "end": 250,
+      "material": 4
+    }
+  ],
+  "commands": [
+    {
+      "id": 0,
+      "tick": 280,
+      "type": "palette-shift",
+      "target": 0,
+      "value": 1
+    }
+  ],
+  "lineage": {
+    "parent": "b00ae3cd4ebc6f7d",
+    "seed": 426537647,
+    "operations": [
+      "Authored enlarged orchard descendant; offset counter-rotating cells, upward flow and sparse erasure"
+    ]
+  }
+}

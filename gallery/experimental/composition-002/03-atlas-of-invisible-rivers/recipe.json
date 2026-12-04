@@ -1,0 +1,337 @@
+{
+  "version": "fw-composition-experimental-v1",
+  "title": "Atlas of Invisible Rivers",
+  "seed": 1466652876,
+  "width": 320,
+  "height": 240,
+  "ticks": 240,
+  "capacity": 2048,
+  "background": [
+    8,
+    12,
+    17
+  ],
+  "palette": [
+    [
+      88,
+      184,
+      224
+    ],
+    [
+      140,
+      217,
+      192
+    ],
+    [
+      222,
+      228,
+      187
+    ],
+    [
+      72,
+      100,
+      155
+    ]
+  ],
+  "materials": [
+    {
+      "mode": "filament",
+      "memory": 170,
+      "speed": 450,
+      "life": 140,
+      "alpha": 32,
+      "branch": 0,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "ink",
+      "memory": 105,
+      "speed": 450,
+      "life": 140,
+      "alpha": 25,
+      "branch": 0,
+      "color": 1,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "dust",
+      "memory": 170,
+      "speed": 450,
+      "life": 80,
+      "alpha": 70,
+      "branch": 0,
+      "color": 2,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "shard",
+      "memory": 80,
+      "speed": 450,
+      "life": 140,
+      "alpha": 48,
+      "branch": 0,
+      "color": 3,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "erase",
+      "memory": 110,
+      "speed": 450,
+      "life": 140,
+      "alpha": 75,
+      "branch": 0,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "type": "vortex",
+      "x": 105,
+      "y": 90,
+      "strength": 440,
+      "radius": 180,
+      "period": 64,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "vortex",
+      "x": 224,
+      "y": 156,
+      "strength": -420,
+      "radius": 195,
+      "period": 64,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "flow",
+      "x": 0,
+      "y": 0,
+      "strength": 170,
+      "radius": 420,
+      "period": 64,
+      "dx": 230,
+      "dy": 80,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "wave",
+      "x": 21,
+      "y": 40,
+      "strength": 85,
+      "radius": 420,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    }
+  ],
+  "emitters": [
+    {
+      "shape": "line",
+      "x": 8,
+      "y": 42,
+      "dx": 7,
+      "dy": 5,
+      "spread": 1,
+      "vx": 350,
+      "vy": 0,
+      "rate": 2,
+      "start": 0,
+      "end": 170,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 13,
+      "y": 67,
+      "dx": 7,
+      "dy": 5,
+      "spread": 1,
+      "vx": 350,
+      "vy": 0,
+      "rate": 2,
+      "start": 0,
+      "end": 170,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 18,
+      "y": 92,
+      "dx": 7,
+      "dy": 5,
+      "spread": 1,
+      "vx": 350,
+      "vy": 0,
+      "rate": 2,
+      "start": 0,
+      "end": 170,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 23,
+      "y": 117,
+      "dx": 7,
+      "dy": 5,
+      "spread": 1,
+      "vx": 350,
+      "vy": 0,
+      "rate": 2,
+      "start": 0,
+      "end": 170,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 28,
+      "y": 142,
+      "dx": 7,
+      "dy": 5,
+      "spread": 1,
+      "vx": 350,
+      "vy": 0,
+      "rate": 2,
+      "start": 0,
+      "end": 170,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 33,
+      "y": 167,
+      "dx": 7,
+      "dy": 5,
+      "spread": 1,
+      "vx": 350,
+      "vy": 0,
+      "rate": 2,
+      "start": 0,
+      "end": 170,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 38,
+      "y": 192,
+      "dx": 7,
+      "dy": 5,
+      "spread": 1,
+      "vx": 350,
+      "vy": 0,
+      "rate": 2,
+      "start": 0,
+      "end": 170,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 128,
+      "y": 15,
+      "dx": 44,
+      "dy": 0,
+      "spread": 1,
+      "vx": 0,
+      "vy": 320,
+      "rate": 5,
+      "start": 0,
+      "end": 145,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 302,
+      "y": 180,
+      "dx": -30,
+      "dy": 26,
+      "spread": 1,
+      "vx": -400,
+      "vy": 0,
+      "rate": 5,
+      "start": 60,
+      "end": 180,
+      "material": 2
+    }
+  ],
+  "commands": [
+    {
+      "id": 0,
+      "tick": 110,
+      "type": "field-x",
+      "target": 1,
+      "value": 250
+    },
+    {
+      "id": 1,
+      "tick": 154,
+      "type": "field-strength",
+      "target": 3,
+      "value": -110
+    }
+  ],
+  "lineage": null
+}
