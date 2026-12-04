@@ -31,7 +31,7 @@ function studio(E, originals, pngRGB){
  }
  function sync(){
    $("art-title").textContent=r.title;$("identity").textContent=E.VERSION+" · "+E.recipeHash(r);$("title").value=r.title;$("seed").value=r.seed;
-   $("seek").max=r.ticks;$("command-tick").max=r.ticks-1;
+   $("seek").max=r.ticks;$("command-tick").max=r.ticks-1;$("ramp-end").max=r.ticks-1;
    setup($("field-select"),r.fields.map((f,i)=>i+" · "+f.type),field);
    setup($("emitter-select"),r.emitters.map((e,i)=>i+" · "+e.shape+" / material "+e.material),emitter);
    setup($("material-select"),r.materials.map((m,i)=>i+" · "+m.mode),material);
@@ -79,6 +79,7 @@ function studio(E, originals, pngRGB){
  function remove(kind,index){edit("Remove "+kind+" "+index,n=>{const key=kind==="field"?"fields":"emitters";n[key].splice(index,1);n.commands=n.commands.filter(c=>!(c.type.startsWith(kind+"-")&&c.target===index));for(const c of n.commands)if(c.type.startsWith(kind+"-")&&c.target>index)c.target--;});}
  click("remove-field",()=>remove("field",field));click("remove-emitter",()=>remove("emitter",emitter));
  click("add-command",()=>edit("Add timeline event",n=>{let id=0;while(n.commands.some(c=>c.id===id))id++;n.commands.push({id,tick:Number($("command-tick").value),type:$("command-type").value,target:Number($("command-target").value),value:Number($("command-value").value)});}));
+ click("add-ramp",()=>{const number=id=>{if(!$(id).value.trim())throw Error("Ramp inputs required");return Number($(id).value);};const next=E.compileRamp(r,{type:$("command-type").value,target:number("command-target"),start:number("command-tick"),end:number("ramp-end"),stride:number("ramp-stride"),value:number("command-value")});adopt(next,"Added exact linear ramp");});
  function position(event){const b=$("plate").getBoundingClientRect();return [Math.max(0,Math.min(r.width-1,Math.floor((event.clientX-b.left)*r.width/b.width))),Math.max(0,Math.min(r.height-1,Math.floor((event.clientY-b.top)*r.height/b.height)))];}
  function place(x,y,kind){edit("Place "+kind,n=>{const o=kind==="field"?n.fields[field]:n.emitters[emitter];o.x=x;o.y=y;});}
  $("plate").addEventListener("pointerdown",event=>{if(event.button!==0)return;safe(()=>{const p=position(event),tool=$("canvas-tool").value;if(tool==="field"||tool==="emitter")place(...p,tool);else if(tool==="mask"){drag=p;$("plate").setPointerCapture(event.pointerId);}else status("Plate coordinate "+p.join(", "));});});

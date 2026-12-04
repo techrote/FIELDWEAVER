@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pURCqIB63yQAIpzejh+CnHrJPdQHTapx2ZemXcAWKbc='; style-src 'sha256-YSIDTlj7oBrzeSCOMU1Thp5kvXfRzuvrqfGOz8Rc+ic='; img-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HooIpdL48bCooTRaaeNjbIP+dwGKcWTlZxqzHmcppak='; style-src 'sha256-YSIDTlj7oBrzeSCOMU1Thp5kvXfRzuvrqfGOz8Rc+ic='; img-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>FIELDWEAVER · Experimental composition studio</title><style>:root{color-scheme:dark;--bg:#101419;--panel:#171e25;--ink:#e5e9df;--muted:#a2b1b5;--accent:#79c9b8;--line:#33404a;font:14px system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}header{padding:24px 30px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}h1{margin:5px 0;font-size:clamp(22px,3vw,32px)}h2{font-size:16px;margin:0 0 12px}p{color:var(--muted);margin:6px 0}small{letter-spacing:.15em;color:var(--accent)}a{color:var(--accent)}main{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);gap:20px;padding:20px;max-width:1550px;margin:auto}aside{min-width:0}section{padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:7px;margin-bottom:12px}label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);min-width:0}input,select,button{font:inherit;color:var(--ink);background:#202933;border:1px solid #465663;border-radius:4px;padding:8px;min-width:0;max-width:100%}input[type=color]{padding:2px;min-height:34px;width:100%}button{cursor:pointer;white-space:normal}button:hover{border-color:var(--accent)}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}aside label{margin-bottom:7px}.buttons,.transport{display:flex;flex-wrap:wrap;align-items:end;gap:7px;margin:8px 0}.buttons input,.transport input{max-width:118px}.editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}.editor-grid .wide{grid-column:1/-1}.worktop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}article{min-width:0}.canvas-frame{padding:12px;background:#080c11;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;min-height:200px}canvas{display:block;width:100%;height:auto;max-width:100%;image-rendering:auto;touch-action:none}#plate{max-height:65vh;object-fit:contain;width:auto;max-width:100%;height:auto;min-width: min(100%,320px);aspect-ratio:auto}progress{width:100%;height:10px;accent-color:var(--accent)}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font:12px ui-monospace,monospace;margin:8px 0 16px}#status{min-height:22px}.events{display:grid;gap:6px}.event{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0;font-size:12px}#family{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.variant{background:#11171c;border:1px solid var(--line);padding:8px;border-radius:5px}.variant p{font-size:11px}.variant canvas{margin-bottom:6px}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.comparison[hidden]{display:none}figure{margin:0;min-width:0}figcaption{color:var(--muted);font-size:12px;overflow-wrap:anywhere}footer{padding:20px;text-align:center;color:var(--muted);font-size:12px}#identity{overflow-wrap:anywhere;font:12px ui-monospace,monospace}.file input{max-width:210px}@media(max-width:750px){main{display:flex;flex-direction:column;padding:10px}article{order:-1}header{padding:16px;align-items:flex-start}.worktop{flex-wrap:wrap}.canvas-frame{padding:5px}}</style>
 <script type="module">function experimentalEngine() {
   const VERSION = "fw-composition-experimental-v1", Q=256;
@@ -71,6 +71,27 @@
   function ascii(s){const out=[];for(let i=0;i<s.length;i++){let v=s.charCodeAt(i);out.push(v&255,v>>>8);}return out;}
   const recipeHash=r=>hash(ascii(JSON.stringify(normalize(r))));
   function parse(text){if(typeof text!=="string"||text.length>limits.recipeBytes)throw new RangeError("Recipe input exceeds limit");return normalize(JSON.parse(text));}
+  // Compile bounded linear automation into ordinary v1 exact-tick commands.
+  // Existing recipes and replay semantics are untouched; no hidden clock.
+  function compileRamp(input, spec){
+    const p=normalize(input),r=normalize(p);
+    const {type,target,start,end,stride,value}=obj(spec,"ramp");
+    fieldsOnly(spec,["type","target","start","end","stride","value"],"ramp");
+    if(!["field-strength","field-x","field-y","emitter-x","emitter-y","emitter-rate"].includes(type))throw new RangeError("Ramp requires a numeric field or emitter command");
+    const pool=type.startsWith("field-")?r.fields:r.emitters;
+    int(target,0,pool.length-1,"ramp target");int(start,0,r.ticks-2,"ramp start");int(end,start+1,r.ticks-1,"ramp end");int(stride,1,end-start,"ramp stride");
+    const key=type.slice(type.indexOf("-")+1);
+    let from=pool[target][key];
+    for(const c of r.commands){if(c.type!==type||c.target!==target)continue;if(c.tick>=start&&c.tick<=end)throw new RangeError("Ramp overlaps existing automation");if(c.tick<start)from=c.value;}
+    const ticks=[];for(let t=start;t<end;t+=stride)ticks.push(t);ticks.push(end);
+    if(r.commands.length+ticks.length>limits.commands)throw new RangeError("Ramp exceeds command budget; increase stride");
+    const bounds=key==="strength"?[-768,768]:key==="x"?[0,r.width-1]:key==="y"?[0,r.height-1]:[0,32];
+    int(value,...bounds,"ramp endpoint");
+    const used=new Set(r.commands.map(c=>c.id));let id=0;
+    for(const tick of ticks){while(used.has(id))id++;r.commands.push({id,tick,type,target,value:from+div((value-from)*(tick-start),end-start)});used.add(id);}
+    r.lineage={parent:recipeHash(p),seed:p.seed,operations:["ramp "+type+"["+target+"] "+from+" to "+value+" ticks "+start+".."+end+" stride "+stride]};
+    return normalize(r);
+  }
   function create(input){
     const recipe=normalize(input), r=normalize(recipe), W=r.width,H=r.height,N=W*H;
     const rgba=new Uint8Array(N*4),density=new Uint8Array(N);for(let i=0;i<N;i++){rgba.set(r.background,i*4);rgba[i*4+3]=255;}
@@ -173,7 +194,7 @@
     const r=normalize(a),i=seed%a.fields.length,j=rand(seed,1,2,3)%b.fields.length;r.fields[i]={...b.fields[j],mask:[...b.fields[j].mask]};
     r.lineage={parent:recipeHash(a),seed,operations:["field "+i+" from "+recipeHash(b)+" field "+j]};return normalize(r);
   }
-  return {VERSION,limits,TYPES,MODES,SHAPES,COMMANDS,normalize,parse,recipeHash,create,mutate,recombine,hash};
+  return {VERSION,limits,TYPES,MODES,SHAPES,COMMANDS,normalize,parse,recipeHash,create,mutate,recombine,compileRamp,hash};
 }
 const engine = experimentalEngine();
 
@@ -276,7 +297,7 @@ function studio(E, originals, pngRGB){
  }
  function sync(){
    $("art-title").textContent=r.title;$("identity").textContent=E.VERSION+" · "+E.recipeHash(r);$("title").value=r.title;$("seed").value=r.seed;
-   $("seek").max=r.ticks;$("command-tick").max=r.ticks-1;
+   $("seek").max=r.ticks;$("command-tick").max=r.ticks-1;$("ramp-end").max=r.ticks-1;
    setup($("field-select"),r.fields.map((f,i)=>i+" · "+f.type),field);
    setup($("emitter-select"),r.emitters.map((e,i)=>i+" · "+e.shape+" / material "+e.material),emitter);
    setup($("material-select"),r.materials.map((m,i)=>i+" · "+m.mode),material);
@@ -324,6 +345,7 @@ function studio(E, originals, pngRGB){
  function remove(kind,index){edit("Remove "+kind+" "+index,n=>{const key=kind==="field"?"fields":"emitters";n[key].splice(index,1);n.commands=n.commands.filter(c=>!(c.type.startsWith(kind+"-")&&c.target===index));for(const c of n.commands)if(c.type.startsWith(kind+"-")&&c.target>index)c.target--;});}
  click("remove-field",()=>remove("field",field));click("remove-emitter",()=>remove("emitter",emitter));
  click("add-command",()=>edit("Add timeline event",n=>{let id=0;while(n.commands.some(c=>c.id===id))id++;n.commands.push({id,tick:Number($("command-tick").value),type:$("command-type").value,target:Number($("command-target").value),value:Number($("command-value").value)});}));
+ click("add-ramp",()=>{const number=id=>{if(!$(id).value.trim())throw Error("Ramp inputs required");return Number($(id).value);};const next=E.compileRamp(r,{type:$("command-type").value,target:number("command-target"),start:number("command-tick"),end:number("ramp-end"),stride:number("ramp-stride"),value:number("command-value")});adopt(next,"Added exact linear ramp");});
  function position(event){const b=$("plate").getBoundingClientRect();return [Math.max(0,Math.min(r.width-1,Math.floor((event.clientX-b.left)*r.width/b.width))),Math.max(0,Math.min(r.height-1,Math.floor((event.clientY-b.top)*r.height/b.height)))];}
  function place(x,y,kind){edit("Place "+kind,n=>{const o=kind==="field"?n.fields[field]:n.emitters[emitter];o.x=x;o.y=y;});}
  $("plate").addEventListener("pointerdown",event=>{if(event.button!==0)return;safe(()=>{const p=position(event),tool=$("canvas-tool").value;if(tool==="field"||tool==="emitter")place(...p,tool);else if(tool==="mask"){drag=p;$("plate").setPointerCapture(event.pointerId);}else status("Plate coordinate "+p.join(", "));});});
@@ -354,7 +376,7 @@ studio(E, originals, pngRGB);
 <div class="canvas-frame"><canvas id="plate" tabindex="0" aria-label="Experimental composition preview. Arrow keys move selected field or emitter; Enter places selected item at center."></canvas></div>
 <div class="transport"><button id="play">Play</button><button id="pause">Pause</button><button id="step">Step</button><label>Tick<input id="seek" type="number" min="0" step="1"></label><button id="seek-go">Seek</button><label>Rate<input id="rate" type="number" min="1" max="24" value="4"></label></div>
 <progress id="progress" value="0" max="240"></progress><p id="status" role="status" aria-live="polite"></p><pre id="diagnostics"></pre>
-<section><h2>05 · Timeline</h2><p>Record explicit tick commands. Editing restarts replay; no hidden wall-clock inputs.</p><div class="buttons"><label>Tick<input id="command-tick" type="number" min="0" value="60"></label><label>Operation<select id="command-type"></select></label><label>Target index<input id="command-target" type="number" min="0" value="0"></label><label>Value<input id="command-value" type="number" value="0"></label><button id="add-command">Add event</button></div><div id="timeline"></div></section>
+<section><h2>05 · Timeline</h2><p>Record explicit tick commands. Editing restarts replay; no hidden wall-clock inputs.</p><div class="buttons"><label>Tick<input id="command-tick" type="number" min="0" value="60"></label><label>Operation<select id="command-type"></select></label><label>Target index<input id="command-target" type="number" min="0" value="0"></label><label>Value<input id="command-value" type="number" value="0"></label><button id="add-command">Add event</button></div><div class="buttons"><label>Ramp end tick<input id="ramp-end" type="number" min="1" value="100"></label><label>Ramp stride<input id="ramp-stride" type="number" min="1" value="4"></label><button id="add-ramp">Add linear ramp</button></div><p>Use the event tick, numeric field/emitter operation, target and endpoint above. Ramps expand into ordinary exact tick commands; overlapping automation is refused.</p><div id="timeline"></div></section>
 <section><h2>06 · Evolution &amp; comparison</h2><div class="buttons"><label>Mutation seed<input id="mutation-seed" type="number" value="424242" min="0" max="4294967295"></label><button id="mutate">Generate 6 siblings</button><button id="pin">Pin A</button><button id="compare">Compare A/B</button><button id="cross">Recombine with A</button></div><div id="family"></div><div class="comparison" id="comparison" hidden><figure><canvas id="plate-a"></canvas><figcaption id="caption-a"></figcaption></figure><figure><canvas id="plate-b"></canvas><figcaption id="caption-b"></figcaption></figure></div></section>
 <section><h2>07 · Persistence</h2><div class="buttons"><button id="save">Save recipe</button><label class="file">Open recipe<input id="open" type="file" accept=".json,application/json"></label><button id="save-render">Save exact experimental PNG</button><button id="save-receipt">Save receipt</button></div><p>Saved recipes contain explicit inputs. PNG is generated from CPU pixels, not captured from the displayed canvas.</p></section>
 </article></main><footer>Local-first · bounded integer replay · experimental semantics · all accepted works remain separate</footer></body></html>

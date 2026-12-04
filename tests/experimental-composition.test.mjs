@@ -47,3 +47,18 @@ test('compressed RGB packaging independently roundtrips arbitrary colors',()=>{
 test('portable evaluator embeds exact script/style hashes, no remote dependency or legacy navigation',async()=>{
  const h=await readFile(new URL('../composition-evaluator.html',import.meta.url),'utf8');const script=h.match(/<script type="module">([\s\S]*?)<\/script>/)[1],style=h.match(/<style>([\s\S]*?)<\/style>/)[1];for(const x of [script,style])assert(h.includes('sha256-'+createHash('sha256').update(x).digest('base64')));assert(!h.includes('unsafe-inline'));assert(!h.includes('src="./'));assert(!h.includes('href="./'));assert(h.includes('fw-composition-experimental-v1'));
 });
+
+test('bounded ramp compilation preserves parent and expands to exact replayable events',()=>{
+ const parent=originals()[0],hash=E.recipeHash(parent),spec={type:'field-strength',target:0,start:10,end:30,stride:6,value:-230};
+ const r=E.compileRamp(parent,spec),manual=E.normalize({...parent,commands:[...parent.commands,...[10,16,22,28,30].map((tick,i)=>({id:3+i,tick,type:spec.type,target:0,value:370+Math.trunc(-600*(tick-10)/20)}))],lineage:r.lineage});
+ assert.equal(E.recipeHash(parent),hash);assert.equal(r.lineage.parent,hash);assert.deepEqual(r,manual);
+ assert.deepEqual(E.create(r).runTo(240).receipt(),E.create(manual).runTo(240).receipt());
+ assert.notEqual(E.create(r).runTo(240).receipt().rgbaHash,E.create(parent).runTo(240).receipt().rgbaHash);
+ for(const invalid of [{...spec,start:80,end:110},{...spec,type:'freeze'},{...spec,stride:0},{...spec,value:999},{...spec,end:240}])assert.throws(()=>E.compileRamp(parent,invalid));
+});
+test('maximum-duration experimental replay with ramp, interruption and recovery remains bounded',()=>{
+ const p=originals()[4];const long=E.normalize({...p,ticks:720,capacity:1024,fields:p.fields.map(f=>({...f,end:720})),emitters:p.emitters.map(e=>({...e,end:720})),commands:[...p.commands,{id:11,tick:350,type:'freeze',target:0,value:1},{id:12,tick:375,type:'freeze',target:0,value:0}]});
+ const r=E.compileRamp(long,{type:'field-strength',target:1,start:400,end:640,stride:10,value:420});
+ const run=E.create(r).runTo(350),frozen=run.pixels();run.runTo(375);assert.deepEqual(run.pixels(),frozen);
+ run.runTo(720);const receipt=run.receipt();assert.equal(receipt.tick,720);assert(receipt.steps<=E.limits.work);assert(receipt.active<=r.capacity);assert(receipt.births<=E.limits.births);assert.notDeepEqual(run.pixels(),frozen);assert.deepEqual(receipt,E.create(r).runTo(720).receipt());
+});

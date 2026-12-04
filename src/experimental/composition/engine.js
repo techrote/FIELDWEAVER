@@ -67,6 +67,27 @@ function experimentalEngine() {
   function ascii(s){const out=[];for(let i=0;i<s.length;i++){let v=s.charCodeAt(i);out.push(v&255,v>>>8);}return out;}
   const recipeHash=r=>hash(ascii(JSON.stringify(normalize(r))));
   function parse(text){if(typeof text!=="string"||text.length>limits.recipeBytes)throw new RangeError("Recipe input exceeds limit");return normalize(JSON.parse(text));}
+  // Compile bounded linear automation into ordinary v1 exact-tick commands.
+  // Existing recipes and replay semantics are untouched; no hidden clock.
+  function compileRamp(input, spec){
+    const p=normalize(input),r=normalize(p);
+    const {type,target,start,end,stride,value}=obj(spec,"ramp");
+    fieldsOnly(spec,["type","target","start","end","stride","value"],"ramp");
+    if(!["field-strength","field-x","field-y","emitter-x","emitter-y","emitter-rate"].includes(type))throw new RangeError("Ramp requires a numeric field or emitter command");
+    const pool=type.startsWith("field-")?r.fields:r.emitters;
+    int(target,0,pool.length-1,"ramp target");int(start,0,r.ticks-2,"ramp start");int(end,start+1,r.ticks-1,"ramp end");int(stride,1,end-start,"ramp stride");
+    const key=type.slice(type.indexOf("-")+1);
+    let from=pool[target][key];
+    for(const c of r.commands){if(c.type!==type||c.target!==target)continue;if(c.tick>=start&&c.tick<=end)throw new RangeError("Ramp overlaps existing automation");if(c.tick<start)from=c.value;}
+    const ticks=[];for(let t=start;t<end;t+=stride)ticks.push(t);ticks.push(end);
+    if(r.commands.length+ticks.length>limits.commands)throw new RangeError("Ramp exceeds command budget; increase stride");
+    const bounds=key==="strength"?[-768,768]:key==="x"?[0,r.width-1]:key==="y"?[0,r.height-1]:[0,32];
+    int(value,...bounds,"ramp endpoint");
+    const used=new Set(r.commands.map(c=>c.id));let id=0;
+    for(const tick of ticks){while(used.has(id))id++;r.commands.push({id,tick,type,target,value:from+div((value-from)*(tick-start),end-start)});used.add(id);}
+    r.lineage={parent:recipeHash(p),seed:p.seed,operations:["ramp "+type+"["+target+"] "+from+" to "+value+" ticks "+start+".."+end+" stride "+stride]};
+    return normalize(r);
+  }
   function create(input){
     const recipe=normalize(input), r=normalize(recipe), W=r.width,H=r.height,N=W*H;
     const rgba=new Uint8Array(N*4),density=new Uint8Array(N);for(let i=0;i<N;i++){rgba.set(r.background,i*4);rgba[i*4+3]=255;}
@@ -169,7 +190,7 @@ function experimentalEngine() {
     const r=normalize(a),i=seed%a.fields.length,j=rand(seed,1,2,3)%b.fields.length;r.fields[i]={...b.fields[j],mask:[...b.fields[j].mask]};
     r.lineage={parent:recipeHash(a),seed,operations:["field "+i+" from "+recipeHash(b)+" field "+j]};return normalize(r);
   }
-  return {VERSION,limits,TYPES,MODES,SHAPES,COMMANDS,normalize,parse,recipeHash,create,mutate,recombine,hash};
+  return {VERSION,limits,TYPES,MODES,SHAPES,COMMANDS,normalize,parse,recipeHash,create,mutate,recombine,compileRamp,hash};
 }
 const engine = experimentalEngine();
-export const {VERSION,limits,TYPES,MODES,SHAPES,COMMANDS,normalize,parse,recipeHash,create,mutate,recombine,hash}=engine;
+export const {VERSION,limits,TYPES,MODES,SHAPES,COMMANDS,normalize,parse,recipeHash,create,mutate,recombine,compileRamp,hash}=engine;
