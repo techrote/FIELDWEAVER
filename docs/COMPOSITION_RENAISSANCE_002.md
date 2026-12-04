@@ -52,3 +52,8 @@ Initial isolate timing was roughly 1.5–2.6 s per 320×240/240-tick final run, 
 ## Remaining work
 
 Independent review should improve artistic quality and mutation diversity, add actual smoothly interpolated timeline transitions, richer field masks, field-painting/legacy adapter and long-duration composition tests, evaluate worker/typed-array or WebGPU preview acceleration, and run the portable file in Windows Firefox. The present engine is a sibling experimental path, not a full extension of the legacy interpreter. Historical original recipes from #41/#57/#50 have not been executed in this environment.
+
+
+### Independent qualification workflow
+
+The dedicated experimental composition qualification workflow runs source-exact Node tests, standalone file rebuild comparison, three-repeat capacity profile and four seven-frame temporal sequences. Two real browser lanes exercise the actual served workshop and standalone file; they test backward seek and replay, edit/undo/redo, keyboard placement, recorded timeline event, matched A/B, six siblings, actual downloaded recipe, file-picker reopen, invalid import refusal and PNG save. Outputs are retained as workflow artifacts. These checks are requested evidence, not a claim that they have already passed.
