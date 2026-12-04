@@ -62,3 +62,11 @@ test('maximum-duration experimental replay with ramp, interruption and recovery 
  const run=E.create(r).runTo(350),frozen=run.pixels();run.runTo(375);assert.deepEqual(run.pixels(),frozen);
  run.runTo(720);const receipt=run.receipt();assert.equal(receipt.tick,720);assert(receipt.steps<=E.limits.work);assert(receipt.active<=r.capacity);assert(receipt.births<=E.limits.births);assert.notDeepEqual(run.pixels(),frozen);assert.deepEqual(receipt,E.create(r).runTo(720).receipt());
 });
+
+test('enlarged orchard studies reproduce authored ancestry, ramp lineage, exact pixels and intermediate frames',async()=>{
+ const root='orchard-crossed-currents/',manifest=await json(root+'manifest.json');assert.equal(manifest.originalParent,E.recipeHash(originals()[5]));assert.equal(manifest.records.length,3);
+ for(const record of manifest.records){const dir=root+record.path+'/',base=await json(dir+'base.recipe.json'),bridge=await json(dir+'bridge.recipe.json'),r=await json(dir+'recipe.json');assert.equal(base.lineage.parent,manifest.originalParent);assert.deepEqual(E.compileRamp(base,manifest.specA),bridge);assert.deepEqual(E.compileRamp(bridge,manifest.specB),r);assert.equal(E.recipeHash(base),record.baseHash);assert.equal(E.recipeHash(bridge),record.bridgeHash);
+ const run=E.create(r);
+ for(const frame of record.frames){run.runTo(frame.tick);const rec=run.receipt();assert.equal(rec.rgbaHash,frame.rgbaHash);assert.equal(rec.stateHash,frame.stateHash);assert.deepEqual(decodeRGB(await read(dir+frame.name),r.width,r.height),run.pixels());}
+ run.runTo(r.ticks);const rec=run.receipt();assert.deepEqual(rec,await json(dir+'receipt.json'));assert.equal(rec.rgbaHash,record.rgbaHash);assert.deepEqual(decodeRGB(await read(dir+'render.png'),r.width,r.height),run.pixels());assert.equal(rec.recipeHash,record.recipeHash);assert.equal(rec.stateHash,record.stateHash);}
+});

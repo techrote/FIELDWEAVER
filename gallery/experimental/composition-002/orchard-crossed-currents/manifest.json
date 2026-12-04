@@ -1,0 +1,78 @@
+{
+  "classification": "Experimental authored descendants / not admitted",
+  "engineSource": "35907010d0fd03fdf626129aeb60ef2aa26b0198",
+  "originalParent": "b00ae3cd4ebc6f7d",
+  "specA": {
+    "type": "field-x",
+    "target": 2,
+    "start": 85,
+    "end": 185,
+    "stride": 5,
+    "value": 190
+  },
+  "specB": {
+    "type": "field-x",
+    "target": 3,
+    "start": 95,
+    "end": 210,
+    "stride": 5,
+    "value": 285
+  },
+  "records": [
+    {
+      "path": "study-1",
+      "selected": true,
+      "recipeHash": "ebc0b172100e8c69",
+      "rgbaHash": "b63c6f83ef8abd43",
+      "stateHash": "1bff21211a9186e9",
+      "baseHash": "78207f4043bb7cde",
+      "bridgeHash": "08f25ba2e846f86d",
+      "occupied": 72033,
+      "branches": 425,
+      "rejected": 6116,
+      "pngBytes": 181414,
+      "frames": [
+        {
+          "tick": 120,
+          "name": "tick-120.png",
+          "rgbaHash": "0e9f9a6984a9dd00",
+          "stateHash": "d1856cd47c24555d"
+        },
+        {
+          "tick": 240,
+          "name": "tick-240.png",
+          "rgbaHash": "bb92d0ef1a845c86",
+          "stateHash": "9f8bc51e7d244a85"
+        }
+      ]
+    },
+    {
+      "path": "study-2",
+      "selected": false,
+      "recipeHash": "615000bf51d38d46",
+      "rgbaHash": "e96a8cbfd45e12c8",
+      "stateHash": "f325bf67b49f73f1",
+      "baseHash": "e9d48be12f49da6f",
+      "bridgeHash": "39b5fde23bc281d7",
+      "occupied": 77033,
+      "branches": 436,
+      "rejected": 6092,
+      "pngBytes": 191280,
+      "frames": []
+    },
+    {
+      "path": "study-3",
+      "selected": false,
+      "recipeHash": "f404af7d2fd779de",
+      "rgbaHash": "c129f8aaa27b38d1",
+      "stateHash": "39a6ee274f3c738b",
+      "baseHash": "b15e207c5106cf0e",
+      "bridgeHash": "7b6e4d8743148f16",
+      "occupied": 79403,
+      "branches": 429,
+      "rejected": 6080,
+      "pngBytes": 194322,
+      "frames": []
+    }
+  ]
+}
