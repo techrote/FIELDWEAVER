@@ -1,0 +1,49 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {inflateSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+import * as E from '../src/experimental/composition/engine.js';
+import {originals} from '../src/experimental/composition/originals.js';
+import {pngRGB} from '../scripts/experimental-png.mjs';
+import {normalizeRecipe} from '../src/recipe/index.js';
+const gallery=new URL('../gallery/experimental/composition-002/',import.meta.url);
+const read=p=>readFile(new URL(p,gallery));
+const json=async p=>JSON.parse(await read(p));
+function decodeRGB(bytes,w,h){
+ assert.deepEqual([...bytes.subarray(0,8)],[137,80,78,71,13,10,26,10]);let i=8,parts=[],ihdr=false;
+ while(i<bytes.length){const n=bytes.readUInt32BE(i),type=bytes.toString('ascii',i+4,i+8),data=bytes.subarray(i+8,i+8+n);if(type==='IHDR'){assert.equal(data.readUInt32BE(0),w);assert.equal(data.readUInt32BE(4),h);assert.equal(data[8],8);assert.equal(data[9],2);ihdr=true;}if(type==='IDAT')parts.push(data);i+=12+n;if(type==='IEND')break;}
+ assert(ihdr);const raw=inflateSync(Buffer.concat(parts));assert.equal(raw.length,h*(1+3*w));const rgba=new Uint8Array(w*h*4);
+ for(let y=0;y<h;y++){assert.equal(raw[y*(1+3*w)],0);for(let x=0;x<w;x++){let a=(y*w+x)*4,b=y*(1+3*w)+1+x*3;rgba.set(raw.subarray(b,b+3),a);rgba[a+3]=255;}}return rgba;
+}
+test('twelve source-bound original outputs reproduce recorded experimental pixels and state',async()=>{
+ const m=await json('manifest.json'),recipes=originals();assert.equal(recipes.length,12);assert.equal(m.records.length,12);const states=new Set(),images=new Set();
+ for(let i=0;i<recipes.length;i++){const r=recipes[i],record=m.records[i],path=record.path.split('/').at(-1);
+ const archived=await json(path+'/recipe.json');assert.deepEqual(r,archived);const run=E.create(E.parse(JSON.stringify(archived))).runTo(r.ticks),rec=run.receipt();assert.deepEqual(rec,await json(path+'/receipt.json'));assert.equal(rec.rgbaHash,record.rgbaHash);assert.equal(rec.stateHash,record.stateHash);assert.deepEqual(decodeRGB(await read(path+'/render.png'),r.width,r.height),run.pixels());states.add(rec.stateHash);images.add(rec.rgbaHash);
+ const early=E.create(r).runTo(100);assert.equal(early.receipt().rgbaHash,record.earlyHash);
+ if([0,4,5].includes(i))assert.deepEqual(decodeRGB(await read(path+'/tick-100.png'),r.width,r.height),early.pixels());
+ }assert.equal(states.size,12);assert.equal(images.size,12);
+});
+test('detached recipe, pixels, exact pause/resume and chronological commands',()=>{
+ const r=originals()[3],run=E.create(r);run.recipe.fields[0].strength=0;const pix=run.pixels();pix[0]=0;
+ run.runTo(120);const before=run.pixels();run.runTo(133);assert.deepEqual(run.pixels(),before);run.runTo(240);assert.deepEqual(run.receipt(),E.create(r).runTo(240).receipt());
+ const shuffled={...r,commands:[...r.commands].reverse()};assert.equal(E.recipeHash(r),E.recipeHash(shuffled));assert.throws(()=>run.runTo(100));
+});
+test('mutation descendants, adverse retention, and two-parent recombination',async()=>{
+ const atlas=await json('mutation-atlas.json'),r=originals()[5],h=E.recipeHash(r),rgba=new Set();assert.equal(atlas.parent,h);
+ for(let i=0;i<atlas.children.length;i++){const expected=atlas.children[i],child=E.mutate(r,atlas.seed,i);assert.deepEqual(child,expected.recipe);assert.equal(child.lineage.parent,h);assert.deepEqual(E.create(child).runTo(child.ticks).receipt(),expected.receipt);rgba.add(expected.receipt.rgbaHash);}
+ assert.equal(rgba.size,8);assert.equal(E.recipeHash(r),h);
+ const child=E.recombine(originals()[0],originals()[1],12345);assert.deepEqual(child,atlas.cross.recipe);assert.deepEqual(E.create(child).runTo(child.ticks).receipt(),atlas.cross.receipt);
+});
+test('invalid schemas, capacities, unknown keys, target references and masks refuse; legacy unchanged',()=>{
+ const r=originals()[0];for(const bad of [{...r,version:'fw-recipe-v1'},{...r,ticks:720,capacity:3072},{...r,width:768,height:768},{...r,fields:[{...r.fields[0],mask:[0,0,0,1]}]},{...r,commands:[r.commands[0],r.commands[0]]},{...r,commands:[{...r.commands[0],target:999}]},{...r,extra:true},{...r,seed:-1}])assert.throws(()=>E.normalize(bad));assert.throws(()=>E.parse('x'.repeat(E.limits.recipeBytes+1)));assert.throws(()=>normalizeRecipe(r));
+});
+test('experimental branching, erasure, and capacity saturation are witnessed',()=>{
+ const erase=E.create(originals()[4]).runTo(240).receipt(),branch=E.create(originals()[5]).runTo(240).receipt();assert(erase.erased>0);assert(branch.branches>0);assert(branch.rejected>0);assert(branch.active<=2048);assert(branch.steps<=E.limits.work);
+});
+test('compressed RGB packaging independently roundtrips arbitrary colors',()=>{
+ const pixels=new Uint8Array(64*64*4);for(let i=0;i<pixels.length;i+=4){pixels[i]=(i*11)&255;pixels[i+1]=(i>>2)&255;pixels[i+2]=(i>>5)&255;pixels[i+3]=255;}assert.deepEqual(decodeRGB(Buffer.from(pngRGB(64,64,pixels)),64,64),pixels);
+});
+test('portable evaluator embeds exact script/style hashes, no remote dependency or legacy navigation',async()=>{
+ const h=await readFile(new URL('../composition-evaluator.html',import.meta.url),'utf8');const script=h.match(/<script type="module">([\s\S]*?)<\/script>/)[1],style=h.match(/<style>([\s\S]*?)<\/style>/)[1];for(const x of [script,style])assert(h.includes('sha256-'+createHash('sha256').update(x).digest('base64')));assert(!h.includes('unsafe-inline'));assert(!h.includes('src="./'));assert(!h.includes('href="./'));assert(h.includes('fw-composition-experimental-v1'));
+});

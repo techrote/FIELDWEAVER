@@ -145,7 +145,7 @@ function experimentalEngine() {
       return {occupied,negativeSpace:N-occupied,boundaryPixels:edges,quadrants,meanColor:ch.map(n=>occupied?div(n,occupied):0),orientation:Array.from(orientation)};
     }
     function receipt(){return {version:VERSION,classification:"experimental CPU integer raster; not FW-012 canonical",recipeHash:recipeHash(recipe),tick,rgbaHash:hash(rgba),stateHash:hash(ascii(JSON.stringify({tick,ci,frozen,shift,nextId,births,rejected,steps,marks,erased,branches,fields:r.fields,emitters:r.emitters,agents,orientation:Array.from(orientation),densityHash:hash(density)}))),births,rejected,steps,marks,erased,branches,active:agents.length,descriptors:describe()};}
-    const api={recipe,step,runTo,receipt,pixels:()=>rgba.slice(),get tick(){return tick;}};
+    const api={get recipe(){return normalize(recipe);},step,runTo,receipt,pixels:()=>rgba.slice(),get tick(){return tick;}};
     return api;
   }
   function mutate(input,seed,index=0){
