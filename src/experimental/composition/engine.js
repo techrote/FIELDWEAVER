@@ -6,7 +6,7 @@ function experimentalEngine() {
   const mix=(n)=>{n=(n+0x9e3779b9)>>>0;n=Math.imul(n^(n>>>16),0x21f0aaad)>>>0;n=Math.imul(n^(n>>>15),0x735a2d97)>>>0;return(n^(n>>>15))>>>0;};
   const rand=(seed,a,b,c)=>mix((seed^Math.imul(a,0x85ebca6b)^Math.imul(b,0xc2b2ae35)^Math.imul(c,0x27d4eb2f))>>>0);
   const triangle=(n,p)=>{let x=((n%p)+p)%p;return x<p/2?div(x*512,p)-128:384-div(x*512,p);};
-  function int(n,min,max,label){if(!Number.isInteger(n)||n<min||n>max)throw new RangeError(label+" must be an integer in ["+min+","+max+"]");return n;}
+  function int(n,min,max,label){if(!Number.isInteger(n)||n<min||n>max)throw new RangeError(label+" must be an integer in ["+min+","+max+"]");return n===0?0:n;}
   function obj(o,label){if(!o||typeof o!=="object"||Array.isArray(o))throw new TypeError(label+" must be an object");return o;}
   function fieldsOnly(o,keys,label){for(const k of Object.keys(o))if(!keys.includes(k))throw new RangeError(label+": unknown key "+k);}
   function list(a,min,max,label){if(!Array.isArray(a)||a.length<min||a.length>max)throw new RangeError(label+" length outside limits");return a;}

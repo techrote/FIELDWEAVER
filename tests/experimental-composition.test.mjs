@@ -97,3 +97,9 @@ test('thirteenth original v2 artwork preserves every authored ramp and native te
  const rect=E.create({...r,fields:r.fields.map(f=>({...f,maskShape:'rect'}))}).runTo(r.ticks).receipt(),fixed=E.create({...r,commands:r.commands.filter(c=>!['palette-r','palette-g','palette-b'].includes(c.type))}).runTo(r.ticks).receipt();
  assert.equal(rect.rgbaHash,m.ablations.rect);assert.equal(fixed.rgbaHash,m.ablations.fixedPalette);assert.notEqual(final.rgbaHash,rect.rgbaHash);assert.notEqual(final.rgbaHash,fixed.rgbaHash);
 });
+
+test('integer recipe normalization canonicalizes signed zero before JSON persistence',()=>{
+ const base=originals()[4],p=E.normalize({...base,emitters:base.emitters.map(e=>({...e,vx:-0,vy:-0,dx:-0,dy:-0}))});
+ assert(p.emitters.every(e=>[e.vx,e.vy,e.dx,e.dy].every(v=>Object.is(v,0))));assert.deepEqual(p,E.parse(JSON.stringify(p)));
+ for(const index of [4,10]){const parent=originals()[index],r=E.explore(parent,index===4?0x874a6f31:0x79a31cce,1);assert.deepEqual(r,E.parse(JSON.stringify(r)));assert.deepEqual(E.create(r).runTo(r.ticks).receipt(),E.create(E.parse(JSON.stringify(r))).runTo(r.ticks).receipt());}
+});
