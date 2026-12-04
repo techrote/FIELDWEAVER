@@ -6,7 +6,7 @@ import hashlib
 import json
 archive, output = map(Path, sys.argv[1:3])
 root = Path.cwd()
-paths = [Path("composition-evaluator.html"), Path("docs/COMPOSITION_RENAISSANCE_002.md")]
+paths = [Path("composition-evaluator.html"), Path("docs/COMPOSITION_RENAISSANCE_002.md"), Path("docs/COMPOSITION_RENAISSANCE_REVIEW.md")]
 paths += sorted(p.relative_to(root) for p in (root/"gallery/experimental/composition-002").rglob("*") if p.is_file())
 manifest = {str(p.as_posix()): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
 if output.exists():

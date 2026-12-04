@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
-import {mkdir,mkdtemp,writeFile,readFile,unlink} from 'node:fs/promises';
+import {mkdir,mkdtemp,writeFile,readFile} from 'node:fs/promises';
 import * as E from '../src/experimental/composition/engine.js';
 import {pngRGB} from './experimental-png.mjs';
 import {resolve} from 'node:path';
@@ -63,12 +63,16 @@ try{
  await set('seek',25);await click('seek-go');await wait(async()=>{const s=await snapshot();return s.tick===25&&s.status.includes('Reached tick 25');});
  await set('command-type','field-strength');await set('command-target',0);await set('command-value',310);await click('record-live');const live=await wait(async()=>{const s=await snapshot();return s.tick===25&&s.status.includes('Reached tick 25')?s:null;});
  await set('seek',50);await click('seek-go');const v2=await wait(async()=>{const s=await snapshot();return s.tick===50&&s.status.includes('Reached tick 50')?s:null;});assert.notEqual(live.rgba,v2.rgba);
- await unlink(savedPath);await saveByKeyboard('save');const v2save=await completeDownload('fieldweaver-experimental.recipe.json',bytes=>{try{const recipe=E.parse(bytes.toString('utf8'));return recipe.version===E.VERSION2&&E.recipeHash(recipe)===v2.identity.split(' · ').at(-1);}catch{return false;}});
+ await saveByKeyboard('save');const v2save=await completeDownload('fieldweaver-experimental-v2.recipe.json',bytes=>{try{const recipe=E.parse(bytes.toString('utf8'));return recipe.version===E.VERSION2&&E.recipeHash(recipe)===v2.identity.split(' · ').at(-1);}catch{return false;}});
  const v2recipe=E.parse(v2save.bytes.toString('utf8'));assert.equal(E.create(v2recipe).runTo(50).receipt().rgbaHash,v2.rgba);
  await set('seed',9);await call('POST','/element/'+key+'/value',{text:v2save.path,value:Array.from(v2save.path)});await wait(async()=>{const s=await snapshot();return s.identity===v2.identity&&s.status.includes('Imported exact experimental recipe');});
  await set('new-width',160);await set('new-height',120);await set('new-ticks',60);await set('new-capacity',256);await click('new-composition');const fresh=await snapshot();assert(fresh.identity.startsWith(E.VERSION2));assert.notEqual(fresh.identity,v2.identity);
  await click('add-material');await click('remove-material');await click('add-color');await set('mutation-mode','explore');await click('mutate');const explored=await wait(async()=>{const s=await snapshot();return s.family===6&&s.status.includes('Six siblings ready')?s:null;},90000);
  assert(await exec("return [...document.querySelectorAll('.variant p')].every(p=>p.textContent.includes('orientation')&&p.textContent.includes('boundary'))"));
  await writeFile(resolve(dir,'screen.png'),Buffer.from(await call('GET','/screenshot'),'base64'));
- await writeFile(resolve(dir,'evidence.json'),JSON.stringify({browser,mode,capabilities:created.capabilities,initial,sought,replay,edited,placed,pair,family,child,final,savedRecipe:savedPath,savedPNG:savedPNG.path,downloadedPNGBytes:savedPNG.bytes.length,live,v2,fresh,explored},null,2));console.log('Experimental browser workflow passed',browser,mode);
+ const galleryURL=new URL('gallery/experimental/composition-002/review.html',url).href;await call('POST','/url',{url:galleryURL});
+ const gallery=await wait(async()=>{const s=await exec("return {title:document.title,images:[...document.images].map(i=>({src:i.currentSrc,width:i.naturalWidth,complete:i.complete})),scripts:document.scripts.length,links:[...document.links].map(a=>a.href)}");return s.title==='FIELDWEAVER experimental review'&&s.images.length===18&&s.images.every(i=>i.complete&&i.width>0)?s:null;});
+ assert.equal(gallery.scripts,0);assert(gallery.links.every(link=>link.startsWith(mode==='offline'?'file:':'http://127.0.0.1:4173/')));assert(gallery.images.every(i=>i.src.startsWith(mode==='offline'?'file:':'http://127.0.0.1:4173/')));
+ await writeFile(resolve(dir,'gallery.png'),Buffer.from(await call('GET','/screenshot'),'base64'));
+ await writeFile(resolve(dir,'evidence.json'),JSON.stringify({browser,mode,capabilities:created.capabilities,initial,sought,replay,edited,placed,pair,family,child,final,savedRecipe:savedPath,savedV2Recipe:v2save.path,savedPNG:savedPNG.path,downloadedPNGBytes:savedPNG.bytes.length,live,v2,fresh,explored,gallery},null,2));console.log('Experimental browser workflow passed',browser,mode);
 }finally{if(session)try{await request('DELETE','/session/'+session);}catch{}driver.kill('SIGTERM');await writeFile(resolve(dir,'webdriver.log'),log);}

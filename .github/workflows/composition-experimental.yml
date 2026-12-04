@@ -32,11 +32,15 @@ jobs:
       - name: Build and extract portable owner archive
         run: python3 scripts/package-composition-evaluator.py composition-owner.zip composition-extracted
       - name: Comparative capacity profiling
-        run: node scripts/benchmark-composition.mjs > composition-benchmark.json
+        run: |
+          node scripts/benchmark-composition.mjs > composition-benchmark.json
+          cat composition-benchmark.json
       - name: Fetch exact experimental performance baseline
         run: git fetch --no-tags --depth=1 origin 29d286f5a6b35a2e418c6e4661f132ef2e0510b9
       - name: Matched-work CPU and receipt profiling
-        run: node scripts/benchmark-composition-equivalent.mjs > composition-equivalent-profile.json
+        run: |
+          node scripts/benchmark-composition-equivalent.mjs > composition-equivalent-profile.json
+          cat composition-equivalent-profile.json
       - name: Generate extended temporal frame sequences
         run: node scripts/render-composition-sequences.mjs composition-sequences
       - uses: actions/upload-artifact@v4
@@ -100,7 +104,9 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin c6f5ecc0995071c45ae90a00d53ee23dc53b6641 23cd907ddf260baf5420b611fe8359d590fcd9dc 25e6de1906e3e5a4ee66345b8210028b47185507
       - name: Reproduce canonical donor pixels, provenance and 18 mutation lineages
-        run: node scripts/qualify-historical-composition.mjs > composition-historical.json
+        run: |
+          node scripts/qualify-historical-composition.mjs > composition-historical.json
+          cat composition-historical.json
       - uses: actions/upload-artifact@v4
         with:
           name: composition-historical-evidence
