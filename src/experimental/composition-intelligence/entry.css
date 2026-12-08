@@ -1,0 +1,14 @@
+.experimental-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.25rem;
+  padding: .65rem max(.75rem, calc((100vw - 1800px) / 2));
+  border-bottom: 1px solid #3d4436;
+  background: #171f20;
+  color: #b3b9ac;
+  font-size: .78rem;
+  line-height: 1.5;
+}
+.experimental-navigation a { color: #a9d9d2; text-underline-offset: .2em; }
+.experimental-navigation a:first-child { color: #efd0a0; font-weight: 700; }

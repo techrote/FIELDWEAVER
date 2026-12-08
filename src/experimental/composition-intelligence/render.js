@@ -169,7 +169,7 @@ export function createRaster(plate, options = {}) {
   };
 }
 
-function prepare(plate, journal, options) {
+function* prepareWork(plate, journal, options) {
   const frame = normalizeExport(plate, options), chunks = [];
   if (!journal || typeof journal[Symbol.iterator] !== 'function') throw new TypeError('Ordered segment iterable required');
   const columns = Math.ceil(frame.width / frame.tileWidth), rows = Math.ceil(frame.height / frame.tileHeight);
@@ -181,6 +181,7 @@ function prepare(plate, journal, options) {
     const chunk = Math.floor(count / CHUNK), at = (count % CHUNK) * STRIDE;
     if (!chunks[chunk]) chunks[chunk] = new Int32Array(CHUNK * STRIDE);
     chunks[chunk].set(g, at); count++;
+    if ((count & 2047) === 0) yield;
     if (g[5] > g[7] || g[6] > g[8] || (g[9] >>> 24) === 0) continue;
     coverageTests += (g[7] - g[5] + 1) * (g[8] - g[6] + 1);
     if (coverageTests > renderLimits.coverageTests) throw new RangeError('Raster coverage work budget exceeded');
@@ -195,6 +196,7 @@ function prepare(plate, journal, options) {
   const indices = new Uint32Array(references), cursors = starts.slice(0, -1);
   // Stable insertion in original journal order retains noncommutative alpha/erase.
   for (let i = 0; i < count; i++) {
+    if (i > 0 && (i & 4095) === 0) yield;
     const g = chunks[Math.floor(i / CHUNK)], at = (i % CHUNK) * STRIDE;
     if (g[at + 5] > g[at + 7] || g[at + 6] > g[at + 8] || (g[at + 9] >>> 24) === 0) continue;
     const left = Math.floor(g[at + 5] / frame.tileWidth), right = Math.floor(g[at + 7] / frame.tileWidth);
@@ -210,6 +212,32 @@ function prepare(plate, journal, options) {
   return {frame, chunks, starts, indices, columns, stats};
 }
 
+function prepare(plate, journal, options) {
+  const work = prepareWork(plate, journal, options);
+  let result;
+  do { result = work.next(); } while (!result.done);
+  return result.value;
+}
+async function prepareAsync(plate, journal, options, yieldControl) {
+  const work = prepareWork(plate, journal, options);
+  for (;;) {
+    cancelled(options.signal);
+    const result = work.next();
+    if (result.done) return result.value;
+    await yieldControl();
+  }
+}
+async function hashPixelsAsync(bytes, options, yieldControl) {
+  let hi = 0xcbf29ce4, lo = 0x84222325;
+  for (let i = 0; i < bytes.length; i++) {
+    if (i > 0 && (i & 1048575) === 0) { await yieldControl(); cancelled(options.signal); }
+    lo = (lo ^ bytes[i]) >>> 0;
+    const product = lo * 435;
+    hi = (Math.imul(hi, 435) + (lo << 8) + Math.floor(product / 4294967296)) >>> 0;
+    lo = product >>> 0;
+  }
+  return hi.toString(16).padStart(8, '0') + lo.toString(16).padStart(8, '0');
+}
 function rasterTile(prepared, id) {
   const {frame, chunks, starts, indices, columns} = prepared;
   const x = (id % columns) * frame.tileWidth, y = Math.floor(id / columns) * frame.tileHeight;
@@ -232,9 +260,9 @@ function assembleTile(output, width, tile) {
     output.set(tile.pixels.subarray(y * tile.width * 4, (y + 1) * tile.width * 4), ((y + tile.y) * width + tile.x) * 4);
   }
 }
-function completeImage(prepared, pixels) {
+function completeImage(prepared, pixels, pixelHash = hashPixels(pixels)) {
   return {version: RASTER_VERSION, width: prepared.frame.width, height: prepared.frame.height, pixels,
-    hash: hashPixels(pixels), frame: prepared.frame,
+    hash: pixelHash, frame: prepared.frame,
     stats: {...prepared.stats, assembledBytes: pixels.byteLength}};
 }
 
@@ -253,7 +281,7 @@ export async function renderJournalAsync(plate, journal, options = {}) {
   const frame = normalizeExport(plate, options); assertAssembly(frame);
   const yieldControl = options.yieldControl ?? (() => new Promise(resolve => setTimeout(resolve, 0)));
   await yieldControl(); cancelled(options.signal);
-  const prepared = prepare(plate, journal, options), pixels = new Uint8Array(frame.width * frame.height * 4);
+  const prepared = await prepareAsync(plate, journal, options, yieldControl), pixels = new Uint8Array(frame.width * frame.height * 4);
   for (let id = 0; id < prepared.stats.tiles; id++) {
     cancelled(options.signal);
     assembleTile(pixels, frame.width, rasterTile(prepared, id));
@@ -261,7 +289,7 @@ export async function renderJournalAsync(plate, journal, options = {}) {
     if (id + 1 < prepared.stats.tiles) await yieldControl();
   }
   cancelled(options.signal);
-  return completeImage(prepared, pixels);
+  return completeImage(prepared, pixels, await hashPixelsAsync(pixels, options, yieldControl));
 }
 
 const CRC_TABLE = Uint32Array.from({length: 256}, (_, n) => {
@@ -279,7 +307,7 @@ function finishChunk(bytes, offset, type, length) {
 
 // One final allocation, no JS byte arrays, spreads or duplicate raw scanlines.
 // Stored DEFLATE packaging is deterministic; the decoded RGBA identity is truth.
-export function encodePNG(width, height, pixels) {
+function* encodePNGWork(width, height, pixels) {
   integer(width, 1, renderLimits.dimension, 'PNG width'); integer(height, 1, renderLimits.dimension, 'PNG height');
   if (width * height > renderLimits.assembledPixels) throw new RangeError('PNG assembled pixel budget exceeded');
   if (!(pixels instanceof Uint8Array) || pixels.length !== width * height * 4) throw new RangeError('PNG requires exact RGBA8 buffer');
@@ -288,7 +316,7 @@ export function encodePNG(width, height, pixels) {
   const png = new Uint8Array(zLength + 57);
   png.set([137, 80, 78, 71, 13, 10, 26, 10]);
   u32(png, 16, width); u32(png, 20, height); png[24] = 8; png[25] = 6; finishChunk(png, 8, 'IHDR', 13);
-  let out = 41, raw = 0, a = 1, b = 0;
+  let out = 41, raw = 0, a = 1, b = 0, block = 0;
   png[out++] = 0x78; png[out++] = 0x01;
   while (raw < rawLength) {
     const length = Math.min(65535, rawLength - raw), inverse = (~length) & 65535;
@@ -302,18 +330,35 @@ export function encodePNG(width, height, pixels) {
       if ((i & 4095) === 4095) { a %= 65521; b %= 65521; }
     }
     a %= 65521; b %= 65521;
+    if ((++block & 7) === 0 && raw < rawLength) yield;
   }
   u32(png, out, ((b << 16) | a) >>> 0);
   finishChunk(png, 33, 'IDAT', zLength); finishChunk(png, 45 + zLength, 'IEND', 0);
   return png;
 }
 
+export function encodePNG(width, height, pixels) {
+  const work = encodePNGWork(width, height, pixels);
+  let result;
+  do { result = work.next(); } while (!result.done);
+  return result.value;
+}
+export async function encodePNGAsync(width, height, pixels, options = {}) {
+  const work = encodePNGWork(width, height, pixels);
+  const yieldControl = options.yieldControl ?? (() => new Promise(resolve => setTimeout(resolve, 0)));
+  for (;;) {
+    cancelled(options.signal);
+    const result = work.next();
+    if (result.done) return result.value;
+    await yieldControl();
+  }
+}
 export async function exportArtwork(run, options = {}) {
   if (!run || typeof run.iterateSegments !== 'function' || typeof run.receipt !== 'function') throw new TypeError('A v3 global simulation runner is required');
-  const tick = run.tick, recipe = run.recipe, source = run.receipt();
+  const tick = run.tick, recipe = run.recipe, source = typeof run.stateReceipt === 'function' ? run.stateReceipt() : run.receipt();
   const image = await renderJournalAsync(recipe, run.iterateSegments(), options);
   if (run.tick !== tick) throw new Error('Simulation advanced during export; pause it and export again');
-  const png = encodePNG(image.width, image.height, image.pixels);
+  const png = await encodePNGAsync(image.width, image.height, image.pixels, options);
   cancelled(options.signal);
   const receipt = {version: EXPORT_VERSION, classification: 'Experimental v3; global simulation followed by exact tiled CPU raster',
     rasterVersion: RASTER_VERSION, source, recipe, targetTick: tick, width: image.width, height: image.height,

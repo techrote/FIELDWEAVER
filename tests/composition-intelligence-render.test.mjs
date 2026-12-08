@@ -4,7 +4,7 @@ import {inflateSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {
   renderJournal, renderJournalAsync, iterateRasterTiles, createRaster,
-  encodePNG, hashPixels, normalizeExport
+  encodePNG, encodePNGAsync, exportArtwork, hashPixels, normalizeExport
 } from '../src/experimental/composition-intelligence/render.js';
 
 const plate = {width: 40, height: 30, background: [7, 11, 19]};
@@ -171,4 +171,29 @@ test('invalid framing, unknown options, excessive memory/work and malformed jour
   const costly = Array.from({length: 20}, () => segment(0, 0, 1024 * 256, 1024 * 256, [255, 255, 255], 100, 16384));
   assert.throws(() => renderJournal(p, costly, {width: 8192, height: 8192}), /Assembled/);
   assert.throws(() => [...iterateRasterTiles(p, costly, {width: 8192, height: 8192})], /work budget/);
+});
+
+test('large async preparation and PNG packaging remain cancellable without changing exact bytes', async () => {
+  const records = Array.from({length: 2500}, (_, i) => ({...strokes[i % strokes.length]}));
+  const stop = new AbortController(); let turns = 0;
+  await assert.rejects(renderJournalAsync(plate, records, {signal: stop.signal, yieldControl: async () => {if (++turns === 2) stop.abort();}}), {name: 'AbortError'});
+  assert.equal(turns, 2, 'cancellation is processed during journal preparation before tile publication');
+  const pixels = new Uint8Array(512 * 512 * 4); pixels.fill(130);
+  let packagingYields = 0;
+  const png = await encodePNGAsync(512, 512, pixels, {yieldControl: async () => {packagingYields++;}});
+  assert(packagingYields > 0);
+  assert.deepEqual(png, encodePNG(512, 512, pixels));
+  const cancelled = new AbortController();
+  await assert.rejects(encodePNGAsync(512, 512, pixels, {signal: cancelled.signal, yieldControl: async () => cancelled.abort()}), {name: 'AbortError'});
+});
+
+test('target-frame export binds logical source identity without requiring native preview rasterization', async () => {
+  const source = {version: 'fw-composition-intelligence-v3', recipeHash: '0123456789abcdef', tick: 12,
+    stateHash: '1111111111111111', environmentHash: '2222222222222222', segmentHash: '3333333333333333'};
+  const run = {tick: 12, recipe: plate, iterateSegments: () => strokes.values(), stateReceipt: () => structuredClone(source),
+    receipt: () => {throw new Error('Native preview deliberately unavailable');}};
+  const exported = await exportArtwork(run, {width: 80, height: 60, tileWidth: 13, tileHeight: 11, yieldControl: async () => {}});
+  assert.deepEqual(exported.receipt.source, source);
+  assert.equal(exported.receipt.rgbaHash, renderJournal(plate, strokes, {width: 80, height: 60}).hash);
+  assert.deepEqual(decodeIndependent(exported.png).pixels, exported.image.pixels);
 });
