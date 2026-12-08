@@ -193,7 +193,7 @@ export function startStudio() {
     const hashes = lastReceipt && lastReceipt.tick === runner.tick ? `\nRGBA ${lastReceipt.rgbaHash} · State ${lastReceipt.stateHash}\nEnvironment ${lastReceipt.environmentHash} · Journal ${lastReceipt.segmentHash}` : '\nExact receipt is calculated when paused, sought or exported.';
     $('diagnostics').textContent = `Tick ${runner.tick} / ${recipe.ticks} · ${E.VERSION}\n${populations ? `Active populations [${Array.from(populations).join(', ')}] · ` : ''}Births ${data.births ?? '—'} · Branches ${data.branches ?? '—'} · Reconnections ${data.reconnections ?? '—'}\nTransient raster ${(raster.bytes / 1048576).toFixed(2)} MiB · slowest observed simulation batch ${profile.maxBatchMs.toFixed(1)} ms${hashes}`;
   }
-  function draw(final = false) {
+  function drawRaw(final = false) {
     const started = performance.now();
     appendRaster(runner, raster); lastPixels = raster.pixels();
     const canvas = $('plate');
@@ -211,6 +211,19 @@ export function startStudio() {
       if (viewHash !== lastReceipt.rgbaHash) throw new Error('Incremental preview disagrees with the canonical experimental raster');
     }
     canvas.dataset.tick = String(runner.tick); metrics(runner.diagnostics()); drawGuides();
+  }
+  function draw(final = false) {
+    try {
+      drawRaw(final);
+      $('plate').dataset.renderState = 'ready';
+      return true;
+    } catch (error) {
+      $('plate').dataset.renderState = 'refused';
+      $('seek').value = String(runner.tick); $('progress').value = runner.tick;
+      metrics(runner.diagnostics());
+      status(`Preview / receipt refused at tick ${runner.tick}: ${error.message}. Exact model state remains saveable; displayed pixels are from the last successful raster.`, true);
+      return false;
+    }
   }
   function simulateBatch(run, ceiling) {
     const started = performance.now(), before = run.tick;
@@ -231,12 +244,12 @@ export function startStudio() {
         const rate = integer('rate', 1, 64), end = Math.min(target, runner.tick + rate);
         const result = simulateBatch(runner, end);
         profile.ticks += result.ticks; profile.simulationMs += result.ms; profile.lastBatchMs = result.ms; profile.maxBatchMs = Math.max(profile.maxBatchMs, result.ms);
-        if (performance.now() - lastDraw > 80 || runner.tick === target) draw(false);
+        if ((performance.now() - lastDraw > 80 || runner.tick === target) && !draw(false)) { playing = false; setJob('idle'); return false; }
         if (!result.ticks && runner.tick < target) throw new Error('Simulation stopped before the requested tick');
         await nextFrame();
       }
       if (token !== generation) return false;
-      playing = false; setJob('idle'); draw(true);
+      playing = false; setJob('idle'); if (!draw(true)) return false;
       status(`${message} tick ${runner.tick} · exact replay complete.`);
       return true;
     } catch (error) {
@@ -267,7 +280,7 @@ export function startStudio() {
     cancel(); recipe = next; constraints = nextConstraints;
     field = Math.min(field, recipe.fields.length - 1); material = Math.min(material, recipe.materials.length - 1); emitter = Math.min(emitter, recipe.emitters.length - 1);
     cursor = [Math.min(cursor[0], recipe.width - 1), Math.min(cursor[1], recipe.height - 1)];
-    resetRunner(nextRunner, nextRaster); sync(); draw(true);
+    resetRunner(nextRunner, nextRaster); sync(); if (!draw(true)) return;
     if (!target) status(`${message} · tick 0.`);
     else {
       status(`${message} · replaying the edited recipe to exact tick ${target}…`);
@@ -425,8 +438,8 @@ export function startStudio() {
   click('redo', async () => { if (!future.length) return; const next = future.pop(); history.push(capture()); await adopt(next.recipe, 'Redo', {tick: next.tick, constraints: next.constraints, record: false, resume: false}); });
   click('reset', () => { cancel(); resetRunner(); draw(true); status('Reset to initial state at tick 0.'); });
   click('play', async () => { if (runner.tick === recipe.ticks) resetRunner(); await replay(recipe.ticks, {live: true}); });
-  click('pause', () => { cancel(); draw(true); status(`Paused at exact tick ${runner.tick}.`); });
-  click('step', () => { cancel(); const result = simulateBatch(runner, Math.min(recipe.ticks, runner.tick + 1)); profile.ticks += result.ticks; profile.simulationMs += result.ms; draw(true); status(`Advanced to exact tick ${runner.tick}.`); });
+  click('pause', () => { cancel(); if (draw(true)) status(`Paused at exact tick ${runner.tick}.`); });
+  click('step', () => { cancel(); const result = simulateBatch(runner, Math.min(recipe.ticks, runner.tick + 1)); profile.ticks += result.ticks; profile.simulationMs += result.ms; if (draw(true)) status(`Advanced to exact tick ${runner.tick}.`); });
   click('seek-go', () => replay(integer('seek', 0, recipe.ticks)));
   click('cancel-work', () => { cancel(); draw(true); status(`Cancelled pending work; valid state retained at tick ${runner.tick}.`); $('export-status').textContent = 'Pending export cancelled. No incomplete image was downloaded.'; });
   change('field-select', () => { field = integer('field-select', 0, recipe.fields.length - 1); fieldEditor(); $('field-up').disabled = field === 0; $('field-down').disabled = field === recipe.fields.length - 1; drawGuides(); });
@@ -500,7 +513,7 @@ export function startStudio() {
   on('overlay', 'pointermove', event => {
     cursor = position(event);
     if (drag && drag.pointer === event.pointerId) {
-      if (drag.points.length >= A.workspaceLimits.strokePoints) { drag = null; throw new RangeError('Brush path reached its bounded point budget; use shorter strokes'); }
+      if (drag.points.length >= A.workspaceLimits.strokePoints - 1) { drag = null; throw new RangeError('Brush path reached its bounded point budget; use shorter strokes'); }
       if (drag.tool === 'mask' || drag.tool === 'region') drag.points = [drag.points[0], cursor];
       else if (drag.points.at(-1)[0] !== cursor[0] || drag.points.at(-1)[1] !== cursor[1]) drag.points.push(cursor);
     }
@@ -601,7 +614,7 @@ export function startStudio() {
   // Reopening a workspace validates every recipe before replacing current work.
   click('save-recipe', () => saveJSON('fieldweaver-intelligence.recipe.json', E.normalize(recipe)));
   click('save-workspace', () => { constraints = readConstraints(); cancel(); draw(true); saveJSON('fieldweaver-intelligence.workspace.json', A.workspace(recipe, runner.tick, constraints, pinned)); status(`Saved workspace with exact tick ${runner.tick}, constraints and ${pinned.length} pinned parents.`); });
-  click('save-receipt', () => { cancel(); draw(true); saveJSON('fieldweaver-intelligence.receipt.json', lastReceipt); status(`Saved exact receipt at tick ${runner.tick}.`); });
+  click('save-receipt', () => { cancel(); if (!draw(true)) return; saveJSON('fieldweaver-intelligence.receipt.json', lastReceipt); status(`Saved exact receipt at tick ${runner.tick}.`); });
   on('open', 'change', async () => {
     const file = $('open').files[0]; if (!file) return;
     try {

@@ -28,7 +28,7 @@ export const portfolioMetadata = Object.freeze([
   {id:'24-afterimage-future-terrain',family:'abstract',title:'Afterimage for a Future Terrain',intent:'Hierarchical geological, botanical and fluid responses create an evolving palimpsest with a late chromatic turn.'}
 ]);
 
-function author() {
+function author({refineWeak=true}={}) {
   const W = 640, H = 480, T = 360;
   const palettes = [
     [[91,197,190],[230,160,102],[231,218,184],[104,121,177],[169,87,107],[82,136,143]],
@@ -190,6 +190,21 @@ function author() {
   for (const wi of [12,13,14]) for (const m of works[wi].materials) if (m.mode === 'shard' || m.mode === 'fracture') { m.life=100; m.speed=260; m.memory=200; }
   // Suppress frame-edge clipping in the most open fluidic pieces through explicit source lifetime.
   for (const wi of [11,16,17,19]) for (const m of works[wi].materials) if(m.mode!=='dust'&&m.mode!=='erase') m.life=Math.min(m.life,190);
+  if(refineWeak){
+    for(const index of [2,6,11,17]){
+      const previous=normalize(works[index]),r=works[index];
+      if(index===2){
+        const m=r.materials.length;r.materials.push(M('filament',3,{population:2,memory:220,speed:295,life:180,alpha:34,trail:100,crowd:-75}));
+        r.fields.push(F('flow',0,0,330,{mask:[200,155,480,200],population:2}),F('flow',0,0,330,{dx:0,dy:256,mask:[440,200,480,325],population:2}),F('flow',0,0,-330,{mask:[160,280,440,325],population:2}),F('flow',0,0,-330,{dx:0,dy:256,mask:[160,155,200,280],population:2}),F('radial',320,240,-140,{radius:125,population:2}));
+        r.emitters.push(S(210,165,0,22,m,{vx:330,rate:3,start:90,end:160}),S(445,210,25,0,m,{vy:330,rate:3,start:110,end:185}),S(425,295,0,20,m,{vx:-330,rate:3,start:130,end:205}),S(175,265,20,0,m,{vy:-330,rate:3,start:150,end:225}));
+      }
+      if(index===6){for(const m of r.materials)if(m.mode==='root'||m.mode==='hypha'){m.branch=6;m.life=180;m.speed=300;m.alpha=44;}for(const e of r.emitters)if(e.shape==='ring')e.end=e.start+60;}
+      if(index===11){r.fields[0].strength=210;r.fields[1].strength=80;r.fields.push(F('radial',345,245,240,{radius:330}));for(const m of r.materials)if(m.mode!=='erase'&&m.mode!=='dust')m.life=265;r.materials[2].branch=10;r.materials[2].maxGeneration=1;r.emitters[0].y=100;r.emitters[0].dy=110;Object.assign(r.emitters[1],{x:110,y:225,dx:0,dy:95,vx:400,vy:-80});Object.assign(r.emitters[2],{x:110,y:370,dx:80,dy:0,vx:360,vy:-180});}
+      if(index===17){r.fields[0].dx=220;r.fields[0].dy=90;r.fields[1].strength=90;r.fields[1].mask=[160,100,540,400];r.fields.push(F('flow',0,0,180,{dx:256,dy:40,parent:0,blend:'mix',weight:160,mask:[280,220,580,440]}));for(const m of r.materials)if(m.mode!=='dust'){m.life=320;m.speed=470;}Object.assign(r.emitters[0],{y:70,dy:70,vy:120});Object.assign(r.emitters[1],{y:180,dy:50,vy:80});}
+      r.lineage={parents:[recipeHash(previous)],seed:r.seed,method:'authored-spatial-refinement-v1',operations:[['Nested population-specific courtyard and an inherited central aperture replace weak disconnected frame fragments','Raised colony persistence and deposition after sparse lichen stage, with bounded second-generation growth retained','Converging tributary supports, longer transport and one branching generation join previously disconnected alluvial ribbons','Weakened upstream vortex and nested downstream mix extend painted current through the authored channel'][[2,6,11,17].indexOf(index)]]};
+      works[index]=normalize(r);
+    }
+  }
   return works;
 }
 
@@ -208,3 +223,5 @@ export function authoredDevelopments() {
   ]) { current = compileRamp(current,spec); bridges.push(current); }
   return {initial, final:current, bridges, identityChain:bridges.map(recipeHash)};
 }
+
+export function developmentalStudies(){const previous=author({refineWeak:false}),current=originals();return [2,6,11,17].map(index=>({index,recipe:previous[index],currentRecipeHash:recipeHash(current[index]),reason:current[index].lineage.operations[0]}));}

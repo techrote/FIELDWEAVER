@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zsUtrXWaYd3velqQv+gCiktYxWYej113F0pnNw5apDQ='; style-src 'sha256-YOpY9X+yZRGPArWgpC44t7e1I//5kiogJ2pQ9bmuzIc='; img-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-//s+g9dgLXwiJyL4JnqNzjDmG5u1XKxrSy8mRKBrRjU='; style-src 'sha256-8X2uuEZo9syw5EpnaMD51lju7SwBvhmZ+hadECT4tzo='; img-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>FIELDWEAVER · Composition intelligence</title>
   <style>:root{color-scheme:dark;--bg:#0c1115;--panel:#131c22;--raised:#1b2830;--line:#30414b;--text:#e6eadf;--muted:#a2b4bc;--accent:#8ed7c2;--warm:#edb478;--danger:#f0a596;font:14px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}button,input,select{font:inherit}button,select,input:not([type=checkbox]){min-height:36px;border:1px solid #40545f;background:#17242c;color:var(--text);border-radius:5px;padding:7px 9px;min-width:0;max-width:100%}button{cursor:pointer;line-height:1.2}button:hover{border-color:var(--accent);background:#21343b}button.primary{background:#34584e;border-color:#77b5a2;color:#f2fff8}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--warm);outline-offset:3px}input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;flex-shrink:0}input[type=color]{width:100%;padding:2px}a{color:var(--accent);text-underline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,2.6vw,33px);font-weight:560;letter-spacing:-.025em;line-height:1.15}h2{font-size:17px;font-weight:600;line-height:1.3}h3{font-size:14px;margin:18px 0 9px}label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:12px;min-width:0}label.check,.overlay-toggle{flex-direction:row;align-items:center;gap:7px;min-height:34px}p.hint,.hint{color:var(--muted);font-size:12px;line-height:1.55;margin:9px 0}.muted{color:var(--muted);font-size:12px}.eyebrow{letter-spacing:.16em;font-size:10px;font-weight:650;color:var(--accent);margin-bottom:6px}.subtitle{margin-top:7px;color:var(--muted);font-size:13px}.masthead{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:1810px;margin:auto;padding:24px 30px 21px}.masthead-actions{display:flex;align-items:flex-end;flex-direction:column;gap:13px}.masthead nav{display:flex;gap:17px;flex-wrap:wrap;font-size:12px}.badge{display:inline-flex;align-items:center;padding:5px 9px;border-radius:4px;border:1px solid #456354;background:#172a23;color:#b8d8c0;font-size:10px;letter-spacing:.04em;white-space:nowrap}.collection-bar{display:flex;align-items:flex-end;gap:10px;padding:13px 30px;background:#101b21;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.collection-picker{width:380px;max-width:45vw}.spacer{flex:1}.file-button{display:flex;align-items:center;justify-content:center;position:relative;padding:7px 11px;min-height:36px;border:1px solid #40545f;border-radius:5px;cursor:pointer;font-size:14px;color:var(--text);background:#17242c}.file-button:focus-within{outline:2px solid var(--warm);outline-offset:3px}.file-button input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}main{max-width:1810px;margin:auto;padding:20px 24px;display:grid;grid-template-columns:310px minmax(0,1fr);align-items:start;gap:18px}.inspector,.workbench{min-width:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}.panel>h2{margin-bottom:14px}.composition-controls>label{margin:8px 0}.two-col,.editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 9px}.editor-grid{margin-top:13px}.editor-grid .wide{grid-column:1/-1}.button-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:11px}.button-row button{flex:0 1 auto}.button-row input{max-width:160px}.inspector .button-row button{font-size:12px;min-height:33px}.inspector-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:12px 0 16px}.inspector-tabs button{padding:7px 4px;font-size:11px;border-color:#344650;min-height:34px}.inspector-tabs button[aria-selected=true]{color:#d9fff0;border-color:#79aa97;background:#294137}[hidden]{display:none!important}details{margin-top:14px}summary{cursor:pointer;color:#cfddd8;font-size:12px;font-weight:550;padding:6px 0}details>.two-col{margin-top:8px}.hash{font:11px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;color:#c9d9d8}.worktop,.section-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}.worktop h2{font-size:22px;letter-spacing:-.02em}.worktop .eyebrow{font-size:9px}.tool-strip{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin-bottom:12px}.tool-strip label:nth-child(2),.tool-strip label:nth-child(3){max-width:108px}.tool-strip label:first-child{min-width:180px}.tool-strip label:last-child{margin-left:auto}.stage{display:flex;justify-content:center;align-items:center;border:1px solid #28383f;min-height:220px;background:#080d10;padding:14px;overflow:auto;border-radius:5px}#plate-wrap{position:relative;display:grid;max-width:100%;width:min(100%,1000px);align-items:start}#plate,#overlay{grid-area:1/1;display:block;width:100%;height:auto;min-width:0;touch-action:none}#overlay{z-index:1}#plate{image-rendering:auto}.transport{display:flex;align-items:end;flex-wrap:wrap;gap:8px;margin-top:15px}.transport label{max-width:120px}.transport label:last-of-type{max-width:146px}.transport #cancel-work{margin-left:auto}.transport button{min-height:37px}.transport #play{min-width:75px}progress{width:100%;height:7px;accent-color:var(--accent);display:block;margin-top:14px}#status{min-height:24px;color:#c5e6d8;font-size:13px;line-height:1.6;margin-top:10px}#status[data-error=true]{color:var(--danger)}.preview-caption{color:#8399a2;font-size:10px;margin:3px 0 10px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin:8px 0}.metric{border:1px solid #30444d;background:#102027;border-radius:5px;padding:9px}.metric strong{display:block;font:17px ui-monospace,monospace;color:#cee6da}.metric span{font-size:10px;letter-spacing:.03em;color:var(--muted)}pre{font:11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap;color:var(--muted);margin:9px 0}.timeline-grid{display:grid;grid-template-columns:110px minmax(140px,1.6fr) repeat(4,minmax(80px,1fr));gap:10px;margin-top:13px}.events{max-height:255px;overflow:auto;margin-top:15px;display:grid;gap:5px}.event{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #293b44;font:11px ui-monospace,monospace}.event button{font:11px system-ui,sans-serif;min-height:28px}.evolution-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px;margin:13px 0}.evolution-panel fieldset{margin:12px 0 0;border:1px solid #30434c;padding:8px;border-radius:5px}.evolution-panel legend{color:var(--muted);font-size:11px;padding:0 5px}.lock-list{display:flex;flex-wrap:wrap;gap:6px 14px}.lock-list label{display:flex;flex-direction:row;align-items:center;gap:5px;font-size:11px}.family{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.variant{border:1px solid #3a4b54;border-radius:6px;padding:10px;background:#0e1a20;min-width:0}.variant.selected{border:2px solid #95cab0;padding:9px}.variant.failed{border-color:#8c6054}.variant canvas{width:100%;height:auto;display:block;background:#080d10}.variant h3{font-size:12px;margin:10px 0 6px}.variant p{font-size:10px;color:var(--muted);overflow-wrap:anywhere;margin:5px 0}.variant button{font-size:12px;width:100%;margin-top:7px;min-height:32px}.variant .candidate-diagnostic{color:#d2dfb3}.variant.failed .candidate-diagnostic{color:#e0a997}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}figure{margin:0;min-width:0}.comparison canvas{width:100%;height:auto;display:block;border:1px solid #394b55;border-radius:4px}figcaption{font-size:11px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere;margin-top:7px}#export-status{min-height:20px}footer{border-top:1px solid var(--line);padding:20px 25px;text-align:center;font-size:11px;color:#8a9fa9}@media(min-width:1450px){.workbench{display:grid;grid-template-columns:1.25fr 1fr;align-items:start;gap:16px}.stage-panel{grid-column:1/-1}.timeline-panel{grid-column:1/-1}.evolution-panel{grid-column:1/-1}.export-panel{grid-column:1/-1}.stage{min-height:420px}#plate-wrap{width:min(100%,1000px)}.family{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:1050px){main{grid-template-columns:280px minmax(0,1fr);padding:16px 14px;gap:13px}.panel{padding:13px}.masthead{padding:20px}.collection-bar{padding:12px 16px;flex-wrap:wrap}.collection-picker{max-width:75vw}.timeline-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.evolution-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.family{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-strip label:last-child{margin-left:0}.masthead-actions{max-width:340px}.masthead nav{justify-content:flex-end;gap:8px 13px}}@media(max-width:740px){main{display:flex;flex-direction:column;padding:10px}.workbench{width:100%;order:0}.inspector{width:100%;order:1}.masthead{padding:17px 15px;align-items:flex-start;flex-direction:column;gap:14px}.masthead-actions{max-width:none;align-items:flex-start;gap:9px}.masthead nav{justify-content:flex-start}.collection-bar{padding:10px;gap:8px}.collection-picker{flex:1;max-width:none;min-width:160px}.collection-bar #family-label,.collection-bar .spacer{display:none}.collection-bar>button,.collection-bar>.file-button{font-size:12px}.collection-bar #save-workspace{margin-left:0}.stage{padding:5px;min-height:180px}.stage-panel .worktop{align-items:flex-start;flex-wrap:wrap;gap:8px}.worktop h2{font-size:20px}.tool-strip{gap:8px}.tool-strip label:first-child{min-width:145px;flex:1}.tool-strip label:nth-child(2),.tool-strip label:nth-child(3){max-width:88px}.transport{gap:7px}.transport label{max-width:96px}.transport label:last-of-type{max-width:115px}.transport #cancel-work{margin-left:0}.timeline-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.evolution-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.family{grid-template-columns:repeat(2,minmax(0,1fr))}.section-heading{flex-wrap:wrap;gap:8px}.comparison{grid-template-columns:1fr}.button-row{gap:6px}.button-row button{font-size:12px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{padding:6px}.metric strong{font-size:14px}.metric span{font-size:9px}.overlay-toggle{font-size:11px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+#plate[data-render-state=refused]{opacity:.55}
 </style>
   <script type="module">const __fwModules = Object.create(null);
 __fwModules["src/experimental/composition-intelligence/render.js"] = (() => {
@@ -1159,7 +1161,7 @@ const portfolioMetadata = Object.freeze([
   {id:'24-afterimage-future-terrain',family:'abstract',title:'Afterimage for a Future Terrain',intent:'Hierarchical geological, botanical and fluid responses create an evolving palimpsest with a late chromatic turn.'}
 ]);
 
-function author() {
+function author({refineWeak=true}={}) {
   const W = 640, H = 480, T = 360;
   const palettes = [
     [[91,197,190],[230,160,102],[231,218,184],[104,121,177],[169,87,107],[82,136,143]],
@@ -1321,6 +1323,21 @@ function author() {
   for (const wi of [12,13,14]) for (const m of works[wi].materials) if (m.mode === 'shard' || m.mode === 'fracture') { m.life=100; m.speed=260; m.memory=200; }
   // Suppress frame-edge clipping in the most open fluidic pieces through explicit source lifetime.
   for (const wi of [11,16,17,19]) for (const m of works[wi].materials) if(m.mode!=='dust'&&m.mode!=='erase') m.life=Math.min(m.life,190);
+  if(refineWeak){
+    for(const index of [2,6,11,17]){
+      const previous=normalize(works[index]),r=works[index];
+      if(index===2){
+        const m=r.materials.length;r.materials.push(M('filament',3,{population:2,memory:220,speed:295,life:180,alpha:34,trail:100,crowd:-75}));
+        r.fields.push(F('flow',0,0,330,{mask:[200,155,480,200],population:2}),F('flow',0,0,330,{dx:0,dy:256,mask:[440,200,480,325],population:2}),F('flow',0,0,-330,{mask:[160,280,440,325],population:2}),F('flow',0,0,-330,{dx:0,dy:256,mask:[160,155,200,280],population:2}),F('radial',320,240,-140,{radius:125,population:2}));
+        r.emitters.push(S(210,165,0,22,m,{vx:330,rate:3,start:90,end:160}),S(445,210,25,0,m,{vy:330,rate:3,start:110,end:185}),S(425,295,0,20,m,{vx:-330,rate:3,start:130,end:205}),S(175,265,20,0,m,{vy:-330,rate:3,start:150,end:225}));
+      }
+      if(index===6){for(const m of r.materials)if(m.mode==='root'||m.mode==='hypha'){m.branch=6;m.life=180;m.speed=300;m.alpha=44;}for(const e of r.emitters)if(e.shape==='ring')e.end=e.start+60;}
+      if(index===11){r.fields[0].strength=210;r.fields[1].strength=80;r.fields.push(F('radial',345,245,240,{radius:330}));for(const m of r.materials)if(m.mode!=='erase'&&m.mode!=='dust')m.life=265;r.materials[2].branch=10;r.materials[2].maxGeneration=1;r.emitters[0].y=100;r.emitters[0].dy=110;Object.assign(r.emitters[1],{x:110,y:225,dx:0,dy:95,vx:400,vy:-80});Object.assign(r.emitters[2],{x:110,y:370,dx:80,dy:0,vx:360,vy:-180});}
+      if(index===17){r.fields[0].dx=220;r.fields[0].dy=90;r.fields[1].strength=90;r.fields[1].mask=[160,100,540,400];r.fields.push(F('flow',0,0,180,{dx:256,dy:40,parent:0,blend:'mix',weight:160,mask:[280,220,580,440]}));for(const m of r.materials)if(m.mode!=='dust'){m.life=320;m.speed=470;}Object.assign(r.emitters[0],{y:70,dy:70,vy:120});Object.assign(r.emitters[1],{y:180,dy:50,vy:80});}
+      r.lineage={parents:[recipeHash(previous)],seed:r.seed,method:'authored-spatial-refinement-v1',operations:[['Nested population-specific courtyard and an inherited central aperture replace weak disconnected frame fragments','Raised colony persistence and deposition after sparse lichen stage, with bounded second-generation growth retained','Converging tributary supports, longer transport and one branching generation join previously disconnected alluvial ribbons','Weakened upstream vortex and nested downstream mix extend painted current through the authored channel'][[2,6,11,17].indexOf(index)]]};
+      works[index]=normalize(r);
+    }
+  }
   return works;
 }
 
@@ -1339,7 +1356,9 @@ function authoredDevelopments() {
   ]) { current = compileRamp(current,spec); bridges.push(current); }
   return {initial, final:current, bridges, identityChain:bridges.map(recipeHash)};
 }
-return {"originals": originals, "authoredDevelopments": authoredDevelopments, "portfolioMetadata": portfolioMetadata};
+
+function developmentalStudies(){const previous=author({refineWeak:false}),current=originals();return [2,6,11,17].map(index=>({index,recipe:previous[index],currentRecipeHash:recipeHash(current[index]),reason:current[index].lineage.operations[0]}));}
+return {"originals": originals, "authoredDevelopments": authoredDevelopments, "developmentalStudies": developmentalStudies, "portfolioMetadata": portfolioMetadata};
 })();
 
 __fwModules["src/experimental/composition-intelligence/studio.js"] = (() => {
@@ -1538,7 +1557,7 @@ function startStudio() {
     const hashes = lastReceipt && lastReceipt.tick === runner.tick ? `\nRGBA ${lastReceipt.rgbaHash} · State ${lastReceipt.stateHash}\nEnvironment ${lastReceipt.environmentHash} · Journal ${lastReceipt.segmentHash}` : '\nExact receipt is calculated when paused, sought or exported.';
     $('diagnostics').textContent = `Tick ${runner.tick} / ${recipe.ticks} · ${E.VERSION}\n${populations ? `Active populations [${Array.from(populations).join(', ')}] · ` : ''}Births ${data.births ?? '—'} · Branches ${data.branches ?? '—'} · Reconnections ${data.reconnections ?? '—'}\nTransient raster ${(raster.bytes / 1048576).toFixed(2)} MiB · slowest observed simulation batch ${profile.maxBatchMs.toFixed(1)} ms${hashes}`;
   }
-  function draw(final = false) {
+  function drawRaw(final = false) {
     const started = performance.now();
     appendRaster(runner, raster); lastPixels = raster.pixels();
     const canvas = $('plate');
@@ -1556,6 +1575,19 @@ function startStudio() {
       if (viewHash !== lastReceipt.rgbaHash) throw new Error('Incremental preview disagrees with the canonical experimental raster');
     }
     canvas.dataset.tick = String(runner.tick); metrics(runner.diagnostics()); drawGuides();
+  }
+  function draw(final = false) {
+    try {
+      drawRaw(final);
+      $('plate').dataset.renderState = 'ready';
+      return true;
+    } catch (error) {
+      $('plate').dataset.renderState = 'refused';
+      $('seek').value = String(runner.tick); $('progress').value = runner.tick;
+      metrics(runner.diagnostics());
+      status(`Preview / receipt refused at tick ${runner.tick}: ${error.message}. Exact model state remains saveable; displayed pixels are from the last successful raster.`, true);
+      return false;
+    }
   }
   function simulateBatch(run, ceiling) {
     const started = performance.now(), before = run.tick;
@@ -1576,12 +1608,12 @@ function startStudio() {
         const rate = integer('rate', 1, 64), end = Math.min(target, runner.tick + rate);
         const result = simulateBatch(runner, end);
         profile.ticks += result.ticks; profile.simulationMs += result.ms; profile.lastBatchMs = result.ms; profile.maxBatchMs = Math.max(profile.maxBatchMs, result.ms);
-        if (performance.now() - lastDraw > 80 || runner.tick === target) draw(false);
+        if ((performance.now() - lastDraw > 80 || runner.tick === target) && !draw(false)) { playing = false; setJob('idle'); return false; }
         if (!result.ticks && runner.tick < target) throw new Error('Simulation stopped before the requested tick');
         await nextFrame();
       }
       if (token !== generation) return false;
-      playing = false; setJob('idle'); draw(true);
+      playing = false; setJob('idle'); if (!draw(true)) return false;
       status(`${message} tick ${runner.tick} · exact replay complete.`);
       return true;
     } catch (error) {
@@ -1612,7 +1644,7 @@ function startStudio() {
     cancel(); recipe = next; constraints = nextConstraints;
     field = Math.min(field, recipe.fields.length - 1); material = Math.min(material, recipe.materials.length - 1); emitter = Math.min(emitter, recipe.emitters.length - 1);
     cursor = [Math.min(cursor[0], recipe.width - 1), Math.min(cursor[1], recipe.height - 1)];
-    resetRunner(nextRunner, nextRaster); sync(); draw(true);
+    resetRunner(nextRunner, nextRaster); sync(); if (!draw(true)) return;
     if (!target) status(`${message} · tick 0.`);
     else {
       status(`${message} · replaying the edited recipe to exact tick ${target}…`);
@@ -1770,8 +1802,8 @@ function startStudio() {
   click('redo', async () => { if (!future.length) return; const next = future.pop(); history.push(capture()); await adopt(next.recipe, 'Redo', {tick: next.tick, constraints: next.constraints, record: false, resume: false}); });
   click('reset', () => { cancel(); resetRunner(); draw(true); status('Reset to initial state at tick 0.'); });
   click('play', async () => { if (runner.tick === recipe.ticks) resetRunner(); await replay(recipe.ticks, {live: true}); });
-  click('pause', () => { cancel(); draw(true); status(`Paused at exact tick ${runner.tick}.`); });
-  click('step', () => { cancel(); const result = simulateBatch(runner, Math.min(recipe.ticks, runner.tick + 1)); profile.ticks += result.ticks; profile.simulationMs += result.ms; draw(true); status(`Advanced to exact tick ${runner.tick}.`); });
+  click('pause', () => { cancel(); if (draw(true)) status(`Paused at exact tick ${runner.tick}.`); });
+  click('step', () => { cancel(); const result = simulateBatch(runner, Math.min(recipe.ticks, runner.tick + 1)); profile.ticks += result.ticks; profile.simulationMs += result.ms; if (draw(true)) status(`Advanced to exact tick ${runner.tick}.`); });
   click('seek-go', () => replay(integer('seek', 0, recipe.ticks)));
   click('cancel-work', () => { cancel(); draw(true); status(`Cancelled pending work; valid state retained at tick ${runner.tick}.`); $('export-status').textContent = 'Pending export cancelled. No incomplete image was downloaded.'; });
   change('field-select', () => { field = integer('field-select', 0, recipe.fields.length - 1); fieldEditor(); $('field-up').disabled = field === 0; $('field-down').disabled = field === recipe.fields.length - 1; drawGuides(); });
@@ -1845,7 +1877,7 @@ function startStudio() {
   on('overlay', 'pointermove', event => {
     cursor = position(event);
     if (drag && drag.pointer === event.pointerId) {
-      if (drag.points.length >= A.workspaceLimits.strokePoints) { drag = null; throw new RangeError('Brush path reached its bounded point budget; use shorter strokes'); }
+      if (drag.points.length >= A.workspaceLimits.strokePoints - 1) { drag = null; throw new RangeError('Brush path reached its bounded point budget; use shorter strokes'); }
       if (drag.tool === 'mask' || drag.tool === 'region') drag.points = [drag.points[0], cursor];
       else if (drag.points.at(-1)[0] !== cursor[0] || drag.points.at(-1)[1] !== cursor[1]) drag.points.push(cursor);
     }
@@ -1946,7 +1978,7 @@ function startStudio() {
   // Reopening a workspace validates every recipe before replacing current work.
   click('save-recipe', () => saveJSON('fieldweaver-intelligence.recipe.json', E.normalize(recipe)));
   click('save-workspace', () => { constraints = readConstraints(); cancel(); draw(true); saveJSON('fieldweaver-intelligence.workspace.json', A.workspace(recipe, runner.tick, constraints, pinned)); status(`Saved workspace with exact tick ${runner.tick}, constraints and ${pinned.length} pinned parents.`); });
-  click('save-receipt', () => { cancel(); draw(true); saveJSON('fieldweaver-intelligence.receipt.json', lastReceipt); status(`Saved exact receipt at tick ${runner.tick}.`); });
+  click('save-receipt', () => { cancel(); if (!draw(true)) return; saveJSON('fieldweaver-intelligence.receipt.json', lastReceipt); status(`Saved exact receipt at tick ${runner.tick}.`); });
   on('open', 'change', async () => {
     const file = $('open').files[0]; if (!file) return;
     try {
