@@ -1,0 +1,52 @@
+{
+  "version": "fw-composition-intelligence-v3",
+  "recipeHash": "b5fb47a4f71d0df6",
+  "tick": 360,
+  "stateHash": "62283be05128a590",
+  "environmentHash": "f0ef80c04c6ebbc5",
+  "segmentHash": "40dc505301a581d5",
+  "rgbaHash": "7537d3b492e3a2c9",
+  "active": 0,
+  "populations": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "births": 3072,
+  "refusedBirths": 14711,
+  "boundaryBirths": 0,
+  "branches": 2628,
+  "reconnections": 0,
+  "retired": 3072,
+  "starved": 0,
+  "transitions": 0,
+  "agentSteps": 798599,
+  "segments": 798593,
+  "segmentCapacity": 1200000,
+  "erased": 0,
+  "peakActive": 3072,
+  "environmentCells": 4800,
+  "paintedCells": 0,
+  "descriptors": {
+    "occupied": 160658,
+    "negativeSpace": 146542,
+    "boundaryPixels": 21,
+    "quadrants": [
+      43353,
+      35844,
+      41324,
+      40137
+    ],
+    "orientation": [
+      565598,
+      62065,
+      3032,
+      24483,
+      119564,
+      3267,
+      184,
+      20400
+    ]
+  }
+}

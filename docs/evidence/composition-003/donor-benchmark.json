@@ -1,0 +1,244 @@
+{
+  "classification": "Experimental CPU; scale changes alter work and images; no GPU equivalence claim",
+  "rows": [
+    {
+      "capacity": 512,
+      "repeat": 0,
+      "replayMs": 751.318892,
+      "receiptMs": 22.508816000000024,
+      "steps": 107666,
+      "marks": 215892,
+      "rejected": 4337,
+      "rgba": "b4a7f569104153f7"
+    },
+    {
+      "capacity": 512,
+      "repeat": 1,
+      "replayMs": 455.1200859999999,
+      "receiptMs": 37.28090999999995,
+      "steps": 107666,
+      "marks": 215892,
+      "rejected": 4337,
+      "rgba": "b4a7f569104153f7"
+    },
+    {
+      "capacity": 512,
+      "repeat": 2,
+      "replayMs": 80.03483099999994,
+      "receiptMs": 21.69176000000016,
+      "steps": 107666,
+      "marks": 215892,
+      "rejected": 4337,
+      "rgba": "b4a7f569104153f7"
+    },
+    {
+      "capacity": 1024,
+      "repeat": 0,
+      "replayMs": 201.525529,
+      "receiptMs": 16.237075000000004,
+      "steps": 201024,
+      "marks": 401417,
+      "rejected": 2920,
+      "rgba": "ceb2041ca9948ae0"
+    },
+    {
+      "capacity": 1024,
+      "repeat": 1,
+      "replayMs": 143.78530499999988,
+      "receiptMs": 155.28242,
+      "steps": 201024,
+      "marks": 401417,
+      "rejected": 2920,
+      "rgba": "ceb2041ca9948ae0"
+    },
+    {
+      "capacity": 1024,
+      "repeat": 2,
+      "replayMs": 78.74100899999985,
+      "receiptMs": 11.662590999999793,
+      "steps": 201024,
+      "marks": 401417,
+      "rejected": 2920,
+      "rgba": "ceb2041ca9948ae0"
+    },
+    {
+      "capacity": 2048,
+      "repeat": 0,
+      "replayMs": 243.55664500000012,
+      "receiptMs": 46.852652000000035,
+      "steps": 339966,
+      "marks": 661817,
+      "rejected": 1436,
+      "rgba": "8e9bcfcab9d2b87d"
+    },
+    {
+      "capacity": 2048,
+      "repeat": 1,
+      "replayMs": 366.47019899999987,
+      "receiptMs": 38.97346900000002,
+      "steps": 339966,
+      "marks": 661817,
+      "rejected": 1436,
+      "rgba": "8e9bcfcab9d2b87d"
+    },
+    {
+      "capacity": 2048,
+      "repeat": 2,
+      "replayMs": 516.6110269999999,
+      "receiptMs": 15.84809499999983,
+      "steps": 339966,
+      "marks": 661817,
+      "rejected": 1436,
+      "rgba": "8e9bcfcab9d2b87d"
+    },
+    {
+      "capacity": 3072,
+      "repeat": 0,
+      "replayMs": 387.5699480000003,
+      "receiptMs": 107.2999160000004,
+      "steps": 456763,
+      "marks": 870962,
+      "rejected": 271,
+      "rgba": "89d3d1b00a6aaf66"
+    },
+    {
+      "capacity": 3072,
+      "repeat": 1,
+      "replayMs": 695.239079,
+      "receiptMs": 46.21769099999983,
+      "steps": 456763,
+      "marks": 870962,
+      "rejected": 271,
+      "rgba": "89d3d1b00a6aaf66"
+    },
+    {
+      "capacity": 3072,
+      "repeat": 2,
+      "replayMs": 390.95585500000016,
+      "receiptMs": 35.42932199999996,
+      "steps": 456763,
+      "marks": 870962,
+      "rejected": 271,
+      "rgba": "89d3d1b00a6aaf66"
+    }
+  ],
+  "extended": [
+    {
+      "width": 512,
+      "height": 512,
+      "ticks": 240,
+      "capacity": 2048,
+      "repeat": 0,
+      "replayMs": 770.6590180000003,
+      "receiptMs": 116.8003979999994,
+      "steps": 303527,
+      "marks": 529075,
+      "rejected": 1191,
+      "rgba": "eb92b78c1661eba5"
+    },
+    {
+      "width": 512,
+      "height": 512,
+      "ticks": 240,
+      "capacity": 2048,
+      "repeat": 1,
+      "replayMs": 620.7811089999996,
+      "receiptMs": 87.80745999999999,
+      "steps": 303527,
+      "marks": 529075,
+      "rejected": 1191,
+      "rgba": "eb92b78c1661eba5"
+    },
+    {
+      "width": 512,
+      "height": 512,
+      "ticks": 240,
+      "capacity": 2048,
+      "repeat": 2,
+      "replayMs": 535.7307380000002,
+      "receiptMs": 346.2897240000002,
+      "steps": 303527,
+      "marks": 529075,
+      "rejected": 1191,
+      "rgba": "eb92b78c1661eba5"
+    },
+    {
+      "width": 768,
+      "height": 340,
+      "ticks": 360,
+      "capacity": 3072,
+      "repeat": 0,
+      "replayMs": 773.2501559999992,
+      "receiptMs": 61.92747100000088,
+      "steps": 721273,
+      "marks": 1216195,
+      "rejected": 453,
+      "rgba": "1c239bafbbf89a32"
+    },
+    {
+      "width": 768,
+      "height": 340,
+      "ticks": 360,
+      "capacity": 3072,
+      "repeat": 1,
+      "replayMs": 632.1668260000006,
+      "receiptMs": 210.97599600000103,
+      "steps": 721273,
+      "marks": 1216195,
+      "rejected": 453,
+      "rgba": "1c239bafbbf89a32"
+    },
+    {
+      "width": 768,
+      "height": 340,
+      "ticks": 360,
+      "capacity": 3072,
+      "repeat": 2,
+      "replayMs": 714.7844690000002,
+      "receiptMs": 194.8192020000006,
+      "steps": 721273,
+      "marks": 1216195,
+      "rejected": 453,
+      "rgba": "1c239bafbbf89a32"
+    },
+    {
+      "width": 320,
+      "height": 240,
+      "ticks": 720,
+      "capacity": 1024,
+      "repeat": 0,
+      "replayMs": 696.9232029999985,
+      "receiptMs": 45.60673500000121,
+      "steps": 677216,
+      "marks": 1346145,
+      "rejected": 11007,
+      "rgba": "699311797f74994c"
+    },
+    {
+      "width": 320,
+      "height": 240,
+      "ticks": 720,
+      "capacity": 1024,
+      "repeat": 1,
+      "replayMs": 562.7705430000005,
+      "receiptMs": 148.93497899999966,
+      "steps": 677216,
+      "marks": 1346145,
+      "rejected": 11007,
+      "rgba": "699311797f74994c"
+    },
+    {
+      "width": 320,
+      "height": 240,
+      "ticks": 720,
+      "capacity": 1024,
+      "repeat": 2,
+      "replayMs": 776.5490009999994,
+      "receiptMs": 25.848539000000528,
+      "steps": 677216,
+      "marks": 1346145,
+      "rejected": 11007,
+      "rgba": "699311797f74994c"
+    }
+  ]
+}

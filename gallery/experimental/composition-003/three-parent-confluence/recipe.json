@@ -1,0 +1,480 @@
+{
+  "version": "fw-composition-intelligence-v3",
+  "title": "Estuary of Returning Names",
+  "seed": 3191888240,
+  "width": 640,
+  "height": 480,
+  "ticks": 360,
+  "capacity": 3072,
+  "segmentCapacity": 1200000,
+  "background": [
+    9,
+    13,
+    18
+  ],
+  "palette": [
+    [
+      91,
+      181,
+      210
+    ],
+    [
+      125,
+      202,
+      177
+    ],
+    [
+      228,
+      199,
+      143
+    ],
+    [
+      99,
+      125,
+      174
+    ],
+    [
+      211,
+      135,
+      110
+    ],
+    [
+      188,
+      213,
+      201
+    ]
+  ],
+  "materials": [
+    {
+      "mode": "filament",
+      "memory": 225,
+      "speed": 420,
+      "life": 190,
+      "alpha": 25,
+      "branch": 0,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 0,
+      "trail": 150,
+      "nutrient": 0,
+      "crowd": -80,
+      "foreign": 0,
+      "deposit": 12,
+      "consume": 0,
+      "reinforce": 12,
+      "erosion": 0,
+      "metabolism": 0,
+      "reconnect": 0,
+      "maxGeneration": 4,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    },
+    {
+      "mode": "sediment",
+      "memory": 220,
+      "speed": 420,
+      "life": 190,
+      "alpha": 24,
+      "branch": 0,
+      "color": 1,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 1,
+      "trail": 170,
+      "nutrient": 0,
+      "crowd": 0,
+      "foreign": 0,
+      "deposit": 26,
+      "consume": 0,
+      "reinforce": 12,
+      "erosion": 0,
+      "metabolism": 0,
+      "reconnect": 0,
+      "maxGeneration": 4,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    },
+    {
+      "mode": "ink",
+      "memory": 210,
+      "speed": 420,
+      "life": 190,
+      "alpha": 20,
+      "branch": 0,
+      "color": 2,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 2,
+      "trail": 110,
+      "nutrient": 0,
+      "crowd": 0,
+      "foreign": 0,
+      "deposit": 12,
+      "consume": 0,
+      "reinforce": 12,
+      "erosion": 0,
+      "metabolism": 0,
+      "reconnect": 0,
+      "maxGeneration": 4,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    },
+    {
+      "mode": "dust",
+      "memory": 190,
+      "speed": 420,
+      "life": 130,
+      "alpha": 50,
+      "branch": 0,
+      "color": 4,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 0,
+      "trail": 0,
+      "nutrient": 0,
+      "crowd": 0,
+      "foreign": 80,
+      "deposit": 12,
+      "consume": 0,
+      "reinforce": 12,
+      "erosion": 0,
+      "metabolism": 0,
+      "reconnect": 0,
+      "maxGeneration": 4,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    }
+  ],
+  "fields": [
+    {
+      "type": "flow",
+      "x": 0,
+      "y": 0,
+      "strength": 280,
+      "radius": 360,
+      "period": 96,
+      "dx": 220,
+      "dy": 95,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "vortex",
+      "x": 300,
+      "y": 220,
+      "strength": 210,
+      "radius": 300,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "vortex",
+      "x": 455,
+      "y": 290,
+      "strength": -240,
+      "radius": 210,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "wave",
+      "x": 0,
+      "y": 0,
+      "strength": 80,
+      "radius": 360,
+      "period": 192,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 3,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "trail",
+      "x": 0,
+      "y": 0,
+      "strength": 200,
+      "radius": 360,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "resource",
+      "x": 0,
+      "y": 0,
+      "strength": 100,
+      "radius": 360,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "ridge",
+      "x": 0,
+      "y": 0,
+      "strength": 125,
+      "radius": 360,
+      "period": 110,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        170,
+        100,
+        540,
+        400
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 3,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "curl",
+      "x": 0,
+      "y": 0,
+      "strength": 120,
+      "radius": 360,
+      "period": 112,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        170,
+        100,
+        540,
+        400
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 2,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    }
+  ],
+  "emitters": [
+    {
+      "shape": "line",
+      "x": 65,
+      "y": 105,
+      "dx": 0,
+      "dy": 65,
+      "spread": 1,
+      "vx": 410,
+      "vy": 0,
+      "rate": 5,
+      "start": 0,
+      "end": 180,
+      "material": 0,
+      "population": -1
+    },
+    {
+      "shape": "line",
+      "x": 90,
+      "y": 245,
+      "dx": 0,
+      "dy": 72,
+      "spread": 1,
+      "vx": 420,
+      "vy": -70,
+      "rate": 4,
+      "start": 25,
+      "end": 195,
+      "material": 1,
+      "population": -1
+    },
+    {
+      "shape": "line",
+      "x": 205,
+      "y": 55,
+      "dx": 90,
+      "dy": 0,
+      "spread": 1,
+      "vx": 0,
+      "vy": 380,
+      "rate": 4,
+      "start": 55,
+      "end": 210,
+      "material": 2,
+      "population": -1
+    },
+    {
+      "shape": "line",
+      "x": 530,
+      "y": 355,
+      "dx": 0,
+      "dy": 50,
+      "spread": 1,
+      "vx": -400,
+      "vy": 0,
+      "rate": 2,
+      "start": 175,
+      "end": 265,
+      "material": 3,
+      "population": -1
+    }
+  ],
+  "environment": {
+    "cellSize": 8,
+    "decay": 1,
+    "diffusion": 40,
+    "regeneration": 2,
+    "nutrient": 320,
+    "erosion": 1,
+    "windX": 0,
+    "windY": 0
+  },
+  "commands": [
+    {
+      "id": 0,
+      "tick": 155,
+      "type": "field-strength",
+      "target": 1,
+      "value": -160
+    },
+    {
+      "id": 1,
+      "tick": 220,
+      "type": "environment-windX",
+      "target": 0,
+      "value": 22
+    }
+  ],
+  "lineage": {
+    "parents": [
+      "1f2d089fe2b970b0",
+      "656ed4101603c496",
+      "52f155f04d4575d0"
+    ],
+    "seed": 996154151,
+    "method": "composition-multi-parent-v1",
+    "operations": [
+      "Parent 656ed4101603c496: field 3, ancestry [3] -> fields [6]",
+      "Parent 52f155f04d4575d0: field 2, ancestry [2] -> fields [7]"
+    ]
+  }
+}

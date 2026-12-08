@@ -4,6 +4,31 @@ FIELDWEAVER is a local-first deterministic generative-art instrument for **paint
 
 Artists paint vector fields, place material emitters into them, run an integer fixed-step simulation, then preserve, intervene, replay, mutate, compare, explore an effectively unbounded plate, and export the resulting work. Canonical state is deterministic: the same authored definitions, concrete seed, command timeline, and target tick reproduce the same simulation/deposition result.
 
+## Composition Intelligence 003 — experimental instrument
+
+Open [Composition Intelligence](./intelligence.html) from the ordinary application
+navigation, or download [intelligence-evaluator.html](./intelligence-evaluator.html)
+as a raw file and open it directly in Firefox or Chromium. The standalone file
+embeds the complete instrument and authored recipes; no installation or service
+is required. **Experimental / Draft / HOLD.**
+
+The separate v3 model develops compositions through hierarchical fields,
+persistent trail/resource/sediment/population memory, material-specific steering,
+ageing, bounded branching and trail reconnection. Paint or erase spatial support,
+edit field and material hierarchies, record exact interventions and transitions,
+develop region-conditioned descendants with explicit locks and mutation ranges,
+compare actual outcomes, and preserve an exact-tick workspace with pinned parents.
+The [artwork collection](./gallery/experimental/composition-003/review.html)
+contains actual renders, editable recipes and development evidence.
+
+High-resolution export rasterizes a single global simulation journal in tiles;
+tile geometry does not change its decoded pixels. Preview, crop and export
+resolution cannot feed back into the model. V3 recipes have explicit version
+and resource checks. Historical FIELDWEAVER, Infinite Plate and experimental
+v1/v2 recipes retain their original interpreters and receipt identities.
+See [the mission and qualification contract](./docs/COMPOSITION_INTELLIGENCE_003.md)
+and [the engine specification](./docs/COMPOSITION_INTELLIGENCE_ENGINE.md).
+
 ## Current implementation status
 
 **FW-001 through FW-015 are implemented on this branch, with the FW-016 live-preview interaction regression fix retained.** The dependency-free local server, launch helpers, tests and CI remain intact. The DOM-free canonical substrate provides signed Q16.16 arithmetic, chunk-aware coordinates, xoshiro128** PRNG/substreams, stable serialization/hashes, sparse field authoring, five deterministic field operators, independently seeded emitters, four behaviourally distinct materials, bounded movement, renderer-independent deposition records, deterministic LUT sampling, versioned recipes, explicit commands, deterministic timeline replay, recipe-level mutation lineage, deterministic software-raster export, and deterministic regional Infinite Plate evaluation.

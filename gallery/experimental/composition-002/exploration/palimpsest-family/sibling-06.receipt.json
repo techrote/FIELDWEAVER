@@ -1,0 +1,41 @@
+{
+  "version": "fw-composition-experimental-v1",
+  "classification": "experimental CPU integer raster; not FW-012 canonical",
+  "recipeHash": "f9a815ac69f4a2ca",
+  "tick": 240,
+  "rgbaHash": "9a50cbb62cceeb81",
+  "stateHash": "60b435bf66562303",
+  "births": 2622,
+  "rejected": 329,
+  "steps": 295061,
+  "marks": 545099,
+  "erased": 109809,
+  "branches": 0,
+  "active": 1602,
+  "descriptors": {
+    "occupied": 12320,
+    "negativeSpace": 64480,
+    "boundaryPixels": 5108,
+    "quadrants": [
+      2931,
+      2093,
+      3230,
+      4066
+    ],
+    "meanColor": [
+      112,
+      112,
+      102
+    ],
+    "orientation": [
+      37476,
+      37615,
+      48631,
+      35768,
+      39031,
+      30263,
+      38352,
+      27925
+    ]
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "version": "fw-composition-experimental-v1",
+  "title": "Ablation Protocol",
+  "seed": 1681204059,
+  "width": 320,
+  "height": 240,
+  "ticks": 240,
+  "capacity": 2048,
+  "background": [
+    8,
+    12,
+    17
+  ],
+  "palette": [
+    [
+      233,
+      150,
+      108
+    ],
+    [
+      221,
+      215,
+      181
+    ],
+    [
+      101,
+      191,
+      199
+    ],
+    [
+      93,
+      113,
+      161
+    ]
+  ],
+  "materials": [
+    {
+      "mode": "filament",
+      "memory": 170,
+      "speed": 450,
+      "life": 140,
+      "alpha": 32,
+      "branch": 0,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "ink",
+      "memory": 105,
+      "speed": 450,
+      "life": 140,
+      "alpha": 25,
+      "branch": 0,
+      "color": 1,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "dust",
+      "memory": 170,
+      "speed": 450,
+      "life": 80,
+      "alpha": 70,
+      "branch": 0,
+      "color": 2,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "shard",
+      "memory": 80,
+      "speed": 450,
+      "life": 140,
+      "alpha": 48,
+      "branch": 0,
+      "color": 3,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "erase",
+      "memory": 110,
+      "speed": 450,
+      "life": 140,
+      "alpha": 75,
+      "branch": 0,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "type": "flow",
+      "x": 0,
+      "y": 0,
+      "strength": 330,
+      "radius": 420,
+      "period": 64,
+      "dx": 170,
+      "dy": 140,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "wave",
+      "x": 13,
+      "y": 35,
+      "strength": 220,
+      "radius": 420,
+      "period": 48,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "vortex",
+      "x": 170,
+      "y": 110,
+      "strength": 440,
+      "radius": 145,
+      "period": 64,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "quantize",
+      "x": 0,
+      "y": 0,
+      "strength": 180,
+      "radius": 420,
+      "period": 64,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    }
+  ],
+  "emitters": [
+    {
+      "shape": "line",
+      "x": 20,
+      "y": 40,
+      "dx": 0,
+      "dy": 150,
+      "spread": 1,
+      "vx": 400,
+      "vy": 0,
+      "rate": 10,
+      "start": 0,
+      "end": 140,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 62,
+      "y": 20,
+      "dx": 200,
+      "dy": 0,
+      "spread": 1,
+      "vx": 0,
+      "vy": 450,
+      "rate": 8,
+      "start": 15,
+      "end": 150,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 290,
+      "y": 90,
+      "dx": 0,
+      "dy": 90,
+      "spread": 1,
+      "vx": -480,
+      "vy": 0,
+      "rate": 5,
+      "start": 85,
+      "end": 200,
+      "material": 2
+    },
+    {
+      "shape": "line",
+      "x": 115,
+      "y": 15,
+      "dx": 65,
+      "dy": 0,
+      "spread": 1,
+      "vx": 0,
+      "vy": 450,
+      "rate": 12,
+      "start": 125,
+      "end": 205,
+      "material": 4
+    }
+  ],
+  "commands": [
+    {
+      "id": 0,
+      "tick": 95,
+      "type": "field-strength",
+      "target": 0,
+      "value": -360
+    },
+    {
+      "id": 1,
+      "tick": 147,
+      "type": "field-strength",
+      "target": 2,
+      "value": -520
+    }
+  ],
+  "lineage": null
+}

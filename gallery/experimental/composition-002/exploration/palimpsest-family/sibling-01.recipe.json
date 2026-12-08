@@ -1,0 +1,281 @@
+{
+  "version": "fw-composition-experimental-v1",
+  "title": "Cellular Palimpsest",
+  "seed": 2827840462,
+  "width": 320,
+  "height": 240,
+  "ticks": 240,
+  "capacity": 2048,
+  "background": [
+    8,
+    12,
+    17
+  ],
+  "palette": [
+    [
+      174,
+      213,
+      179
+    ],
+    [
+      227,
+      161,
+      113
+    ],
+    [
+      100,
+      154,
+      151
+    ],
+    [
+      218,
+      220,
+      190
+    ]
+  ],
+  "materials": [
+    {
+      "mode": "filament",
+      "memory": 170,
+      "speed": 450,
+      "life": 140,
+      "alpha": 32,
+      "branch": 0,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "ink",
+      "memory": 105,
+      "speed": 450,
+      "life": 140,
+      "alpha": 25,
+      "branch": 0,
+      "color": 1,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "dust",
+      "memory": 170,
+      "speed": 450,
+      "life": 80,
+      "alpha": 70,
+      "branch": 0,
+      "color": 2,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "shard",
+      "memory": 80,
+      "speed": 450,
+      "life": 140,
+      "alpha": 48,
+      "branch": 0,
+      "color": 3,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "erase",
+      "memory": 110,
+      "speed": 450,
+      "life": 140,
+      "alpha": 75,
+      "branch": 0,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "type": "radial",
+      "x": 61,
+      "y": 217,
+      "strength": -510,
+      "radius": 155,
+      "period": 64,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "radial",
+      "x": 258,
+      "y": 74,
+      "strength": 362,
+      "radius": 165,
+      "period": 64,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "trail",
+      "x": 74,
+      "y": 0,
+      "strength": 313,
+      "radius": 420,
+      "period": 64,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "wave",
+      "x": 136,
+      "y": 116,
+      "strength": 108,
+      "radius": 420,
+      "period": 48,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    }
+  ],
+  "emitters": [
+    {
+      "shape": "box",
+      "x": 118,
+      "y": 90,
+      "dx": 78,
+      "dy": 56,
+      "spread": 1,
+      "vx": 0,
+      "vy": 0,
+      "rate": 8,
+      "start": 0,
+      "end": 180,
+      "material": 0
+    },
+    {
+      "shape": "box",
+      "x": 86,
+      "y": 80,
+      "dx": 155,
+      "dy": 80,
+      "spread": 1,
+      "vx": 0,
+      "vy": 0,
+      "rate": 4,
+      "start": 45,
+      "end": 205,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 145,
+      "y": 30,
+      "dx": 30,
+      "dy": 0,
+      "spread": 1,
+      "vx": 0,
+      "vy": 460,
+      "rate": 7,
+      "start": 103,
+      "end": 170,
+      "material": 4
+    },
+    {
+      "shape": "line",
+      "x": 145,
+      "y": 210,
+      "dx": 30,
+      "dy": 0,
+      "spread": 1,
+      "vx": 0,
+      "vy": -460,
+      "rate": 6,
+      "start": 142,
+      "end": 209,
+      "material": 4
+    }
+  ],
+  "commands": [
+    {
+      "id": 0,
+      "tick": 92,
+      "type": "field-strength",
+      "target": 0,
+      "value": 330
+    },
+    {
+      "id": 1,
+      "tick": 155,
+      "type": "field-strength",
+      "target": 1,
+      "value": -420
+    },
+    {
+      "id": 2,
+      "tick": 183,
+      "type": "palette-shift",
+      "target": 0,
+      "value": 1
+    }
+  ],
+  "lineage": {
+    "parent": "894ee17faaf90078",
+    "seed": 2269802289,
+    "operations": [
+      "exploration family 0",
+      "field geometry and operator substitution"
+    ]
+  }
+}

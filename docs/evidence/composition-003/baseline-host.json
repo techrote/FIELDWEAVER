@@ -1,0 +1,25 @@
+{
+  "source": "a5a6a70354a4165478190845a7ca1e221bb86b1d",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "cpus": [
+    "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz"
+  ],
+  "availableParallelism": 9,
+  "totalmem": 10451398656,
+  "qualification": {
+    "experimentalTests": 15,
+    "experimentalPassed": 15,
+    "fullSuiteFirstAttempt": "Exited 7 without TAP summary under default concurrency; no full-suite PASS claimed",
+    "benchmarkCaveat": "Shared Linux cloud host, full suite overlapped initial capacity profile; wall time is observational, not Windows/TITAN performance or equivalent-work speedup"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "file": "full-1920x1440.png",
+  "width": 1920,
+  "height": 1440,
+  "pngBytes": 912858,
+  "sha256": "04758fc4a584dd7ef0171549b9826c07070f79c2f9319afab86a8bf324bfcd3d",
+  "rgbaHash": "f8b1a2828d1233ed",
+  "raster": {
+    "segments": 276767,
+    "tiles": 36,
+    "references": 286510,
+    "coverageTests": 7600244,
+    "geometryBytes": 11141120,
+    "indexBytes": 1146476,
+    "maxTileBytes": 327680,
+    "assembledBytes": 11059200
+  },
+  "sourceRecipeHash": "79491f4d73a892ed",
+  "sourceStateHash": "7c0fe915a5cfc8ff",
+  "sourceSegmentHash": "8d35759fe19cc69a"
+}

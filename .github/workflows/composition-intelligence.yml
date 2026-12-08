@@ -1,0 +1,122 @@
+name: Composition intelligence 003
+on:
+  push:
+    branches: [renaissance/composition-intelligence-003]
+  pull_request:
+    paths:
+      - 'src/experimental/composition-intelligence/**'
+      - 'tests/composition-intelligence*'
+      - 'scripts/*intelligence*'
+      - 'gallery/experimental/composition-003/**'
+      - 'intelligence*.html'
+      - '.github/workflows/composition-intelligence.yml'
+permissions:
+  contents: read
+concurrency:
+  group: intelligence-003-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  numerical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Syntax and unchanged historical authority
+        run: |
+          npm run check
+          node scripts/qualify-intelligence-preservation.mjs
+      - name: Determinism, composition, authoring and raster qualification
+        run: node --max-old-space-size=768 --test --test-concurrency=1 tests/composition-intelligence*.test.mjs
+      - name: Rebuild exact portable evaluator
+        run: |
+          node scripts/build-intelligence-evaluator.mjs intelligence-rebuilt.html
+          cmp intelligence-evaluator.html intelligence-rebuilt.html
+      - name: Capture source identity
+        run: |
+          git rev-parse HEAD > intelligence-source.txt
+          git rev-parse HEAD^{tree} >> intelligence-source.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: intelligence-numerical-node-${{ matrix.node }}
+          path: intelligence-source.txt
+          retention-days: 30
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Start Firefox display
+        if: matrix.browser == 'firefox'
+        run: |
+          Xvfb :99 -screen 0 1600x1100x24 > intelligence-xvfb.log 2>&1 &
+          echo 'DISPLAY=:99' >> "$GITHUB_ENV"
+      - name: Start isolated application server
+        run: |
+          node scripts/serve.mjs > intelligence-server.log 2>&1 &
+          for i in {1..40}; do
+            if curl --fail --silent http://127.0.0.1:4173/intelligence.html > /dev/null; then exit 0; fi
+            sleep .25
+          done
+          exit 1
+      - name: Exercise offline and served instrument
+        run: |
+          node --max-old-space-size=768 scripts/intelligence-browser-smoke.mjs ${{ matrix.browser }} offline
+          node --max-old-space-size=768 scripts/intelligence-browser-smoke.mjs ${{ matrix.browser }} served
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: intelligence-browser-${{ matrix.browser }}
+          path: |
+            intelligence-browser-evidence
+            intelligence-server.log
+            intelligence-xvfb.log
+          retention-days: 30
+  delivery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Independently validate the committed artwork archive
+        run: node --max-old-space-size=512 scripts/qualify-intelligence-gallery.mjs gallery/experimental/composition-003 --out=docs/evidence/composition-003/ci-archive-integrity.json
+      - name: Reproduce every rendered work and compare exact receipts and pixels
+        run: |
+          node --max-old-space-size=512 --expose-gc scripts/render-composition-intelligence.mjs "$RUNNER_TEMP/intelligence-reproduced"
+          node --max-old-space-size=512 scripts/qualify-intelligence-gallery.mjs "$RUNNER_TEMP/intelligence-reproduced" --compare=gallery/experimental/composition-003 --out=docs/evidence/composition-003/ci-reproduction.json
+      - name: Measure the exact candidate without changing its artistic workload
+        run: node --max-old-space-size=256 --expose-gc scripts/benchmark-composition-intelligence-engine.mjs --baseline-ref=0a673a9f77384b6fd6135e7c34acd24a47382f2e --repeats=3 --output=docs/evidence/composition-003/ci-engine-benchmark.json
+      - name: Build and independently extract owner evaluator
+        run: python3 scripts/package-intelligence-evaluator.py intelligence-owner.zip intelligence-extracted > intelligence-package.json
+      - name: Print exact delivery identities
+        run: cat intelligence-package.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: intelligence-owner-delivery
+          path: |
+            intelligence-owner.zip
+            intelligence-package.json
+            gallery/experimental/composition-003
+            docs/evidence/composition-003/ci-*.json
+          retention-days: 30
+

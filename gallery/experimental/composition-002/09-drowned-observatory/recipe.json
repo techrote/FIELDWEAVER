@@ -1,0 +1,253 @@
+{
+  "version": "fw-composition-experimental-v1",
+  "title": "Drowned Observatory",
+  "seed": 1650553890,
+  "width": 320,
+  "height": 240,
+  "ticks": 240,
+  "capacity": 2048,
+  "background": [
+    8,
+    12,
+    17
+  ],
+  "palette": [
+    [
+      196,
+      224,
+      224
+    ],
+    [
+      101,
+      169,
+      205
+    ],
+    [
+      235,
+      126,
+      103
+    ],
+    [
+      104,
+      104,
+      154
+    ]
+  ],
+  "materials": [
+    {
+      "mode": "filament",
+      "memory": 170,
+      "speed": 450,
+      "life": 140,
+      "alpha": 32,
+      "branch": 0,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "ink",
+      "memory": 105,
+      "speed": 450,
+      "life": 140,
+      "alpha": 25,
+      "branch": 0,
+      "color": 1,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "dust",
+      "memory": 170,
+      "speed": 450,
+      "life": 80,
+      "alpha": 70,
+      "branch": 0,
+      "color": 2,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "shard",
+      "memory": 80,
+      "speed": 450,
+      "life": 140,
+      "alpha": 48,
+      "branch": 0,
+      "color": 3,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    },
+    {
+      "mode": "erase",
+      "memory": 110,
+      "speed": 450,
+      "life": 140,
+      "alpha": 75,
+      "branch": 0,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        150,
+        220,
+        180,
+        90
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "type": "vortex",
+      "x": 160,
+      "y": 120,
+      "strength": 520,
+      "radius": 195,
+      "period": 64,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "radial",
+      "x": 160,
+      "y": 120,
+      "strength": 260,
+      "radius": 170,
+      "period": 64,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "wave",
+      "x": 0,
+      "y": 0,
+      "strength": 65,
+      "radius": 420,
+      "period": 85,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    },
+    {
+      "type": "radial",
+      "x": 160,
+      "y": 120,
+      "strength": -500,
+      "radius": 55,
+      "period": 64,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "start": 0,
+      "end": 240
+    }
+  ],
+  "emitters": [
+    {
+      "shape": "line",
+      "x": 45,
+      "y": 119,
+      "dx": 0,
+      "dy": 40,
+      "spread": 1,
+      "vx": 0,
+      "vy": -220,
+      "rate": 7,
+      "start": 0,
+      "end": 165,
+      "material": 0
+    },
+    {
+      "shape": "line",
+      "x": 275,
+      "y": 105,
+      "dx": 0,
+      "dy": 30,
+      "spread": 1,
+      "vx": 0,
+      "vy": 220,
+      "rate": 7,
+      "start": 0,
+      "end": 165,
+      "material": 1
+    },
+    {
+      "shape": "line",
+      "x": 145,
+      "y": 12,
+      "dx": 35,
+      "dy": 0,
+      "spread": 1,
+      "vx": 0,
+      "vy": 350,
+      "rate": 3,
+      "start": 52,
+      "end": 180,
+      "material": 2
+    }
+  ],
+  "commands": [
+    {
+      "id": 0,
+      "tick": 112,
+      "type": "field-strength",
+      "target": 0,
+      "value": -520
+    },
+    {
+      "id": 1,
+      "tick": 170,
+      "type": "field-strength",
+      "target": 1,
+      "value": -210
+    }
+  ],
+  "lineage": null
+}

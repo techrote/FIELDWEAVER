@@ -599,3 +599,30 @@ These are intentionally outside the committed initial roadmap unless promoted by
 - plugin ecosystem.
 
 Deferred ideas must not distort the initial architecture unless the foundational choice is cheap and clearly beneficial.
+
+## Experimental composition renaissance 002 (Draft/HOLD)
+
+The isolated `fw-composition-experimental-v1` sibling engine adds finite-plate integer field/agent composition, ordered deposition and erasure, mutation and a separate creative workshop. It does not modify or extend the semantics of canonical FW-012 or `fw-recipe-v1`; experimental receipts and rendering are explicitly distinguished. See `docs/COMPOSITION_RENAISSANCE_002.md` for bounds, evaluator launch, lineage and outstanding qualification.
+
+## Experimental composition intelligence 003 (Draft/HOLD)
+
+`fw-composition-intelligence-v3` is a distinct finite-plate model under
+`src/experimental/composition-intelligence/`. It uses Q8 world positions,
+stable ordered typed-array agents, bounded persistent integer environmental
+channels and a renderer-independent ordered stroke journal. Hierarchical
+analytic/painted fields, material environmental responses, resource metabolism,
+age transitions, branching and spatial reconnection have explicit replay rules.
+The ordinary `intelligence.html` authoring instrument exposes these controls,
+exact timeline/ramp authoring, constrained composition development, diagnostics,
+workspace persistence and output configuration. Its standalone evaluator is
+rebuilt from the same source modules with exact CSP hashes.
+
+`fw-intelligence-capsule-raster-v1` consumes one global journal, with integer
+capsule coverage and order-preserving source-over/erase. Tile partition,
+preview cadence and output size never select simulation truth. `stateReceipt()`
+provides global logical provenance independently of a successful native preview;
+each exported frame has its own explicit crop, dimensions and raw-pixel hash.
+The legacy canonical and experimental v1/v2 implementations and archived
+identities are not modified or silently migrated. See
+`docs/COMPOSITION_INTELLIGENCE_ENGINE.md` and
+`docs/COMPOSITION_INTELLIGENCE_003.md` for semantic bounds and admission status.
