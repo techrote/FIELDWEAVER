@@ -1,0 +1,373 @@
+{
+  "version": "fw-composition-intelligence-v3",
+  "title": "Mycelium Beneath the Atlas",
+  "seed": 2854736381,
+  "width": 640,
+  "height": 480,
+  "ticks": 360,
+  "capacity": 3072,
+  "segmentCapacity": 1200000,
+  "background": [
+    9,
+    13,
+    18
+  ],
+  "palette": [
+    [
+      204,
+      194,
+      161
+    ],
+    [
+      110,
+      188,
+      171
+    ],
+    [
+      197,
+      134,
+      100
+    ],
+    [
+      122,
+      138,
+      173
+    ],
+    [
+      222,
+      218,
+      193
+    ],
+    [
+      110,
+      98,
+      118
+    ]
+  ],
+  "materials": [
+    {
+      "mode": "hypha",
+      "memory": 160,
+      "speed": 305,
+      "life": 220,
+      "alpha": 32,
+      "branch": 18,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 0,
+      "trail": 100,
+      "nutrient": 220,
+      "crowd": -190,
+      "foreign": 100,
+      "deposit": 12,
+      "consume": 4,
+      "reinforce": 12,
+      "erosion": 0,
+      "metabolism": 0,
+      "reconnect": 3,
+      "maxGeneration": 2,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    },
+    {
+      "mode": "hypha",
+      "memory": 185,
+      "speed": 305,
+      "life": 220,
+      "alpha": 30,
+      "branch": 18,
+      "color": 1,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 1,
+      "trail": 120,
+      "nutrient": 200,
+      "crowd": -180,
+      "foreign": 120,
+      "deposit": 12,
+      "consume": 4,
+      "reinforce": 12,
+      "erosion": 0,
+      "metabolism": 0,
+      "reconnect": 3,
+      "maxGeneration": 2,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    },
+    {
+      "mode": "dust",
+      "memory": 190,
+      "speed": 420,
+      "life": 105,
+      "alpha": 46,
+      "branch": 0,
+      "color": 4,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 0,
+      "trail": 0,
+      "nutrient": 0,
+      "crowd": 0,
+      "foreign": -80,
+      "deposit": 12,
+      "consume": 0,
+      "reinforce": 12,
+      "erosion": 0,
+      "metabolism": 0,
+      "reconnect": 0,
+      "maxGeneration": 4,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    }
+  ],
+  "fields": [
+    {
+      "type": "radial",
+      "x": 320,
+      "y": 240,
+      "strength": 220,
+      "radius": 410,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "vortex",
+      "x": 320,
+      "y": 230,
+      "strength": 90,
+      "radius": 300,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "resource",
+      "x": 0,
+      "y": 0,
+      "strength": 220,
+      "radius": 360,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "population",
+      "x": 320,
+      "y": 240,
+      "strength": 130,
+      "radius": 360,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": 1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "curl",
+      "x": 0,
+      "y": 0,
+      "strength": 91,
+      "radius": 360,
+      "period": 80,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 2,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    }
+  ],
+  "emitters": [
+    {
+      "shape": "line",
+      "x": 102,
+      "y": 94,
+      "dx": 53,
+      "dy": 21,
+      "spread": 1,
+      "vx": 280,
+      "vy": 210,
+      "rate": 1,
+      "start": 0,
+      "end": 32,
+      "material": 0,
+      "population": -1
+    },
+    {
+      "shape": "line",
+      "x": 485,
+      "y": 100,
+      "dx": 35,
+      "dy": 30,
+      "spread": 1,
+      "vx": -300,
+      "vy": 230,
+      "rate": 1,
+      "start": 15,
+      "end": 47,
+      "material": 0,
+      "population": -1
+    },
+    {
+      "shape": "line",
+      "x": 120,
+      "y": 350,
+      "dx": 35,
+      "dy": 25,
+      "spread": 1,
+      "vx": 300,
+      "vy": -210,
+      "rate": 1,
+      "start": 30,
+      "end": 62,
+      "material": 1,
+      "population": -1
+    },
+    {
+      "shape": "line",
+      "x": 485,
+      "y": 345,
+      "dx": 45,
+      "dy": 20,
+      "spread": 1,
+      "vx": -320,
+      "vy": -230,
+      "rate": 1,
+      "start": 45,
+      "end": 77,
+      "material": 1,
+      "population": -1
+    },
+    {
+      "shape": "box",
+      "x": 303,
+      "y": 215,
+      "dx": 30,
+      "dy": 45,
+      "spread": 1,
+      "vx": 0,
+      "vy": 0,
+      "rate": 2,
+      "start": 170,
+      "end": 230,
+      "material": 2,
+      "population": -1
+    }
+  ],
+  "environment": {
+    "cellSize": 4,
+    "decay": 1,
+    "diffusion": 56,
+    "regeneration": 2,
+    "nutrient": 850,
+    "erosion": 0,
+    "windX": 0,
+    "windY": 0
+  },
+  "commands": [],
+  "lineage": {
+    "parents": [
+      "07822a6fb57b1622"
+    ],
+    "seed": 416166303,
+    "method": "composition-structure-v1",
+    "operations": [
+      "emitter 0 x: 115 -> 102",
+      "emitter 0 y: 115 -> 94",
+      "emitter 0 extent x: 45 -> 53",
+      "emitter 0 extent y: 20 -> 21",
+      "field 4 strength: 60 -> 91"
+    ]
+  }
+}

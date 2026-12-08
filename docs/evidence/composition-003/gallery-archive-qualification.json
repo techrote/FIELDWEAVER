@@ -1,0 +1,31 @@
+{
+  "version": "fw-composition-archive-qualification-v1",
+  "result": "PASS",
+  "source": {
+    "../src/experimental/composition-intelligence/engine.js": "5bd0418a2af6c479583c6357782fa3de30b357ef4b67a80a4dd05e0bae254120",
+    "../src/experimental/composition-intelligence/render.js": "9861d1d99bed5de48d70d96e7c9b0b635fbc669bc693270a2ce71f34d8c96926",
+    "../src/experimental/composition-intelligence/evolution.js": "2976664cf38d2f5874a6c62b4e800cd3297070b29360aa2fdcb309507fd6da8f",
+    "./composition-intelligence-png.mjs": "f5fbd9835de611e29bba90114cef291936fadaf4666ea9154cbf15df92552847",
+    "./composition-intelligence-render-worker.mjs": "f6321759e159fde5f3ecfcd1daea04582195a0e6b8846cea4abe09f7ce892b35"
+  },
+  "originals": 24,
+  "families": [
+    "architectural",
+    "botanical",
+    "geological",
+    "mechanical",
+    "fluidic",
+    "abstract"
+  ],
+  "recipes": 55,
+  "parentEdges": 33,
+  "renderedWorks": 55,
+  "pngs": 99,
+  "nativeFrames": 85,
+  "fullResolutionWorks": 8,
+  "mutationSiblings": 18,
+  "ablations": 4,
+  "comparedReproductions": 55,
+  "currentEngineReplay": "Not requested; artifact integrity alone does not qualify current engine equivalence",
+  "replays": []
+}

@@ -98,8 +98,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Reproduce rendered portfolio and development evidence
-        run: node --max-old-space-size=768 --expose-gc scripts/render-composition-intelligence.mjs gallery/experimental/composition-003
+      - name: Independently validate the committed artwork archive
+        run: node --max-old-space-size=512 scripts/qualify-intelligence-gallery.mjs gallery/experimental/composition-003 --out=docs/evidence/composition-003/ci-archive-integrity.json
+      - name: Reproduce every rendered work and compare exact receipts and pixels
+        run: |
+          node --max-old-space-size=512 --expose-gc scripts/render-composition-intelligence.mjs "$RUNNER_TEMP/intelligence-reproduced"
+          node --max-old-space-size=512 scripts/qualify-intelligence-gallery.mjs "$RUNNER_TEMP/intelligence-reproduced" --compare=gallery/experimental/composition-003 --out=docs/evidence/composition-003/ci-reproduction.json
+      - name: Measure the exact candidate without changing its artistic workload
+        run: node --max-old-space-size=256 --expose-gc scripts/benchmark-composition-intelligence-engine.mjs --baseline-ref=0a673a9f77384b6fd6135e7c34acd24a47382f2e --repeats=3 --output=docs/evidence/composition-003/ci-engine-benchmark.json
       - name: Build and independently extract owner evaluator
         run: python3 scripts/package-intelligence-evaluator.py intelligence-owner.zip intelligence-extracted > intelligence-package.json
       - name: Print exact delivery identities
@@ -111,5 +117,6 @@ jobs:
             intelligence-owner.zip
             intelligence-package.json
             gallery/experimental/composition-003
+            docs/evidence/composition-003/ci-*.json
           retention-days: 30
 

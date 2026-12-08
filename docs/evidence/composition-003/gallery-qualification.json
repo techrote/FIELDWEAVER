@@ -1,0 +1,1280 @@
+{
+  "version": "fw-composition-archive-qualification-v1",
+  "result": "PASS",
+  "source": {
+    "../src/experimental/composition-intelligence/engine.js": "5bd0418a2af6c479583c6357782fa3de30b357ef4b67a80a4dd05e0bae254120",
+    "../src/experimental/composition-intelligence/render.js": "9861d1d99bed5de48d70d96e7c9b0b635fbc669bc693270a2ce71f34d8c96926",
+    "../src/experimental/composition-intelligence/evolution.js": "2976664cf38d2f5874a6c62b4e800cd3297070b29360aa2fdcb309507fd6da8f",
+    "./composition-intelligence-png.mjs": "f5fbd9835de611e29bba90114cef291936fadaf4666ea9154cbf15df92552847",
+    "./composition-intelligence-render-worker.mjs": "f6321759e159fde5f3ecfcd1daea04582195a0e6b8846cea4abe09f7ce892b35"
+  },
+  "originals": 24,
+  "families": [
+    "architectural",
+    "botanical",
+    "geological",
+    "mechanical",
+    "fluidic",
+    "abstract"
+  ],
+  "recipes": 55,
+  "parentEdges": 33,
+  "renderedWorks": 55,
+  "pngs": 100,
+  "nativeFrames": 85,
+  "fullResolutionWorks": 8,
+  "mutationSiblings": 18,
+  "ablations": 4,
+  "comparedReproductions": 0,
+  "currentEngineReplay": "PASS; all full receipts, reopening, seeking and alternate-tile full images",
+  "replays": [
+    {
+      "path": "01-city-between-tides",
+      "recipeHash": "7c6980aa0fcc3cf6",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 90,
+          "stateHash": "6fca12d400741c24",
+          "environmentHash": "a1f3f6e7105cfac9",
+          "segmentHash": "bbbf62a45524b7d3",
+          "rgbaHash": "41352027a387facc"
+        },
+        {
+          "tick": 180,
+          "stateHash": "7ec7b5858126e94d",
+          "environmentHash": "35f117188d4aeb4d",
+          "segmentHash": "79c4cfe256e1149a",
+          "rgbaHash": "03986f12c6cc9eca"
+        },
+        {
+          "tick": 270,
+          "stateHash": "399b92dde4321e50",
+          "environmentHash": "c6a6809ac4057726",
+          "segmentHash": "863558d3ae0576b0",
+          "rgbaHash": "60b6b5af89b3a6fd"
+        },
+        {
+          "tick": 360,
+          "stateHash": "d8e454cdcfe17bec",
+          "environmentHash": "79130aa0149bec58",
+          "segmentHash": "f4473d77eb3d27eb",
+          "rgbaHash": "925ca537cab39587"
+        }
+      ],
+      "full": {
+        "width": 1920,
+        "height": 1440,
+        "rgbaHash": "d4a0faa1336ab51a",
+        "tileWidth": 257,
+        "tileHeight": 193
+      },
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 206118912
+    },
+    {
+      "path": "02-archive-of-slow-doors",
+      "recipeHash": "e2932d754cda0efa",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "ac048af5611a3d48",
+          "environmentHash": "48cad0adeea15281",
+          "segmentHash": "3e4e5a576bb90128",
+          "rgbaHash": "e008d05f1e92b751"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 179027968
+    },
+    {
+      "path": "03-courtyard-under-glass",
+      "recipeHash": "3fa3188b441d7e18",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "59396008aba8ca49",
+          "environmentHash": "5694d44ed3a83074",
+          "segmentHash": "fc0c04e1ee7a9093",
+          "rgbaHash": "e52f5ce225b9aaeb"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 155164672
+    },
+    {
+      "path": "04-load-bearing-silence",
+      "recipeHash": "3b4e28fa8d338a71",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "c9ef6a69a05fc861",
+          "environmentHash": "43a7c4e1fc313665",
+          "segmentHash": "f1cd780ffd228b32",
+          "rgbaHash": "298e788280cce63e"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 181960704
+    },
+    {
+      "path": "05-orchard-of-borrowed-light",
+      "recipeHash": "789effa85005f1c6",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 90,
+          "stateHash": "0ac624c5ff3f4d8b",
+          "environmentHash": "4e69ee4b2b5f8c23",
+          "segmentHash": "c1b2bfa30af726ac",
+          "rgbaHash": "94d95e33f92f119b"
+        },
+        {
+          "tick": 180,
+          "stateHash": "6c0fb6880661ec99",
+          "environmentHash": "2e16e743918ba643",
+          "segmentHash": "7967421e48f09344",
+          "rgbaHash": "30b043818ae518be"
+        },
+        {
+          "tick": 270,
+          "stateHash": "19a37ae1f93b52d8",
+          "environmentHash": "5f3810fd6960fcc8",
+          "segmentHash": "e526fddfc3b62125",
+          "rgbaHash": "3f53835c744243e6"
+        },
+        {
+          "tick": 360,
+          "stateHash": "d932b2ee02d5f3bd",
+          "environmentHash": "c1e7571ab9f9e478",
+          "segmentHash": "28448973b7795ea0",
+          "rgbaHash": "e528e4351a92d063"
+        }
+      ],
+      "full": {
+        "width": 1920,
+        "height": 1440,
+        "rgbaHash": "48837a897125b690",
+        "tileWidth": 257,
+        "tileHeight": 193
+      },
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 126988288
+    },
+    {
+      "path": "06-mycelium-beneath-atlas",
+      "recipeHash": "07822a6fb57b1622",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "4415deaecda60a26",
+          "environmentHash": "aaed64c7c78f4cc8",
+          "segmentHash": "7743fcf9556a14d4",
+          "rgbaHash": "12cf560b1faeb725"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 120573952
+    },
+    {
+      "path": "07-lichen-parliament",
+      "recipeHash": "fe98ca2bf71bd98d",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "ae515d1afcfa3d14",
+          "environmentHash": "1e81cf56c992d849",
+          "segmentHash": "aa1c4b07ef7d5f5d",
+          "rgbaHash": "5e6549d402816b5b"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 120573952
+    },
+    {
+      "path": "08-seedbank-remembers-rain",
+      "recipeHash": "d126582c4db8f6a1",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "423b68111ab67c80",
+          "environmentHash": "e5f5d8d7341a755e",
+          "segmentHash": "290bb3a463dc7243",
+          "rgbaHash": "417fe5a43bf461d4"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 123187200
+    },
+    {
+      "path": "09-sedimentary-parliament",
+      "recipeHash": "9dc2b12e72355e7a",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 90,
+          "stateHash": "d7987a70a5bb8993",
+          "environmentHash": "63819ac0ae43ad95",
+          "segmentHash": "42d2401d00024acf",
+          "rgbaHash": "45db7e40ad9087c0"
+        },
+        {
+          "tick": 180,
+          "stateHash": "e828d9209b4c3a71",
+          "environmentHash": "43b185fabbea0ac2",
+          "segmentHash": "fa931758ab9b7f87",
+          "rgbaHash": "df4968759edcc6f2"
+        },
+        {
+          "tick": 270,
+          "stateHash": "fa0d7fc8d788a8fb",
+          "environmentHash": "0942c4ecc204e24c",
+          "segmentHash": "e2bdca576a3e91f1",
+          "rgbaHash": "095dc40d2b5baf36"
+        },
+        {
+          "tick": 360,
+          "stateHash": "f5bd67b180a89dfe",
+          "environmentHash": "59cc8daaf7f225fc",
+          "segmentHash": "bb82298577fa6fb6",
+          "rgbaHash": "84c24185423a4c84"
+        }
+      ],
+      "full": {
+        "width": 1920,
+        "height": 1440,
+        "rgbaHash": "ef487fcdb4bca1ff",
+        "tileWidth": 257,
+        "tileHeight": 193
+      },
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 210673664
+    },
+    {
+      "path": "10-unconformity-machine",
+      "recipeHash": "0cd738d2d7bff56f",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "d26f571648861125",
+          "environmentHash": "ba1e0fd017e3dcc9",
+          "segmentHash": "57ad7af37ede7535",
+          "rgbaHash": "2ff4eb799af01136"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 186269696
+    },
+    {
+      "path": "11-basalt-ledger",
+      "recipeHash": "ad454b9bd6acba66",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "b7add18dfda73c3e",
+          "environmentHash": "0f4dbe73f948b4b6",
+          "segmentHash": "587d7af98f2b06fb",
+          "rgbaHash": "8e98d4ba609794a2"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 184508416
+    },
+    {
+      "path": "12-alluvial-memory",
+      "recipeHash": "656ed4101603c496",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "10f8e71262c45d2b",
+          "environmentHash": "6132c4e2921229ce",
+          "segmentHash": "07490d1195f98138",
+          "rgbaHash": "d8d29e11dc70eff7"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 181788672
+    },
+    {
+      "path": "13-differential-assembly",
+      "recipeHash": "79491f4d73a892ed",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 90,
+          "stateHash": "ac19dece823eeb3b",
+          "environmentHash": "7424c6e112e27b2e",
+          "segmentHash": "2eb6b9e5e8402610",
+          "rgbaHash": "80f94f6a6d417a34"
+        },
+        {
+          "tick": 180,
+          "stateHash": "0faf8a122c86bc5f",
+          "environmentHash": "a0ce933b9e7200b6",
+          "segmentHash": "27d1f560309b7c52",
+          "rgbaHash": "f6ee6bdce5d26f9c"
+        },
+        {
+          "tick": 270,
+          "stateHash": "7677de42dccc774c",
+          "environmentHash": "6d98874d22c86c0f",
+          "segmentHash": "ec1b36c173568cc9",
+          "rgbaHash": "6fa22fff1779a330"
+        },
+        {
+          "tick": 360,
+          "stateHash": "7c0fe915a5cfc8ff",
+          "environmentHash": "3bc94c3765ce8b58",
+          "segmentHash": "8d35759fe19cc69a",
+          "rgbaHash": "c873d35fcfe94d03"
+        }
+      ],
+      "full": {
+        "width": 1920,
+        "height": 1440,
+        "rgbaHash": "f8b1a2828d1233ed",
+        "tileWidth": 257,
+        "tileHeight": 193
+      },
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 176087040
+    },
+    {
+      "path": "14-escapement-long-season",
+      "recipeHash": "51d0f87a8bace6f8",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 90,
+          "stateHash": "a5ae52dc066acb5e",
+          "environmentHash": "24c353a82581668b",
+          "segmentHash": "a7f38497608c609e",
+          "rgbaHash": "2699f59f21d89d93"
+        },
+        {
+          "tick": 180,
+          "stateHash": "251547c27a6c0603",
+          "environmentHash": "741d930bbe1dbe69",
+          "segmentHash": "a9d06f64bc4ddd29",
+          "rgbaHash": "0cfef6d842dd0015"
+        },
+        {
+          "tick": 270,
+          "stateHash": "03ba120ce4e12a7b",
+          "environmentHash": "d9c1b56e1efab11d",
+          "segmentHash": "591896049950cf78",
+          "rgbaHash": "42508b1a63dfc569"
+        },
+        {
+          "tick": 360,
+          "stateHash": "f5a58196a0d5b084",
+          "environmentHash": "c40d7070a8b680bc",
+          "segmentHash": "41843e4672b1a0f5",
+          "rgbaHash": "18d015c754163441"
+        }
+      ],
+      "full": {
+        "width": 1920,
+        "height": 1440,
+        "rgbaHash": "aa568d782361f686",
+        "tileWidth": 257,
+        "tileHeight": 193
+      },
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 140713984
+    },
+    {
+      "path": "15-counter-rotating-mercy",
+      "recipeHash": "3f27da9ba3733e29",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "5b7d54dff078ea9d",
+          "environmentHash": "cafb64543665c06c",
+          "segmentHash": "1345d938bc94daec",
+          "rgbaHash": "f5e90abdbab75fe9"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 124956672
+    },
+    {
+      "path": "16-tension-unbuilt-bridge",
+      "recipeHash": "f8e6ca54d284fd8a",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "b01344cbee3b4abe",
+          "environmentHash": "66966e4280829c8c",
+          "segmentHash": "fb99d97d0069f251",
+          "rgbaHash": "f705d223bc314492"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 181444608
+    },
+    {
+      "path": "17-estuary-returning-names",
+      "recipeHash": "1f2d089fe2b970b0",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 90,
+          "stateHash": "1662cce8189fdda1",
+          "environmentHash": "d74ecde1f8d76f28",
+          "segmentHash": "796952b17dcffe44",
+          "rgbaHash": "a2be8591a3aaef75"
+        },
+        {
+          "tick": 180,
+          "stateHash": "d1cfe7de398d76ab",
+          "environmentHash": "974cc3856ea44542",
+          "segmentHash": "0c7cf99eb163967d",
+          "rgbaHash": "82f0f77a2da7e427"
+        },
+        {
+          "tick": 270,
+          "stateHash": "86211b8d5d93fc57",
+          "environmentHash": "ee0c07e83dd745ed",
+          "segmentHash": "568c3d4ec9a69f43",
+          "rgbaHash": "beb5a30e7d0b7217"
+        },
+        {
+          "tick": 360,
+          "stateHash": "c469250f4bbe4896",
+          "environmentHash": "ec080cbe74fd4887",
+          "segmentHash": "246b783743471e10",
+          "rgbaHash": "d20b08138d558d00"
+        }
+      ],
+      "full": {
+        "width": 1920,
+        "height": 1440,
+        "rgbaHash": "46f5f33018a1703f",
+        "tileWidth": 257,
+        "tileHeight": 193
+      },
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 192577536
+    },
+    {
+      "path": "18-current-abandoned-rooms",
+      "recipeHash": "ad81c0eb4ed7f4f0",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "2225838753bba4ef",
+          "environmentHash": "487cde3fd58ccd81",
+          "segmentHash": "c75638a7423418d0",
+          "rgbaHash": "c27cfe4f0669de4e"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 164605952
+    },
+    {
+      "path": "19-ocean-keeps-margins",
+      "recipeHash": "5c0e505d9f666112",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 90,
+          "stateHash": "2b1d6744348996eb",
+          "environmentHash": "3945bd5cd00459c9",
+          "segmentHash": "f18d60c058a939e7",
+          "rgbaHash": "60f1b70ba15efddf"
+        },
+        {
+          "tick": 180,
+          "stateHash": "b504e03ad146cba8",
+          "environmentHash": "9b664f51c7829bcb",
+          "segmentHash": "f5dff13146b83917",
+          "rgbaHash": "162690a94ba633e4"
+        },
+        {
+          "tick": 270,
+          "stateHash": "b83a179a59daae6d",
+          "environmentHash": "60ca105d5fb1d450",
+          "segmentHash": "56c94ee804fd7049",
+          "rgbaHash": "309a748196c73cc2"
+        },
+        {
+          "tick": 360,
+          "stateHash": "2087f7fd9b9a17ad",
+          "environmentHash": "8223eeccc8ddab62",
+          "segmentHash": "fbec9bb9ac526919",
+          "rgbaHash": "55f96c0da7812f73"
+        }
+      ],
+      "full": {
+        "width": 1920,
+        "height": 1440,
+        "rgbaHash": "27b897f4943f66cb",
+        "tileWidth": 257,
+        "tileHeight": 193
+      },
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 184451072
+    },
+    {
+      "path": "20-plume-three-memories",
+      "recipeHash": "52f155f04d4575d0",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "68f822dc0ad4495f",
+          "environmentHash": "7cc82a0a311aa559",
+          "segmentHash": "3ec9d6dea94b027c",
+          "rgbaHash": "b38820df3581aac2"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 156577792
+    },
+    {
+      "path": "21-four-incompatible-clocks",
+      "recipeHash": "ab18cbc722ecfd61",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "d194176c2a82d9ed",
+          "environmentHash": "ecc0af8b90eaeccb",
+          "segmentHash": "1fa0cd037e983ab0",
+          "rgbaHash": "c796674d569c7218"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 170070016
+    },
+    {
+      "path": "22-grammar-empty-centres",
+      "recipeHash": "7af2cddf15b4d751",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 90,
+          "stateHash": "44bf8caa87df2e2d",
+          "environmentHash": "08718e32651da308",
+          "segmentHash": "f08a11222a6de203",
+          "rgbaHash": "fa35caca6355d357"
+        },
+        {
+          "tick": 180,
+          "stateHash": "0a27676ad5f4224a",
+          "environmentHash": "6402e5694cac4b1e",
+          "segmentHash": "7c6933be7cbdfb82",
+          "rgbaHash": "220f2bf641bf7a7d"
+        },
+        {
+          "tick": 270,
+          "stateHash": "87c26896f4a8bdab",
+          "environmentHash": "10ff65792e543d7b",
+          "segmentHash": "32dd5f2aaf44d6e6",
+          "rgbaHash": "50822ca751c6fe83"
+        },
+        {
+          "tick": 360,
+          "stateHash": "51a57f94078458d0",
+          "environmentHash": "b35f32dcd32d3e00",
+          "segmentHash": "48ee685a9d3ef98e",
+          "rgbaHash": "a3d7e62cdbda1506"
+        }
+      ],
+      "full": {
+        "width": 1920,
+        "height": 1440,
+        "rgbaHash": "52c2dd9a639e7e1d",
+        "tileWidth": 257,
+        "tileHeight": 193
+      },
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 179761152
+    },
+    {
+      "path": "23-unresolved-boundaries",
+      "recipeHash": "b5fb47a4f71d0df6",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "62283be05128a590",
+          "environmentHash": "f0ef80c04c6ebbc5",
+          "segmentHash": "40dc505301a581d5",
+          "rgbaHash": "7537d3b492e3a2c9"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 181538816
+    },
+    {
+      "path": "24-afterimage-future-terrain",
+      "recipeHash": "5e9223aec78201c0",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "4a9548447f0faff5",
+          "environmentHash": "7a332c873d5ad5f9",
+          "segmentHash": "d2c45495a9c49949",
+          "rgbaHash": "684a2c0d07631c55"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 177754112
+    },
+    {
+      "path": "ablations/05-orchard-of-borrowed-light",
+      "recipeHash": "801115d3a26830b1",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "f4e5be7fbf4e18d2",
+          "environmentHash": "34c661b9105b8bcb",
+          "segmentHash": "ca1f244cbe7adbdb",
+          "rgbaHash": "13a9f049944eed2d"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 120573952
+    },
+    {
+      "path": "ablations/09-sedimentary-parliament",
+      "recipeHash": "0062b6d90b304aa2",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "81b2591d2b325394",
+          "environmentHash": "816e70b4bcc37ac6",
+          "segmentHash": "7dae603230ce8d82",
+          "rgbaHash": "25b56c5ef94c6ecf"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 185225216
+    },
+    {
+      "path": "ablations/18-current-abandoned-rooms",
+      "recipeHash": "cc7e6f11d70a4582",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "5bbc007ab9877a89",
+          "environmentHash": "7bfa160275bab1e1",
+          "segmentHash": "4927f4c04a4d744e",
+          "rgbaHash": "79457cf7aa124a63"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 166502400
+    },
+    {
+      "path": "ablations/23-unresolved-boundaries",
+      "recipeHash": "891e09abd5948e26",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "c2f8b758747b1328",
+          "environmentHash": "4fff55d3ae14f0dc",
+          "segmentHash": "de63eb7e68531eb9",
+          "rgbaHash": "b5d4d157b6ebcc3d"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 191012864
+    },
+    {
+      "path": "development-afterimage/bridge-1",
+      "recipeHash": "f297ec7c00205dd1",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "5996fde46e4fde90",
+          "environmentHash": "542304a1df14c3ed",
+          "segmentHash": "a0ca384369cd24fa",
+          "rgbaHash": "578493bce210277b"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 199491584
+    },
+    {
+      "path": "development-afterimage/bridge-2",
+      "recipeHash": "f18b1cc6aaab8f7b",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "3779dd891240da07",
+          "environmentHash": "542304a1df14c3ed",
+          "segmentHash": "ea17dc4623f6815e",
+          "rgbaHash": "f91b4d86d3a83ea1"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 199352320
+    },
+    {
+      "path": "development-afterimage/bridge-3",
+      "recipeHash": "93e7758a03df4262",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "735721f6ec73c01a",
+          "environmentHash": "542304a1df14c3ed",
+          "segmentHash": "146ff33ad72ba69c",
+          "rgbaHash": "e53b2c35544a4b90"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 197505024
+    },
+    {
+      "path": "development-afterimage",
+      "recipeHash": "65dfc25f0108b82d",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 90,
+          "stateHash": "fe6d464f2af43762",
+          "environmentHash": "0fc1c930f4fcdec1",
+          "segmentHash": "1c244be5bfca83d4",
+          "rgbaHash": "3c49928f8117b63a"
+        },
+        {
+          "tick": 180,
+          "stateHash": "79b2399535a9fd1e",
+          "environmentHash": "17a7c7d2e063a448",
+          "segmentHash": "8333bd235317eec3",
+          "rgbaHash": "1d04716b4457837c"
+        },
+        {
+          "tick": 270,
+          "stateHash": "a3ba82dfafc84597",
+          "environmentHash": "6070d8401f22a586",
+          "segmentHash": "8eb2605e59588941",
+          "rgbaHash": "523b6c1bae6e9d14"
+        },
+        {
+          "tick": 360,
+          "stateHash": "fddbf3190d24bc0d",
+          "environmentHash": "fa8810f4a0c5a956",
+          "segmentHash": "50890b8141060cb6",
+          "rgbaHash": "c994ea34f354d32e"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 198012928
+    },
+    {
+      "path": "development-studies/03-courtyard-under-glass",
+      "recipeHash": "877e4b4bc9e8e6c9",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "56186eed449f9dbc",
+          "environmentHash": "b9b7d38730e6ec3f",
+          "segmentHash": "84ca2fdc811ab667",
+          "rgbaHash": "f21a55a575bd47ca"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 120573952
+    },
+    {
+      "path": "development-studies/07-lichen-parliament",
+      "recipeHash": "575b8695fcc515a5",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "8eb374b95974109b",
+          "environmentHash": "a840fb61244a8ae2",
+          "segmentHash": "1a70cdf14fe43b34",
+          "rgbaHash": "ee1873308f3f096f"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 120573952
+    },
+    {
+      "path": "development-studies/12-alluvial-memory",
+      "recipeHash": "068f17f32fe00fc0",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "baf8c4dc140a3377",
+          "environmentHash": "4331bdf23aac7550",
+          "segmentHash": "40a00dff86412270",
+          "rgbaHash": "e5d58dfa0729b8e4"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 158720000
+    },
+    {
+      "path": "development-studies/18-current-abandoned-rooms",
+      "recipeHash": "47f7045e15090881",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "21826f14f2d46004",
+          "environmentHash": "b0b21cf4ba5a4d0d",
+          "segmentHash": "0dd48d512ce802e4",
+          "rgbaHash": "feb4a2c9e45afe35"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 160587776
+    },
+    {
+      "path": "evolution/03-courtyard-under-glass/sibling-1",
+      "recipeHash": "880877efbf848701",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "ce08240818a58d92",
+          "environmentHash": "2b54bdbce6746ab9",
+          "segmentHash": "6c9692ef3fb611db",
+          "rgbaHash": "50b950f9b6d2ca5e"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 155389952
+    },
+    {
+      "path": "evolution/03-courtyard-under-glass/sibling-2",
+      "recipeHash": "914c056702250937",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "ce88503f10d32bbf",
+          "environmentHash": "8feb9943cb8ab526",
+          "segmentHash": "e1d9d27a7323187d",
+          "rgbaHash": "4873119ee427e632"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 157208576
+    },
+    {
+      "path": "evolution/03-courtyard-under-glass/sibling-3",
+      "recipeHash": "e7517a93ab376e25",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "ace34eb3d903f1a8",
+          "environmentHash": "21129019f485ba32",
+          "segmentHash": "9a6104829025742c",
+          "rgbaHash": "ac3388850ef696ae"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 153153536
+    },
+    {
+      "path": "evolution/03-courtyard-under-glass/sibling-4",
+      "recipeHash": "0650adc9c4361db1",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "b61923953fa2c25b",
+          "environmentHash": "2eeb7e42aa51ef88",
+          "segmentHash": "dfbe508802ac117d",
+          "rgbaHash": "53a591df17f64445"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 156057600
+    },
+    {
+      "path": "evolution/03-courtyard-under-glass/sibling-5",
+      "recipeHash": "64410b9f75d811f2",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "8114344493d679f9",
+          "environmentHash": "5694d44ed3a83074",
+          "segmentHash": "aae602449118ca45",
+          "rgbaHash": "d66bb323868bcd1c"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 156160000
+    },
+    {
+      "path": "evolution/03-courtyard-under-glass/sibling-6",
+      "recipeHash": "d9f9b9a23287e395",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "63f5454970b372f2",
+          "environmentHash": "9842a38e410e2eb4",
+          "segmentHash": "5b36f878613a6cc6",
+          "rgbaHash": "78c2cef501c4534a"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 154963968
+    },
+    {
+      "path": "evolution/06-mycelium-beneath-atlas/sibling-1",
+      "recipeHash": "28a939b023e32c6b",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "c370b10aaa00df86",
+          "environmentHash": "77f3a097e8a3a104",
+          "segmentHash": "fc3da27d29520a18",
+          "rgbaHash": "d01e71e999d660f1"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 120578048
+    },
+    {
+      "path": "evolution/06-mycelium-beneath-atlas/sibling-2",
+      "recipeHash": "641ead605ed0e36b",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "95aad31f3925feda",
+          "environmentHash": "03ce8037a4b59eac",
+          "segmentHash": "98e48c8746c93695",
+          "rgbaHash": "5383b5a4c1ad00cd"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 120578048
+    },
+    {
+      "path": "evolution/06-mycelium-beneath-atlas/sibling-3",
+      "recipeHash": "87ffc7eb4b706b1a",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "5df10d42ff29c8ec",
+          "environmentHash": "4879aeb6e2e625c9",
+          "segmentHash": "5c6a5000e63bc433",
+          "rgbaHash": "8c4313faa7cdf6bd"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 120578048
+    },
+    {
+      "path": "evolution/06-mycelium-beneath-atlas/sibling-4",
+      "recipeHash": "8b37648cd0264360",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "beac907e85d45395",
+          "environmentHash": "12c9affb398f29c8",
+          "segmentHash": "6ff9f97bda41215b",
+          "rgbaHash": "49db1052e2a2cb7c"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 120578048
+    },
+    {
+      "path": "evolution/06-mycelium-beneath-atlas/sibling-5",
+      "recipeHash": "b68020576ead954c",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "2818f9f315a484bf",
+          "environmentHash": "aaed64c7c78f4cc8",
+          "segmentHash": "25ce80add3e2b620",
+          "rgbaHash": "bcb4004d8367062f"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 120578048
+    },
+    {
+      "path": "evolution/06-mycelium-beneath-atlas/sibling-6",
+      "recipeHash": "4513e1be6ecafb7e",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "cbea41e97d4b480e",
+          "environmentHash": "9f4f9b84ec47bd7b",
+          "segmentHash": "7970b4315cedb526",
+          "rgbaHash": "3b501d2b14b3b189"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 120578048
+    },
+    {
+      "path": "evolution/17-estuary-returning-names/sibling-1",
+      "recipeHash": "4c51e79a34d5897c",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "eacc96b758929290",
+          "environmentHash": "9aef3b2767ceb038",
+          "segmentHash": "9ee0085afd45fa8c",
+          "rgbaHash": "6d405ede265ac320"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 155983872
+    },
+    {
+      "path": "evolution/17-estuary-returning-names/sibling-2",
+      "recipeHash": "5f422c5c88fbd47f",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "b4e56eabef69e02f",
+          "environmentHash": "8b32d8a0607f9a76",
+          "segmentHash": "75ef539b559f5f63",
+          "rgbaHash": "a37360ce51d158bf"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 158236672
+    },
+    {
+      "path": "evolution/17-estuary-returning-names/sibling-3",
+      "recipeHash": "64a7a56eaf6f1842",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "ae5bf05895cc29f6",
+          "environmentHash": "62b871a7a2feee1f",
+          "segmentHash": "d0e046862fa96f5c",
+          "rgbaHash": "922c00af8f1a4644"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 156184576
+    },
+    {
+      "path": "evolution/17-estuary-returning-names/sibling-4",
+      "recipeHash": "75c0134287bf8bee",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "d6c7c7548f82ec3c",
+          "environmentHash": "4fc70d497de7a588",
+          "segmentHash": "0e351eff83e9010b",
+          "rgbaHash": "7f7f327b34f5ea09"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 154591232
+    },
+    {
+      "path": "evolution/17-estuary-returning-names/sibling-5",
+      "recipeHash": "104263625b4f754c",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "351f8f09b86bcff1",
+          "environmentHash": "ec080cbe74fd4887",
+          "segmentHash": "ba40ddb9387a7b48",
+          "rgbaHash": "2140aa6732bfddfc"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 157097984
+    },
+    {
+      "path": "evolution/17-estuary-returning-names/sibling-6",
+      "recipeHash": "8e850329bb6d0db6",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 360,
+          "stateHash": "18fc4f60bdc7944b",
+          "environmentHash": "5f825c05a7ce62f7",
+          "segmentHash": "c36d38084ba78130",
+          "rgbaHash": "2a2561892ce753ef"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 156917760
+    },
+    {
+      "path": "three-parent-confluence",
+      "recipeHash": "203e903028c2f975",
+      "archivedSourceMatch": false,
+      "receipts": [
+        {
+          "tick": 90,
+          "stateHash": "aee2e41289a346b0",
+          "environmentHash": "c30da456330a2558",
+          "segmentHash": "575e9470f98d71ca",
+          "rgbaHash": "91569adf94699b19"
+        },
+        {
+          "tick": 180,
+          "stateHash": "acd650a1207d68be",
+          "environmentHash": "6a7fb09b01fe5e01",
+          "segmentHash": "543955bd4dfb7d3b",
+          "rgbaHash": "9b43820020105138"
+        },
+        {
+          "tick": 270,
+          "stateHash": "2cc694844197897f",
+          "environmentHash": "c4459d1bd1a5eb97",
+          "segmentHash": "0f84e127e268486f",
+          "rgbaHash": "71a1bddb6dbc368c"
+        },
+        {
+          "tick": 360,
+          "stateHash": "9e23ec994644c3d4",
+          "environmentHash": "93e6505983ba05fd",
+          "segmentHash": "da39e7e63ceabc45",
+          "rgbaHash": "c4be9e61599a10d8"
+        }
+      ],
+      "full": null,
+      "reopened": true,
+      "sought": true,
+      "peakProcessRssBytes": 161853440
+    }
+  ]
+}

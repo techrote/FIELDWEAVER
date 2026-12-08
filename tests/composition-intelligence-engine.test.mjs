@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { VERSION, limits, normalize, parse, recipeHash, defaultRecipe, create, compileRamp, hash } from '../src/experimental/composition-intelligence/engine.js';
-import { renderJournal } from '../src/experimental/composition-intelligence/render.js';
+import { renderJournal, exportArtwork } from '../src/experimental/composition-intelligence/render.js';
 const clone = x => JSON.parse(JSON.stringify(x));
 const fixture = () => defaultRecipe({ width: 160, height: 120, ticks: 64, capacity: 256 });
 function altered(recipe, fn) { const r = clone(recipe); fn(r); return normalize(r); }
@@ -184,4 +184,32 @@ test('source-only receipt is available without raster allocation and survives ex
   assert.deepEqual(run.stateReceipt(), source);
   const { rgbaHash: _rgba, descriptors: _descriptors, ...fullSource } = run.receipt();
   assert.deepEqual(fullSource, source); assert.ok(run.diagnostics().allocatedBytes > bytes);
+});
+
+test('sparse painted tiles preserve the independently frozen per-cell mask image', () => {
+  const r = defaultRecipe({ width: 160, height: 120, ticks: 48, capacity: 256 });
+  r.fields[0].paint = [{ x: 3, y: 4, radius: 31, value: 256 }, { x: 40, y: 60, radius: 55, value: 220 }, { x: 42, y: 60, radius: 12, value: -256 }, { x: 155, y: 115, radius: 39, value: 196 }];
+  r.fields[1].paint = [{ x: 70, y: 50, radius: 31, value: -256 }, { x: 1, y: 118, radius: 18, value: -100 }];
+  const run = create(r).runTo(48), q = run.receipt();
+  assert.deepEqual([q.recipeHash, q.stateHash, q.environmentHash, q.segmentHash, q.rgbaHash], ['e160db2bcd5f6762', '190a1cc937cbf554', '77350040215e7d58', '6745c2a65192f87c', 'c8038387c8998b28']);
+  assert.equal(q.paintedCells, 216); assert.ok(run.diagnostics().paintStorageEstimateBytes < 6912);
+});
+
+test('journal iterators snapshot their endpoint across append and backwards seeking', () => {
+  const run = create(fixture()).runTo(20), snapshot = run.iterateSegments(), expected = run.segments();
+  run.runTo(25); run.seek(20);
+  assert.deepEqual(Array.from(snapshot), expected);
+  const later = run.iterateSegments(13); run.step();
+  assert.deepEqual(Array.from(later), expected.slice(13));
+});
+
+test('async export cannot consume an extended old journal after a step-and-seek race', async () => {
+  const run = create(fixture()).runTo(20), source = run.stateReceipt(), pixels = run.pixels();
+  let intervened = false;
+  const result = await exportArtwork(run, { tileWidth: 37, tileHeight: 29, yieldControl: async () => {
+    if (!intervened) { intervened = true; run.step(); run.seek(20); }
+  } });
+  assert.equal(intervened, true); assert.deepEqual(run.stateReceipt(), source);
+  assert.deepEqual(result.image.pixels, pixels); assert.equal(result.receipt.source.stateHash, source.stateHash);
+  assert.equal(result.receipt.source.segmentHash, source.segmentHash);
 });

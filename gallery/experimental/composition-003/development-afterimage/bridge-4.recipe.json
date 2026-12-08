@@ -1,0 +1,808 @@
+{
+  "version": "fw-composition-intelligence-v3",
+  "title": "Afterimage for a Future Terrain",
+  "seed": 3406439423,
+  "width": 640,
+  "height": 480,
+  "ticks": 360,
+  "capacity": 3072,
+  "segmentCapacity": 1200000,
+  "background": [
+    9,
+    13,
+    18
+  ],
+  "palette": [
+    [
+      181,
+      197,
+      168
+    ],
+    [
+      223,
+      167,
+      114
+    ],
+    [
+      115,
+      178,
+      183
+    ],
+    [
+      171,
+      139,
+      185
+    ],
+    [
+      225,
+      221,
+      195
+    ],
+    [
+      107,
+      135,
+      161
+    ]
+  ],
+  "materials": [
+    {
+      "mode": "sediment",
+      "memory": 230,
+      "speed": 420,
+      "life": 235,
+      "alpha": 25,
+      "branch": 0,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 0,
+      "trail": 120,
+      "nutrient": 0,
+      "crowd": 0,
+      "foreign": 0,
+      "deposit": 26,
+      "consume": 0,
+      "reinforce": 12,
+      "erosion": 0,
+      "metabolism": 0,
+      "reconnect": 0,
+      "maxGeneration": 4,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    },
+    {
+      "mode": "root",
+      "memory": 195,
+      "speed": 420,
+      "life": 280,
+      "alpha": 27,
+      "branch": 90,
+      "color": 1,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 1,
+      "trail": 100,
+      "nutrient": 150,
+      "crowd": -100,
+      "foreign": 0,
+      "deposit": 12,
+      "consume": 0,
+      "reinforce": 12,
+      "erosion": 0,
+      "metabolism": 0,
+      "reconnect": 0,
+      "maxGeneration": 4,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    },
+    {
+      "mode": "filament",
+      "memory": 220,
+      "speed": 420,
+      "life": 235,
+      "alpha": 25,
+      "branch": 0,
+      "color": 2,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 2,
+      "trail": 130,
+      "nutrient": 0,
+      "crowd": -70,
+      "foreign": 0,
+      "deposit": 12,
+      "consume": 0,
+      "reinforce": 12,
+      "erosion": 0,
+      "metabolism": 0,
+      "reconnect": 0,
+      "maxGeneration": 4,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    },
+    {
+      "mode": "erase",
+      "memory": 210,
+      "speed": 420,
+      "life": 180,
+      "alpha": 52,
+      "branch": 0,
+      "color": 3,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 3,
+      "trail": 0,
+      "nutrient": 0,
+      "crowd": 0,
+      "foreign": 0,
+      "deposit": 12,
+      "consume": 0,
+      "reinforce": 12,
+      "erosion": 20,
+      "metabolism": 0,
+      "reconnect": 0,
+      "maxGeneration": 4,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    }
+  ],
+  "fields": [
+    {
+      "type": "vortex",
+      "x": 270,
+      "y": 250,
+      "strength": 220,
+      "radius": 310,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "fault",
+      "x": 345,
+      "y": 260,
+      "strength": 170,
+      "radius": 360,
+      "period": 96,
+      "dx": 200,
+      "dy": 150,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "curl",
+      "x": 0,
+      "y": 0,
+      "strength": 110,
+      "radius": 360,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 2,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "ridge",
+      "x": 0,
+      "y": 0,
+      "strength": 90,
+      "radius": 360,
+      "period": 140,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 4,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "resource",
+      "x": 0,
+      "y": 0,
+      "strength": 130,
+      "radius": 360,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "trail",
+      "x": 0,
+      "y": 0,
+      "strength": 150,
+      "radius": 360,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "radial",
+      "x": 395,
+      "y": 190,
+      "strength": -180,
+      "radius": 100,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    }
+  ],
+  "emitters": [
+    {
+      "shape": "line",
+      "x": 70,
+      "y": 120,
+      "dx": 0,
+      "dy": 180,
+      "spread": 1,
+      "vx": 410,
+      "vy": 0,
+      "rate": 4,
+      "start": 0,
+      "end": 170,
+      "material": 0,
+      "population": -1
+    },
+    {
+      "shape": "line",
+      "x": 200,
+      "y": 400,
+      "dx": 240,
+      "dy": 0,
+      "spread": 1,
+      "vx": 0,
+      "vy": -380,
+      "rate": 4,
+      "start": 30,
+      "end": 195,
+      "material": 1,
+      "population": -1
+    },
+    {
+      "shape": "line",
+      "x": 540,
+      "y": 110,
+      "dx": 0,
+      "dy": 180,
+      "spread": 1,
+      "vx": -380,
+      "vy": 0,
+      "rate": 3,
+      "start": 65,
+      "end": 220,
+      "material": 2,
+      "population": -1
+    },
+    {
+      "shape": "line",
+      "x": 205,
+      "y": 65,
+      "dx": 190,
+      "dy": 0,
+      "spread": 1,
+      "vx": 0,
+      "vy": 360,
+      "rate": 2,
+      "start": 155,
+      "end": 260,
+      "material": 3,
+      "population": -1
+    }
+  ],
+  "environment": {
+    "cellSize": 8,
+    "decay": 1,
+    "diffusion": 40,
+    "regeneration": 3,
+    "nutrient": 500,
+    "erosion": 0,
+    "windX": 0,
+    "windY": 0
+  },
+  "commands": [
+    {
+      "id": 2,
+      "tick": 80,
+      "type": "field-strength",
+      "target": 2,
+      "value": 110
+    },
+    {
+      "id": 3,
+      "tick": 86,
+      "type": "field-strength",
+      "target": 2,
+      "value": 105
+    },
+    {
+      "id": 4,
+      "tick": 92,
+      "type": "field-strength",
+      "target": 2,
+      "value": 99
+    },
+    {
+      "id": 5,
+      "tick": 98,
+      "type": "field-strength",
+      "target": 2,
+      "value": 93
+    },
+    {
+      "id": 6,
+      "tick": 104,
+      "type": "field-strength",
+      "target": 2,
+      "value": 87
+    },
+    {
+      "id": 7,
+      "tick": 110,
+      "type": "field-strength",
+      "target": 2,
+      "value": 82
+    },
+    {
+      "id": 8,
+      "tick": 116,
+      "type": "field-strength",
+      "target": 2,
+      "value": 76
+    },
+    {
+      "id": 9,
+      "tick": 122,
+      "type": "field-strength",
+      "target": 2,
+      "value": 70
+    },
+    {
+      "id": 10,
+      "tick": 128,
+      "type": "field-strength",
+      "target": 2,
+      "value": 64
+    },
+    {
+      "id": 11,
+      "tick": 134,
+      "type": "field-strength",
+      "target": 2,
+      "value": 59
+    },
+    {
+      "id": 12,
+      "tick": 140,
+      "type": "field-strength",
+      "target": 2,
+      "value": 53
+    },
+    {
+      "id": 13,
+      "tick": 146,
+      "type": "field-strength",
+      "target": 2,
+      "value": 47
+    },
+    {
+      "id": 14,
+      "tick": 152,
+      "type": "field-strength",
+      "target": 2,
+      "value": 41
+    },
+    {
+      "id": 15,
+      "tick": 158,
+      "type": "field-strength",
+      "target": 2,
+      "value": 35
+    },
+    {
+      "id": 0,
+      "tick": 170,
+      "type": "field-strength",
+      "target": 0,
+      "value": -180
+    },
+    {
+      "id": 16,
+      "tick": 190,
+      "type": "palette-r",
+      "target": 0,
+      "value": 181
+    },
+    {
+      "id": 28,
+      "tick": 190,
+      "type": "palette-b",
+      "target": 0,
+      "value": 168
+    },
+    {
+      "id": 17,
+      "tick": 200,
+      "type": "palette-r",
+      "target": 0,
+      "value": 184
+    },
+    {
+      "id": 29,
+      "tick": 200,
+      "type": "palette-b",
+      "target": 0,
+      "value": 171
+    },
+    {
+      "id": 40,
+      "tick": 205,
+      "type": "material-trail",
+      "target": 1,
+      "value": 100
+    },
+    {
+      "id": 18,
+      "tick": 210,
+      "type": "palette-r",
+      "target": 0,
+      "value": 187
+    },
+    {
+      "id": 30,
+      "tick": 210,
+      "type": "palette-b",
+      "target": 0,
+      "value": 174
+    },
+    {
+      "id": 41,
+      "tick": 215,
+      "type": "material-trail",
+      "target": 1,
+      "value": 107
+    },
+    {
+      "id": 19,
+      "tick": 220,
+      "type": "palette-r",
+      "target": 0,
+      "value": 190
+    },
+    {
+      "id": 31,
+      "tick": 220,
+      "type": "palette-b",
+      "target": 0,
+      "value": 178
+    },
+    {
+      "id": 42,
+      "tick": 225,
+      "type": "material-trail",
+      "target": 1,
+      "value": 114
+    },
+    {
+      "id": 1,
+      "tick": 230,
+      "type": "field-strength",
+      "target": 1,
+      "value": -140
+    },
+    {
+      "id": 20,
+      "tick": 230,
+      "type": "palette-r",
+      "target": 0,
+      "value": 193
+    },
+    {
+      "id": 32,
+      "tick": 230,
+      "type": "palette-b",
+      "target": 0,
+      "value": 181
+    },
+    {
+      "id": 43,
+      "tick": 235,
+      "type": "material-trail",
+      "target": 1,
+      "value": 121
+    },
+    {
+      "id": 21,
+      "tick": 240,
+      "type": "palette-r",
+      "target": 0,
+      "value": 196
+    },
+    {
+      "id": 33,
+      "tick": 240,
+      "type": "palette-b",
+      "target": 0,
+      "value": 184
+    },
+    {
+      "id": 44,
+      "tick": 245,
+      "type": "material-trail",
+      "target": 1,
+      "value": 128
+    },
+    {
+      "id": 22,
+      "tick": 250,
+      "type": "palette-r",
+      "target": 0,
+      "value": 199
+    },
+    {
+      "id": 34,
+      "tick": 250,
+      "type": "palette-b",
+      "target": 0,
+      "value": 188
+    },
+    {
+      "id": 45,
+      "tick": 255,
+      "type": "material-trail",
+      "target": 1,
+      "value": 135
+    },
+    {
+      "id": 23,
+      "tick": 260,
+      "type": "palette-r",
+      "target": 0,
+      "value": 202
+    },
+    {
+      "id": 35,
+      "tick": 260,
+      "type": "palette-b",
+      "target": 0,
+      "value": 191
+    },
+    {
+      "id": 46,
+      "tick": 265,
+      "type": "material-trail",
+      "target": 1,
+      "value": 142
+    },
+    {
+      "id": 24,
+      "tick": 270,
+      "type": "palette-r",
+      "target": 0,
+      "value": 205
+    },
+    {
+      "id": 36,
+      "tick": 270,
+      "type": "palette-b",
+      "target": 0,
+      "value": 194
+    },
+    {
+      "id": 47,
+      "tick": 275,
+      "type": "material-trail",
+      "target": 1,
+      "value": 149
+    },
+    {
+      "id": 25,
+      "tick": 280,
+      "type": "palette-r",
+      "target": 0,
+      "value": 208
+    },
+    {
+      "id": 37,
+      "tick": 280,
+      "type": "palette-b",
+      "target": 0,
+      "value": 198
+    },
+    {
+      "id": 48,
+      "tick": 285,
+      "type": "material-trail",
+      "target": 1,
+      "value": 156
+    },
+    {
+      "id": 26,
+      "tick": 290,
+      "type": "palette-r",
+      "target": 0,
+      "value": 211
+    },
+    {
+      "id": 38,
+      "tick": 290,
+      "type": "palette-b",
+      "target": 0,
+      "value": 201
+    },
+    {
+      "id": 49,
+      "tick": 295,
+      "type": "material-trail",
+      "target": 1,
+      "value": 163
+    },
+    {
+      "id": 27,
+      "tick": 300,
+      "type": "palette-r",
+      "target": 0,
+      "value": 215
+    },
+    {
+      "id": 39,
+      "tick": 300,
+      "type": "palette-b",
+      "target": 0,
+      "value": 205
+    },
+    {
+      "id": 50,
+      "tick": 305,
+      "type": "material-trail",
+      "target": 1,
+      "value": 170
+    },
+    {
+      "id": 51,
+      "tick": 315,
+      "type": "material-trail",
+      "target": 1,
+      "value": 177
+    },
+    {
+      "id": 52,
+      "tick": 325,
+      "type": "material-trail",
+      "target": 1,
+      "value": 185
+    }
+  ],
+  "lineage": {
+    "parents": [
+      "93e7758a03df4262"
+    ],
+    "seed": 3406439423,
+    "method": "timeline-ramp",
+    "operations": [
+      "material-trail[1] 100 to 185, ticks 205..325, stride 10"
+    ]
+  }
+}

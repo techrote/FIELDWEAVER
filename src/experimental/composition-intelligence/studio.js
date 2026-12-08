@@ -16,7 +16,7 @@ export function startStudio() {
   let field = 0, material = 0, emitter = 0;
   let constraints = V.normalizeConstraints(recipe), pinned = [], variants = [];
   const history = [], future = [];
-  let generation = 0, playing = false, exportController = null, activeJob = 'idle';
+  let generation = 0, importRequest = 0, playing = false, exportController = null, activeJob = 'idle';
   let drag = null, cursor = [Math.floor(recipe.width / 2), Math.floor(recipe.height / 2)];
   let imageData = null, lastPixels = null, diagnostic = null, diagnosticTick = -1;
   let lastDraw = -Infinity, lastReceipt = null;
@@ -127,21 +127,25 @@ export function startStudio() {
     const scale = recipe.width / Math.max(1, canvas.getBoundingClientRect().width);
     context.lineWidth = Math.max(1, scale);
     const view = $('diagnostic-view').value;
+    const caption = $('diagnostic-caption');
+    caption.hidden = view === 'artwork';
+    caption.textContent = view === 'density'
+      ? `Occupied-pixel density · tick ${diagnosticTick} · 8 × 8 spatial bins; warmer cells contain more occupied pixels.`
+      : view === 'regions'
+        ? `Density regions · ${(constraints.zones ?? []).map(zone => `${zone.name} [${zone.rect.join(', ')}] · target ${zone.occupancy.join('–')} ‰`).join('; ') || 'Add a named density region in the development controls.'}`
+        : '';
     if (view === 'density' && diagnostic) {
       for (let i = 0; i < 64; i++) {
         const strength = diagnostic[i] / 1000;
         context.fillStyle = `rgba(237,180,120,${0.07 + strength * 0.55})`;
         context.fillRect((i % 8) * recipe.width / 8, Math.floor(i / 8) * recipe.height / 8, recipe.width / 8, recipe.height / 8);
       }
-      context.fillStyle = '#f2dcc0'; context.font = `${Math.max(11, 11 * scale)}px system-ui`;
-      context.fillText(`Occupied-pixel density · tick ${diagnosticTick}`, 12 * scale, 20 * scale);
     }
     if (view === 'regions') {
       const zones = constraints.zones ?? [];
       for (const zone of zones) {
         const [l, t, r, b] = zone.rect; context.fillStyle = 'rgba(142,215,194,.10)'; context.fillRect(l, t, r - l, b - t);
         context.strokeStyle = '#8ed7c2'; context.strokeRect(l, t, r - l, b - t);
-        context.fillStyle = '#dcead9'; context.font = `${Math.max(11, 11 * scale)}px system-ui`; context.fillText(zone.name, l + 5 * scale, t + 16 * scale);
       }
     }
     if (!$('show-overlay').checked) return;
@@ -275,12 +279,16 @@ export function startStudio() {
     const target = options.tick ?? ($('edit-behavior').value === 'current' ? Math.min(runner.tick, next.ticks) : 0);
     if (!Number.isSafeInteger(target) || target < 0 || target > next.ticks) throw new RangeError('Requested authoring view tick is invalid');
     const nextRunner = E.create(next), nextRaster = X.createRaster(next);
+    const nextPinned = options.pinned ? options.pinned.map(E.normalize) : pinned;
     const resume = options.resume ?? playing;
     if (options.record !== false) remember();
-    cancel(); recipe = next; constraints = nextConstraints;
-    field = Math.min(field, recipe.fields.length - 1); material = Math.min(material, recipe.materials.length - 1); emitter = Math.min(emitter, recipe.emitters.length - 1);
+    cancel(); recipe = next; constraints = nextConstraints; pinned = nextPinned; drag = null;
+    field = Math.min(options.selection?.field ?? field, recipe.fields.length - 1); material = Math.min(options.selection?.material ?? material, recipe.materials.length - 1); emitter = Math.min(options.selection?.emitter ?? emitter, recipe.emitters.length - 1);
+    if (options.clearVariants) { variants = []; $('family').replaceChildren(); }
+    if (options.resetExport) fullCrop();
     cursor = [Math.min(cursor[0], recipe.width - 1), Math.min(cursor[1], recipe.height - 1)];
     resetRunner(nextRunner, nextRaster); sync(); if (!draw(true)) return;
+    if (options.resetExport) matchingOutput('width');
     if (!target) status(`${message} · tick 0.`);
     else {
       status(`${message} · replaying the edited recipe to exact tick ${target}…`);
@@ -378,6 +386,7 @@ export function startStudio() {
     const set = (key, value) => edit(`Environment ${key}`, next => { next.environment[key] = value; });
     enumInput(box, 'cellSize', 'Spatial cell size', [4, 8, 16, 32], environment.cellSize, value => set('cellSize', Number(value)));
     for (const [key, label, min, max] of [['decay', 'Memory decay', 0, 256], ['diffusion', 'Memory diffusion', 0, 256], ['regeneration', 'Resource regeneration', 0, 256], ['nutrient', 'Initial nutrient', 0, 4095], ['erosion', 'Background erosion', 0, 256], ['windX', 'Environmental wind X', -256, 256], ['windY', 'Environmental wind Y', -256, 256]]) numeric(box, key, label, environment[key], min, max, value => set(key, value));
+    numeric(box, 'capacity', 'Active agent capacity', recipe.capacity, 1, E.limits.agents, value => edit('Explicit active agent capacity', next => { next.capacity = value; }), 'Capacity changes which births are accepted and creates a new recipe identity. Tick-work and journal budgets still apply.');
     numeric(box, 'segmentCapacity', 'Journal capacity', recipe.segmentCapacity, Math.max(16, recipe.capacity * 2), E.limits.segments, value => edit('Explicit journal capacity', next => { next.segmentCapacity = value; }), 'Journal exhaustion refuses an entire tick; increasing this budget changes recipe identity.');
     const palette = $('palette-editor'); palette.replaceChildren();
     const colors = [{label: 'Background', value: recipe.background, index: -1}, ...recipe.palette.map((color, i) => ({label: `Colour ${i}`, value: color, index: i}))];
@@ -424,15 +433,12 @@ export function startStudio() {
 
   // Core authoring controls.
   select($('original'), catalog.map((r, i) => ({value: i, label: `${String(i + 1).padStart(2, '0')} · ${r.title}`})), 0);
-  click('load-original', async () => {
-    const source = catalog[integer('original', 0, catalog.length - 1)]; variants = []; $('family').replaceChildren();
-    await adopt(source, 'Loaded authored original', {tick: 0, constraints: {}, resume: false}); fullCrop(); matchingOutput('width');
-  });
+  click('load-original', () => adopt(catalog[integer('original', 0, catalog.length - 1)], 'Loaded authored original', {tick: 0, constraints: {}, resume: false, clearVariants: true, resetExport: true}));
   change('title', () => edit('Composition title', next => { next.title = $('title').value; }));
   change('seed', () => edit('Explicit root seed', next => { next.seed = integer('seed', 0, 0xffffffff); }));
-  click('new-composition', async () => {
+  click('new-composition', () => {
     const next = E.defaultRecipe({title: 'Untitled composition', seed: integer('seed', 0, 0xffffffff), width: integer('new-width', 64, E.limits.width), height: integer('new-height', 64, E.limits.height), ticks: integer('new-ticks', 1, E.limits.ticks), capacity: integer('new-capacity', 1, E.limits.agents)});
-    variants = []; $('family').replaceChildren(); await adopt(next, 'Created new finite plate', {tick: 0, constraints: {}, resume: false}); fullCrop(); matchingOutput('width');
+    return adopt(next, 'Created new finite plate', {tick: 0, constraints: {}, resume: false, clearVariants: true, resetExport: true});
   });
   click('undo', async () => { if (!history.length) return; const prior = history.pop(); future.push(capture()); await adopt(prior.recipe, 'Undo', {tick: prior.tick, constraints: prior.constraints, record: false, resume: false}); });
   click('redo', async () => { if (!future.length) return; const next = future.pop(); history.push(capture()); await adopt(next.recipe, 'Redo', {tick: next.tick, constraints: next.constraints, record: false, resume: false}); });
@@ -451,7 +457,7 @@ export function startStudio() {
     field = destination; await adopt(next, 'Reordered field evaluation', {constraints: movedConstraints});
   }
   click('field-up', () => moveField(-1)); click('field-down', () => moveField(1));
-  click('add-field', async () => { const index = recipe.fields.length; await edit('Add hierarchical field', next => { next.fields.push({...clone(next.fields[field]), parent: field, paint: []}); }); field = index; sync(); drawGuides(); });
+  click('add-field', () => { const index = recipe.fields.length; return edit('Add hierarchical field', next => { next.fields.push({...clone(next.fields[field]), parent: field, paint: []}); }, {selection: {field: index}}); });
   click('remove-field', () => {
     const index = field, next = A.removeField(recipe, index), nextConstraints = readConstraints();
     nextConstraints.lockedFields = nextConstraints.lockedFields.filter(i => i !== index).map(i => i > index ? i - 1 : i);
@@ -459,13 +465,13 @@ export function startStudio() {
   });
   click('clear-paint', () => edit('Clear field brush edits', next => { next.fields[field].paint = []; }));
   click('pop-paint', () => edit('Remove last field brush dab', next => { next.fields[field].paint.pop(); }));
-  click('add-material', async () => { const index = recipe.materials.length; await edit('Duplicate material', next => { next.materials.push(clone(next.materials[material])); }); material = index; sync(); });
+  click('add-material', () => { const index = recipe.materials.length; return edit('Duplicate material', next => { next.materials.push(clone(next.materials[material])); }, {selection: {material: index}}); });
   click('remove-material', () => {
     const index = material, next = A.removeMaterial(recipe, index), nextConstraints = readConstraints();
     nextConstraints.lockedMaterials = nextConstraints.lockedMaterials.filter(i => i !== index).map(i => i > index ? i - 1 : i);
     return adopt(next, 'Removed unused material and remapped references', {constraints: nextConstraints});
   });
-  click('add-emitter', async () => { const index = recipe.emitters.length; await edit('Add emitter', next => { next.emitters.push({...clone(next.emitters[emitter]), x: cursor[0], y: cursor[1]}); }); emitter = index; sync(); drawGuides(); });
+  click('add-emitter', () => { const index = recipe.emitters.length; return edit('Add emitter', next => { next.emitters.push({...clone(next.emitters[emitter]), x: cursor[0], y: cursor[1]}); }, {selection: {emitter: index}}); });
   click('remove-emitter', () => {
     const index = emitter, next = A.removeEmitter(recipe, index), nextConstraints = readConstraints();
     nextConstraints.lockedEmitters = nextConstraints.lockedEmitters.filter(i => i !== index).map(i => i > index ? i - 1 : i);
@@ -617,15 +623,16 @@ export function startStudio() {
   click('save-receipt', () => { cancel(); if (!draw(true)) return; saveJSON('fieldweaver-intelligence.receipt.json', lastReceipt); status(`Saved exact receipt at tick ${runner.tick}.`); });
   on('open', 'change', async () => {
     const file = $('open').files[0]; if (!file) return;
+    const request = ++importRequest, startedAt = generation;
     try {
       if (file.size > A.workspaceLimits.bytes) throw new RangeError('Input file exceeds the 8 MiB workspace budget');
-      const restored = A.parseWorkspace(await file.text());
-      // Parse, normalize and allocate before committing the imported state.
-      E.create(restored.recipe);
-      pinned = restored.pinned; variants = []; $('family').replaceChildren();
-      await adopt(restored.recipe, 'Imported exact workspace', {tick: restored.tick, constraints: restored.constraints, resume: false}); fullCrop(); matchingOutput('width');
+      const text = await file.text();
+      if (request !== importRequest) return;
+      if (generation !== startedAt) { status('Import cancelled because the composition changed while the file was being read. Reopen the file to apply it.'); return; }
+      const restored = A.parseWorkspace(text);
+      await adopt(restored.recipe, 'Imported exact workspace', {tick: restored.tick, constraints: restored.constraints, pinned: restored.pinned, resume: false, clearVariants: true, resetExport: true});
     } catch (error) { status(`Import refused; current work unchanged: ${error.message}`, true); }
-    finally { $('open').value = ''; }
+    finally { if (request === importRequest) $('open').value = ''; }
   });
   click('export-full', () => { fullCrop(); matchingOutput('width'); });
   click('export-native', () => { $('export-width').value = $('crop-width').value; $('export-height').value = $('crop-height').value; matchingOutput('width'); });

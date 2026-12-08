@@ -5,7 +5,7 @@ export const RASTER_VERSION = 'fw-intelligence-capsule-raster-v1';
 export const EXPORT_VERSION = 'fw-intelligence-export-v1';
 export const renderLimits = Object.freeze({
   dimension: 8192, assembledPixels: 33554432, tilePixels: 4194304,
-  segments: 2000000, references: 16000000, coverageTests: 750000000,
+  segments: 2000000, tiles: 65536, references: 16000000, coverageTests: 750000000,
   scale: 64, worldDimension: 2048
 });
 const Q = 256, CHUNK = 4096, STRIDE = 10;
@@ -46,6 +46,9 @@ export function normalizeExport(plate, options = {}) {
   const tileWidth = integer(options.tileWidth ?? 256, 1, 2048, 'tileWidth');
   const tileHeight = integer(options.tileHeight ?? 256, 1, 2048, 'tileHeight');
   if (tileWidth * tileHeight > renderLimits.tilePixels) throw new RangeError('Tile exceeds the raster memory budget');
+  if (Math.ceil(width / tileWidth) * Math.ceil(height / tileHeight) > renderLimits.tiles) {
+    throw new RangeError('Tile count exceeds 65,536; increase tile dimensions before allocating the spatial index');
+  }
   return {width, height, crop, tileWidth, tileHeight, background, plateWidth: pw, plateHeight: ph};
 }
 

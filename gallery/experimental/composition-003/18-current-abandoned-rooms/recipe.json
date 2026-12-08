@@ -1,0 +1,463 @@
+{
+  "version": "fw-composition-intelligence-v3",
+  "title": "A Current Through Abandoned Rooms",
+  "seed": 3222538409,
+  "width": 640,
+  "height": 480,
+  "ticks": 360,
+  "capacity": 3072,
+  "segmentCapacity": 1200000,
+  "background": [
+    9,
+    13,
+    18
+  ],
+  "palette": [
+    [
+      116,
+      187,
+      200
+    ],
+    [
+      219,
+      185,
+      134
+    ],
+    [
+      130,
+      183,
+      160
+    ],
+    [
+      181,
+      139,
+      164
+    ],
+    [
+      220,
+      218,
+      187
+    ],
+    [
+      91,
+      131,
+      160
+    ]
+  ],
+  "materials": [
+    {
+      "mode": "filament",
+      "memory": 225,
+      "speed": 470,
+      "life": 320,
+      "alpha": 26,
+      "branch": 0,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 0,
+      "trail": 110,
+      "nutrient": 0,
+      "crowd": 0,
+      "foreign": 0,
+      "deposit": 12,
+      "consume": 0,
+      "reinforce": 12,
+      "erosion": 0,
+      "metabolism": 0,
+      "reconnect": 0,
+      "maxGeneration": 4,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    },
+    {
+      "mode": "ink",
+      "memory": 210,
+      "speed": 470,
+      "life": 320,
+      "alpha": 22,
+      "branch": 0,
+      "color": 1,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 1,
+      "trail": 140,
+      "nutrient": 0,
+      "crowd": 0,
+      "foreign": 0,
+      "deposit": 12,
+      "consume": 0,
+      "reinforce": 12,
+      "erosion": 0,
+      "metabolism": 0,
+      "reconnect": 0,
+      "maxGeneration": 4,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    },
+    {
+      "mode": "sediment",
+      "memory": 215,
+      "speed": 470,
+      "life": 320,
+      "alpha": 22,
+      "branch": 0,
+      "color": 2,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 2,
+      "trail": 0,
+      "nutrient": 0,
+      "crowd": 0,
+      "foreign": 0,
+      "deposit": 24,
+      "consume": 0,
+      "reinforce": 12,
+      "erosion": 0,
+      "metabolism": 0,
+      "reconnect": 0,
+      "maxGeneration": 4,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    },
+    {
+      "mode": "dust",
+      "memory": 190,
+      "speed": 420,
+      "life": 150,
+      "alpha": 54,
+      "branch": 0,
+      "color": 4,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 0,
+      "trail": 0,
+      "nutrient": 0,
+      "crowd": 0,
+      "foreign": 0,
+      "deposit": 12,
+      "consume": 0,
+      "reinforce": 12,
+      "erosion": 0,
+      "metabolism": 0,
+      "reconnect": 0,
+      "maxGeneration": 4,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    }
+  ],
+  "fields": [
+    {
+      "type": "flow",
+      "x": 0,
+      "y": 0,
+      "strength": 330,
+      "radius": 360,
+      "period": 96,
+      "dx": 220,
+      "dy": 90,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": [
+        {
+          "x": 135,
+          "y": 115,
+          "radius": 130,
+          "value": 256
+        },
+        {
+          "x": 315,
+          "y": 240,
+          "radius": 170,
+          "value": 256
+        },
+        {
+          "x": 505,
+          "y": 355,
+          "radius": 140,
+          "value": 256
+        }
+      ]
+    },
+    {
+      "type": "vortex",
+      "x": 285,
+      "y": 230,
+      "strength": 90,
+      "radius": 250,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        160,
+        100,
+        540,
+        400
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": 0,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "curl",
+      "x": 0,
+      "y": 0,
+      "strength": 130,
+      "radius": 360,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": 0,
+      "blend": "add",
+      "weight": 256,
+      "scale": 2,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "radial",
+      "x": 330,
+      "y": 235,
+      "strength": -230,
+      "radius": 70,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "radial",
+      "x": 465,
+      "y": 310,
+      "strength": -180,
+      "radius": 65,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "trail",
+      "x": 0,
+      "y": 0,
+      "strength": 180,
+      "radius": 360,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "flow",
+      "x": 0,
+      "y": 0,
+      "strength": 180,
+      "radius": 360,
+      "period": 96,
+      "dx": 256,
+      "dy": 40,
+      "mask": [
+        280,
+        220,
+        580,
+        440
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": 0,
+      "blend": "mix",
+      "weight": 160,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    }
+  ],
+  "emitters": [
+    {
+      "shape": "line",
+      "x": 55,
+      "y": 70,
+      "dx": 0,
+      "dy": 70,
+      "spread": 1,
+      "vx": 440,
+      "vy": 120,
+      "rate": 5,
+      "start": 0,
+      "end": 195,
+      "material": 0,
+      "population": -1
+    },
+    {
+      "shape": "line",
+      "x": 80,
+      "y": 180,
+      "dx": 0,
+      "dy": 50,
+      "spread": 1,
+      "vx": 400,
+      "vy": 80,
+      "rate": 4,
+      "start": 35,
+      "end": 205,
+      "material": 1,
+      "population": -1
+    },
+    {
+      "shape": "line",
+      "x": 145,
+      "y": 85,
+      "dx": 60,
+      "dy": 0,
+      "spread": 1,
+      "vx": 0,
+      "vy": 320,
+      "rate": 3,
+      "start": 90,
+      "end": 230,
+      "material": 2,
+      "population": -1
+    },
+    {
+      "shape": "line",
+      "x": 380,
+      "y": 130,
+      "dx": 0,
+      "dy": 55,
+      "spread": 1,
+      "vx": 0,
+      "vy": 350,
+      "rate": 2,
+      "start": 180,
+      "end": 265,
+      "material": 3,
+      "population": -1
+    }
+  ],
+  "environment": {
+    "cellSize": 8,
+    "decay": 1,
+    "diffusion": 24,
+    "regeneration": 2,
+    "nutrient": 320,
+    "erosion": 0,
+    "windX": 0,
+    "windY": 0
+  },
+  "commands": [
+    {
+      "id": 0,
+      "tick": 180,
+      "type": "field-strength",
+      "target": 1,
+      "value": -160
+    }
+  ],
+  "lineage": {
+    "parents": [
+      "47f7045e15090881"
+    ],
+    "seed": 3222538409,
+    "method": "authored-spatial-refinement-v1",
+    "operations": [
+      "Weakened upstream vortex and nested downstream mix extend painted current through the authored channel"
+    ]
+  }
+}

@@ -18,14 +18,40 @@ def identity(command):
     return subprocess.check_output(["git", *command], cwd=ROOT, text=True).strip()
 
 paths = [ROOT / "intelligence-evaluator.html"]
+paths.append(ROOT / "intelligence.html")
+paths.extend(sorted((ROOT / "src/experimental/composition-intelligence").glob("*")))
+paths.extend(sorted((ROOT / "tests").glob("composition-intelligence*.test.mjs")))
+paths.extend(sorted(p for p in (ROOT / "scripts").glob("*intelligence*.mjs")
+                    if p.name != "qualify-intelligence-preservation.mjs"))
 paths.extend(sorted((ROOT / "gallery/experimental/composition-003").rglob("*")))
 paths.extend(sorted((ROOT / "docs").glob("COMPOSITION_INTELLIGENCE*.md")))
+paths.extend(sorted((ROOT / "docs/evidence/composition-003").glob("*.json")))
+paths.extend(sorted((ROOT / "docs/evidence/composition-003").glob("*.md")))
 paths = [p for p in paths if p.is_file()]
 if not paths[0].is_file():
     raise SystemExit("Build intelligence-evaluator.html before packaging.")
 if not (ROOT / "gallery/experimental/composition-003/manifest.json").is_file():
     raise SystemExit("The actual rendered v3 gallery manifest is required.")
+# A commit label must describe the executable bytes in the package. Generated
+# gallery timings may differ; executable source and its bundle may not.
+bound_paths = [str(p.relative_to(ROOT)) for p in paths
+               if not str(p.relative_to(ROOT)).startswith(("gallery/", "docs/evidence/"))]
+bound_paths.append("scripts/package-intelligence-evaluator.py")
+dirty = subprocess.check_output(["git", "status", "--porcelain=v1",
+                                 "--untracked-files=all", "--", *bound_paths], cwd=ROOT, text=True)
+if dirty:
+    raise SystemExit("Refusing a source-labelled archive with uncommitted executable inputs:\n" + dirty)
 parts = {str(p.relative_to(ROOT)).replace(chr(92), "/"): p.read_bytes() for p in paths}
+parts["package.json"] = (json.dumps({
+    "name": "fieldweaver-intelligence-owner-evaluator", "private": True,
+    "type": "module", "engines": {"node": ">=22 <25"},
+    "scripts": {
+        "test": "node --max-old-space-size=512 --test --test-concurrency=1",
+        "benchmark": "node --expose-gc scripts/benchmark-composition-intelligence-engine.mjs --repeats=3 --output=owner-benchmark.json",
+        "verify:gallery": "node --max-old-space-size=512 scripts/qualify-intelligence-gallery.mjs gallery/experimental/composition-003 --replay --out=owner-gallery-qualification.json",
+        "rebuild": "node scripts/build-intelligence-evaluator.mjs"
+    }
+}, indent=2) + "\n").encode()
 modules = sorted((ROOT / "src/experimental/composition-intelligence").glob("*.js"))
 source = {
     "classification": "Experimental / Draft / HOLD; no canonical production or artistic admission",
@@ -65,6 +91,16 @@ Owner acceptance: exercise offline file launch, keyboard and pointer brushes,
 pause/seek/reopen, mutation comparison, crop/large export and responsiveness on
 Windows Firefox. Record actual browser/hardware and any refusal or long task.
 Software qualification does not stand in for an independent aesthetic decision.
+
+Optional independent software qualification requires an installed Node 22 or 24,
+but no npm packages, installer downloads or external service. In the extracted
+directory, run `npm test`, `npm run benchmark`, or `npm run verify:gallery`.
+The benchmark writes owner-benchmark.json with the actual host's Node CPU
+timings, peak process RSS, active populations, refused births and exact
+receipts. Archive verification replays every work, tests reopening and seeking,
+and renders full outputs with different tile shapes. It may take several minutes.
+The supplied raw qualification and benchmark evidence is under docs/evidence.
+The Git-history preservation check belongs in the full repository checkout.
 
 PACKAGE-IDENTITY.json binds the source commit/tree/modules.
 MANIFEST.json lists SHA-256 and size for each included file except itself.

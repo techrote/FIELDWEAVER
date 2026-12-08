@@ -197,3 +197,18 @@ test('target-frame export binds logical source identity without requiring native
   assert.equal(exported.receipt.rgbaHash, renderJournal(plate, strokes, {width: 80, height: 60}).hash);
   assert.deepEqual(decodeIndependent(exported.png).pixels, exported.image.pixels);
 });
+
+test('excessive tiny-tile indexing refuses before consuming even an empty journal', async () => {
+  const p = {width: 128, height: 64, background: [0, 0, 0]};
+  const options = {width: 8192, height: 4096, tileWidth: 1, tileHeight: 1};
+  let visited = false;
+  const journal = {[Symbol.iterator]() { visited = true; return [][Symbol.iterator](); }};
+  assert.throws(() => normalizeExport(p, options), /Tile count/);
+  assert.throws(() => renderJournal(p, journal, options), /Tile count/);
+  assert.throws(() => iterateRasterTiles(p, journal, options).next(), /Tile count/);
+  await assert.rejects(renderJournalAsync(p, journal, options), /Tile count/);
+  assert.equal(visited, false, 'tile-count preflight precedes journal/index allocation');
+  const square = {width: 512, height: 512, background: [0, 0, 0]};
+  assert.equal(normalizeExport(square, {width: 256, height: 256, tileWidth: 1, tileHeight: 1}).width, 256);
+  assert.throws(() => normalizeExport(square, {width: 257, height: 257, tileWidth: 1, tileHeight: 1}), /Tile count/);
+});

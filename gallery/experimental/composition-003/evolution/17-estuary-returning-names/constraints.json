@@ -1,0 +1,37 @@
+{
+  "region": null,
+  "lockedFields": [],
+  "lockedEmitters": [],
+  "lockedMaterials": [],
+  "ranges": {
+    "position": 32,
+    "strength": 128,
+    "speed": 80,
+    "life": 40,
+    "phase": 24,
+    "color": 24
+  },
+  "negativeSpace": [
+    200,
+    980
+  ],
+  "edgeOccupancy": [
+    0,
+    800
+  ],
+  "zones": [
+    {
+      "name": "central interval",
+      "rect": [
+        250,
+        170,
+        390,
+        310
+      ],
+      "occupancy": [
+        0,
+        900
+      ]
+    }
+  ]
+}

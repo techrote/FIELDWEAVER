@@ -1,0 +1,390 @@
+{
+  "version": "fw-composition-intelligence-v3",
+  "title": "Plume With Three Memories",
+  "seed": 3283838747,
+  "width": 640,
+  "height": 480,
+  "ticks": 360,
+  "capacity": 3072,
+  "segmentCapacity": 1200000,
+  "background": [
+    9,
+    13,
+    18
+  ],
+  "palette": [
+    [
+      109,
+      186,
+      203
+    ],
+    [
+      222,
+      160,
+      110
+    ],
+    [
+      172,
+      198,
+      160
+    ],
+    [
+      190,
+      130,
+      168
+    ],
+    [
+      225,
+      215,
+      176
+    ],
+    [
+      97,
+      129,
+      167
+    ]
+  ],
+  "materials": [
+    {
+      "mode": "filament",
+      "memory": 235,
+      "speed": 420,
+      "life": 190,
+      "alpha": 23,
+      "branch": 0,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 0,
+      "trail": 170,
+      "nutrient": 0,
+      "crowd": 0,
+      "foreign": 0,
+      "deposit": 12,
+      "consume": 0,
+      "reinforce": 12,
+      "erosion": 0,
+      "metabolism": 0,
+      "reconnect": 0,
+      "maxGeneration": 4,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    },
+    {
+      "mode": "sediment",
+      "memory": 210,
+      "speed": 420,
+      "life": 190,
+      "alpha": 26,
+      "branch": 0,
+      "color": 1,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 1,
+      "trail": 0,
+      "nutrient": 0,
+      "crowd": -140,
+      "foreign": 0,
+      "deposit": 32,
+      "consume": 0,
+      "reinforce": 12,
+      "erosion": 0,
+      "metabolism": 0,
+      "reconnect": 0,
+      "maxGeneration": 4,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    },
+    {
+      "mode": "dust",
+      "memory": 170,
+      "speed": 380,
+      "life": 220,
+      "alpha": 50,
+      "branch": 0,
+      "color": 2,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 2,
+      "trail": 0,
+      "nutrient": 130,
+      "crowd": 0,
+      "foreign": 0,
+      "deposit": 12,
+      "consume": 0,
+      "reinforce": 12,
+      "erosion": 0,
+      "metabolism": 0,
+      "reconnect": 0,
+      "maxGeneration": 4,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    },
+    {
+      "mode": "erase",
+      "memory": 220,
+      "speed": 420,
+      "life": 160,
+      "alpha": 60,
+      "branch": 0,
+      "color": 3,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 3,
+      "trail": 0,
+      "nutrient": 0,
+      "crowd": 0,
+      "foreign": 0,
+      "deposit": 12,
+      "consume": 0,
+      "reinforce": 12,
+      "erosion": 24,
+      "metabolism": 0,
+      "reconnect": 0,
+      "maxGeneration": 4,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    }
+  ],
+  "fields": [
+    {
+      "type": "flow",
+      "x": 0,
+      "y": 0,
+      "strength": 240,
+      "radius": 360,
+      "period": 96,
+      "dx": 240,
+      "dy": -60,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "vortex",
+      "x": 350,
+      "y": 230,
+      "strength": 220,
+      "radius": 300,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "curl",
+      "x": 0,
+      "y": 0,
+      "strength": 120,
+      "radius": 360,
+      "period": 112,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 2,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "resource",
+      "x": 0,
+      "y": 0,
+      "strength": 110,
+      "radius": 360,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "trail",
+      "x": 0,
+      "y": 0,
+      "strength": 170,
+      "radius": 360,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    }
+  ],
+  "emitters": [
+    {
+      "shape": "line",
+      "x": 75,
+      "y": 135,
+      "dx": 8,
+      "dy": 38,
+      "spread": 1,
+      "vx": 430,
+      "vy": 0,
+      "rate": 5,
+      "start": 0,
+      "end": 185,
+      "material": 0,
+      "population": -1
+    },
+    {
+      "shape": "line",
+      "x": 75,
+      "y": 225,
+      "dx": 8,
+      "dy": 38,
+      "spread": 1,
+      "vx": 430,
+      "vy": 0,
+      "rate": 5,
+      "start": 20,
+      "end": 205,
+      "material": 1,
+      "population": -1
+    },
+    {
+      "shape": "line",
+      "x": 75,
+      "y": 320,
+      "dx": 8,
+      "dy": 38,
+      "spread": 1,
+      "vx": 430,
+      "vy": 0,
+      "rate": 5,
+      "start": 40,
+      "end": 225,
+      "material": 2,
+      "population": -1
+    },
+    {
+      "shape": "line",
+      "x": 275,
+      "y": 105,
+      "dx": 30,
+      "dy": 0,
+      "spread": 1,
+      "vx": 0,
+      "vy": 390,
+      "rate": 2,
+      "start": 190,
+      "end": 270,
+      "material": 3,
+      "population": -1
+    }
+  ],
+  "environment": {
+    "cellSize": 8,
+    "decay": 1,
+    "diffusion": 40,
+    "regeneration": 2,
+    "nutrient": 350,
+    "erosion": 0,
+    "windX": 0,
+    "windY": 0
+  },
+  "commands": [
+    {
+      "id": 0,
+      "tick": 170,
+      "type": "field-strength",
+      "target": 1,
+      "value": -180
+    },
+    {
+      "id": 1,
+      "tick": 220,
+      "type": "field-strength",
+      "target": 2,
+      "value": -90
+    }
+  ],
+  "lineage": null
+}

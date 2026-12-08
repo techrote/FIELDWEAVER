@@ -1,0 +1,397 @@
+{
+  "version": "fw-composition-intelligence-v3",
+  "title": "Choir of Unresolved Boundaries",
+  "seed": 3375789254,
+  "width": 640,
+  "height": 480,
+  "ticks": 360,
+  "capacity": 3072,
+  "segmentCapacity": 1200000,
+  "background": [
+    9,
+    13,
+    18
+  ],
+  "palette": [
+    [
+      222,
+      141,
+      127
+    ],
+    [
+      115,
+      186,
+      180
+    ],
+    [
+      207,
+      190,
+      137
+    ],
+    [
+      150,
+      141,
+      192
+    ],
+    [
+      220,
+      218,
+      197
+    ],
+    [
+      104,
+      139,
+      157
+    ]
+  ],
+  "materials": [
+    {
+      "mode": "root",
+      "memory": 200,
+      "speed": 420,
+      "life": 260,
+      "alpha": 25,
+      "branch": 70,
+      "color": 0,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 0,
+      "trail": 100,
+      "nutrient": 90,
+      "crowd": -180,
+      "foreign": 180,
+      "deposit": 12,
+      "consume": 0,
+      "reinforce": 12,
+      "erosion": 0,
+      "metabolism": 0,
+      "reconnect": 0,
+      "maxGeneration": 4,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    },
+    {
+      "mode": "hypha",
+      "memory": 195,
+      "speed": 420,
+      "life": 260,
+      "alpha": 25,
+      "branch": 80,
+      "color": 1,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 1,
+      "trail": 110,
+      "nutrient": 100,
+      "crowd": -180,
+      "foreign": 150,
+      "deposit": 12,
+      "consume": 0,
+      "reinforce": 12,
+      "erosion": 0,
+      "metabolism": 0,
+      "reconnect": 0,
+      "maxGeneration": 4,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    },
+    {
+      "mode": "dust",
+      "memory": 200,
+      "speed": 420,
+      "life": 190,
+      "alpha": 50,
+      "branch": 0,
+      "color": 2,
+      "width": 1,
+      "lut": [
+        100,
+        220,
+        170,
+        48
+      ],
+      "population": 2,
+      "trail": 0,
+      "nutrient": 0,
+      "crowd": 0,
+      "foreign": -100,
+      "deposit": 12,
+      "consume": 0,
+      "reinforce": 12,
+      "erosion": 0,
+      "metabolism": 0,
+      "reconnect": 0,
+      "maxGeneration": 4,
+      "branchSpread": 96,
+      "nextMaterial": -1
+    }
+  ],
+  "fields": [
+    {
+      "type": "flow",
+      "x": 0,
+      "y": 0,
+      "strength": 250,
+      "radius": 360,
+      "period": 96,
+      "dx": 256,
+      "dy": 30,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": 0,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "flow",
+      "x": 0,
+      "y": 0,
+      "strength": -240,
+      "radius": 360,
+      "period": 96,
+      "dx": 256,
+      "dy": -40,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": 1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "vortex",
+      "x": 320,
+      "y": 230,
+      "strength": 170,
+      "radius": 250,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "population",
+      "x": 0,
+      "y": 0,
+      "strength": 140,
+      "radius": 360,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": 0,
+      "channel": 1,
+      "paint": []
+    },
+    {
+      "type": "population",
+      "x": 0,
+      "y": 0,
+      "strength": 140,
+      "radius": 360,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": 1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "curl",
+      "x": 0,
+      "y": 0,
+      "strength": 95,
+      "radius": 360,
+      "period": 88,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 2,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    },
+    {
+      "type": "resource",
+      "x": 0,
+      "y": 0,
+      "strength": 100,
+      "radius": 360,
+      "period": 96,
+      "dx": 256,
+      "dy": 0,
+      "mask": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "maskShape": "rect",
+      "start": 0,
+      "end": 360,
+      "parent": -1,
+      "blend": "add",
+      "weight": 256,
+      "scale": 1,
+      "population": -1,
+      "channel": 0,
+      "paint": []
+    }
+  ],
+  "emitters": [
+    {
+      "shape": "line",
+      "x": 65,
+      "y": 95,
+      "dx": 0,
+      "dy": 290,
+      "spread": 1,
+      "vx": 420,
+      "vy": 0,
+      "rate": 6,
+      "start": 0,
+      "end": 185,
+      "material": 0,
+      "population": -1
+    },
+    {
+      "shape": "line",
+      "x": 570,
+      "y": 100,
+      "dx": 0,
+      "dy": 280,
+      "spread": 1,
+      "vx": -420,
+      "vy": 0,
+      "rate": 6,
+      "start": 20,
+      "end": 205,
+      "material": 1,
+      "population": -1
+    },
+    {
+      "shape": "line",
+      "x": 295,
+      "y": 60,
+      "dx": 55,
+      "dy": 0,
+      "spread": 1,
+      "vx": 0,
+      "vy": 330,
+      "rate": 3,
+      "start": 140,
+      "end": 245,
+      "material": 2,
+      "population": -1
+    }
+  ],
+  "environment": {
+    "cellSize": 8,
+    "decay": 1,
+    "diffusion": 48,
+    "regeneration": 4,
+    "nutrient": 600,
+    "erosion": 0,
+    "windX": 0,
+    "windY": 0
+  },
+  "commands": [
+    {
+      "id": 0,
+      "tick": 180,
+      "type": "material-foreign",
+      "target": 0,
+      "value": -130
+    },
+    {
+      "id": 1,
+      "tick": 200,
+      "type": "material-foreign",
+      "target": 1,
+      "value": -120
+    }
+  ],
+  "lineage": null
+}

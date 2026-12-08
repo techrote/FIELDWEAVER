@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-//s+g9dgLXwiJyL4JnqNzjDmG5u1XKxrSy8mRKBrRjU='; style-src 'sha256-8X2uuEZo9syw5EpnaMD51lju7SwBvhmZ+hadECT4tzo='; img-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wTHp3Po6FePqWuDcRa3Lw6qV9wfPbONJUruvetnvoe0='; style-src 'sha256-5vl1cjzKQvHnY24vuGPZf81wm39BillcaExSYREo8tI='; img-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>FIELDWEAVER · Composition intelligence</title>
   <style>:root{color-scheme:dark;--bg:#0c1115;--panel:#131c22;--raised:#1b2830;--line:#30414b;--text:#e6eadf;--muted:#a2b4bc;--accent:#8ed7c2;--warm:#edb478;--danger:#f0a596;font:14px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}button,input,select{font:inherit}button,select,input:not([type=checkbox]){min-height:36px;border:1px solid #40545f;background:#17242c;color:var(--text);border-radius:5px;padding:7px 9px;min-width:0;max-width:100%}button{cursor:pointer;line-height:1.2}button:hover{border-color:var(--accent);background:#21343b}button.primary{background:#34584e;border-color:#77b5a2;color:#f2fff8}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--warm);outline-offset:3px}input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;flex-shrink:0}input[type=color]{width:100%;padding:2px}a{color:var(--accent);text-underline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,2.6vw,33px);font-weight:560;letter-spacing:-.025em;line-height:1.15}h2{font-size:17px;font-weight:600;line-height:1.3}h3{font-size:14px;margin:18px 0 9px}label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:12px;min-width:0}label.check,.overlay-toggle{flex-direction:row;align-items:center;gap:7px;min-height:34px}p.hint,.hint{color:var(--muted);font-size:12px;line-height:1.55;margin:9px 0}.muted{color:var(--muted);font-size:12px}.eyebrow{letter-spacing:.16em;font-size:10px;font-weight:650;color:var(--accent);margin-bottom:6px}.subtitle{margin-top:7px;color:var(--muted);font-size:13px}.masthead{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:1810px;margin:auto;padding:24px 30px 21px}.masthead-actions{display:flex;align-items:flex-end;flex-direction:column;gap:13px}.masthead nav{display:flex;gap:17px;flex-wrap:wrap;font-size:12px}.badge{display:inline-flex;align-items:center;padding:5px 9px;border-radius:4px;border:1px solid #456354;background:#172a23;color:#b8d8c0;font-size:10px;letter-spacing:.04em;white-space:nowrap}.collection-bar{display:flex;align-items:flex-end;gap:10px;padding:13px 30px;background:#101b21;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.collection-picker{width:380px;max-width:45vw}.spacer{flex:1}.file-button{display:flex;align-items:center;justify-content:center;position:relative;padding:7px 11px;min-height:36px;border:1px solid #40545f;border-radius:5px;cursor:pointer;font-size:14px;color:var(--text);background:#17242c}.file-button:focus-within{outline:2px solid var(--warm);outline-offset:3px}.file-button input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}main{max-width:1810px;margin:auto;padding:20px 24px;display:grid;grid-template-columns:310px minmax(0,1fr);align-items:start;gap:18px}.inspector,.workbench{min-width:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}.panel>h2{margin-bottom:14px}.composition-controls>label{margin:8px 0}.two-col,.editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 9px}.editor-grid{margin-top:13px}.editor-grid .wide{grid-column:1/-1}.button-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:11px}.button-row button{flex:0 1 auto}.button-row input{max-width:160px}.inspector .button-row button{font-size:12px;min-height:33px}.inspector-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:12px 0 16px}.inspector-tabs button{padding:7px 4px;font-size:11px;border-color:#344650;min-height:34px}.inspector-tabs button[aria-selected=true]{color:#d9fff0;border-color:#79aa97;background:#294137}[hidden]{display:none!important}details{margin-top:14px}summary{cursor:pointer;color:#cfddd8;font-size:12px;font-weight:550;padding:6px 0}details>.two-col{margin-top:8px}.hash{font:11px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;color:#c9d9d8}.worktop,.section-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}.worktop h2{font-size:22px;letter-spacing:-.02em}.worktop .eyebrow{font-size:9px}.tool-strip{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin-bottom:12px}.tool-strip label:nth-child(2),.tool-strip label:nth-child(3){max-width:108px}.tool-strip label:first-child{min-width:180px}.tool-strip label:last-child{margin-left:auto}.stage{display:flex;justify-content:center;align-items:center;border:1px solid #28383f;min-height:220px;background:#080d10;padding:14px;overflow:auto;border-radius:5px}#plate-wrap{position:relative;display:grid;max-width:100%;width:min(100%,1000px);align-items:start}#plate,#overlay{grid-area:1/1;display:block;width:100%;height:auto;min-width:0;touch-action:none}#overlay{z-index:1}#plate{image-rendering:auto}.transport{display:flex;align-items:end;flex-wrap:wrap;gap:8px;margin-top:15px}.transport label{max-width:120px}.transport label:last-of-type{max-width:146px}.transport #cancel-work{margin-left:auto}.transport button{min-height:37px}.transport #play{min-width:75px}progress{width:100%;height:7px;accent-color:var(--accent);display:block;margin-top:14px}#status{min-height:24px;color:#c5e6d8;font-size:13px;line-height:1.6;margin-top:10px}#status[data-error=true]{color:var(--danger)}.preview-caption{color:#8399a2;font-size:10px;margin:3px 0 10px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin:8px 0}.metric{border:1px solid #30444d;background:#102027;border-radius:5px;padding:9px}.metric strong{display:block;font:17px ui-monospace,monospace;color:#cee6da}.metric span{font-size:10px;letter-spacing:.03em;color:var(--muted)}pre{font:11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap;color:var(--muted);margin:9px 0}.timeline-grid{display:grid;grid-template-columns:110px minmax(140px,1.6fr) repeat(4,minmax(80px,1fr));gap:10px;margin-top:13px}.events{max-height:255px;overflow:auto;margin-top:15px;display:grid;gap:5px}.event{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #293b44;font:11px ui-monospace,monospace}.event button{font:11px system-ui,sans-serif;min-height:28px}.evolution-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px;margin:13px 0}.evolution-panel fieldset{margin:12px 0 0;border:1px solid #30434c;padding:8px;border-radius:5px}.evolution-panel legend{color:var(--muted);font-size:11px;padding:0 5px}.lock-list{display:flex;flex-wrap:wrap;gap:6px 14px}.lock-list label{display:flex;flex-direction:row;align-items:center;gap:5px;font-size:11px}.family{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.variant{border:1px solid #3a4b54;border-radius:6px;padding:10px;background:#0e1a20;min-width:0}.variant.selected{border:2px solid #95cab0;padding:9px}.variant.failed{border-color:#8c6054}.variant canvas{width:100%;height:auto;display:block;background:#080d10}.variant h3{font-size:12px;margin:10px 0 6px}.variant p{font-size:10px;color:var(--muted);overflow-wrap:anywhere;margin:5px 0}.variant button{font-size:12px;width:100%;margin-top:7px;min-height:32px}.variant .candidate-diagnostic{color:#d2dfb3}.variant.failed .candidate-diagnostic{color:#e0a997}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}figure{margin:0;min-width:0}.comparison canvas{width:100%;height:auto;display:block;border:1px solid #394b55;border-radius:4px}figcaption{font-size:11px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere;margin-top:7px}#export-status{min-height:20px}footer{border-top:1px solid var(--line);padding:20px 25px;text-align:center;font-size:11px;color:#8a9fa9}@media(min-width:1450px){.workbench{display:grid;grid-template-columns:1.25fr 1fr;align-items:start;gap:16px}.stage-panel{grid-column:1/-1}.timeline-panel{grid-column:1/-1}.evolution-panel{grid-column:1/-1}.export-panel{grid-column:1/-1}.stage{min-height:420px}#plate-wrap{width:min(100%,1000px)}.family{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:1050px){main{grid-template-columns:280px minmax(0,1fr);padding:16px 14px;gap:13px}.panel{padding:13px}.masthead{padding:20px}.collection-bar{padding:12px 16px;flex-wrap:wrap}.collection-picker{max-width:75vw}.timeline-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.evolution-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.family{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-strip label:last-child{margin-left:0}.masthead-actions{max-width:340px}.masthead nav{justify-content:flex-end;gap:8px 13px}}@media(max-width:740px){main{display:flex;flex-direction:column;padding:10px}.workbench{width:100%;order:0}.inspector{width:100%;order:1}.masthead{padding:17px 15px;align-items:flex-start;flex-direction:column;gap:14px}.masthead-actions{max-width:none;align-items:flex-start;gap:9px}.masthead nav{justify-content:flex-start}.collection-bar{padding:10px;gap:8px}.collection-picker{flex:1;max-width:none;min-width:160px}.collection-bar #family-label,.collection-bar .spacer{display:none}.collection-bar>button,.collection-bar>.file-button{font-size:12px}.collection-bar #save-workspace{margin-left:0}.stage{padding:5px;min-height:180px}.stage-panel .worktop{align-items:flex-start;flex-wrap:wrap;gap:8px}.worktop h2{font-size:20px}.tool-strip{gap:8px}.tool-strip label:first-child{min-width:145px;flex:1}.tool-strip label:nth-child(2),.tool-strip label:nth-child(3){max-width:88px}.transport{gap:7px}.transport label{max-width:96px}.transport label:last-of-type{max-width:115px}.transport #cancel-work{margin-left:0}.timeline-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.evolution-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.family{grid-template-columns:repeat(2,minmax(0,1fr))}.section-heading{flex-wrap:wrap;gap:8px}.comparison{grid-template-columns:1fr}.button-row{gap:6px}.button-row button{font-size:12px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{padding:6px}.metric strong{font-size:14px}.metric span{font-size:9px}.overlay-toggle{font-size:11px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 
 #plate[data-render-state=refused]{opacity:.55}
+
+.diagnostic-caption{font-size:12px;line-height:1.55;color:#d5c6ae;margin:8px 0;overflow-wrap:anywhere}
 </style>
   <script type="module">const __fwModules = Object.create(null);
 __fwModules["src/experimental/composition-intelligence/render.js"] = (() => {
@@ -18,7 +20,7 @@ const RASTER_VERSION = 'fw-intelligence-capsule-raster-v1';
 const EXPORT_VERSION = 'fw-intelligence-export-v1';
 const renderLimits = Object.freeze({
   dimension: 8192, assembledPixels: 33554432, tilePixels: 4194304,
-  segments: 2000000, references: 16000000, coverageTests: 750000000,
+  segments: 2000000, tiles: 65536, references: 16000000, coverageTests: 750000000,
   scale: 64, worldDimension: 2048
 });
 const Q = 256, CHUNK = 4096, STRIDE = 10;
@@ -59,6 +61,9 @@ function normalizeExport(plate, options = {}) {
   const tileWidth = integer(options.tileWidth ?? 256, 1, 2048, 'tileWidth');
   const tileHeight = integer(options.tileHeight ?? 256, 1, 2048, 'tileHeight');
   if (tileWidth * tileHeight > renderLimits.tilePixels) throw new RangeError('Tile exceeds the raster memory budget');
+  if (Math.ceil(width / tileWidth) * Math.ceil(height / tileHeight) > renderLimits.tiles) {
+    throw new RangeError('Tile count exceeds 65,536; increase tile dimensions before allocating the spatial index');
+  }
   return {width, height, crop, tileWidth, tileHeight, background, plateWidth: pw, plateHeight: ph};
 }
 
@@ -382,7 +387,7 @@ return {"normalizeExport": normalizeExport, "hashPixels": hashPixels, "createRas
 })();
 
 __fwModules["src/experimental/composition-intelligence/engine.js"] = (() => {
-const {renderJournal, createRaster} = __fwModules["src/experimental/composition-intelligence/render.js"];
+const {createRaster} = __fwModules["src/experimental/composition-intelligence/render.js"];
 
 /** A separate, explicitly versioned finite-plate model. No legacy recipe is reinterpreted. */
 const VERSION = 'fw-composition-intelligence-v3';
@@ -531,16 +536,19 @@ class Journal {
     c.style[g] = color[0]; c.style[g + 1] = color[1]; c.style[g + 2] = color[2]; c.style[g + 3] = alpha; c.style[g + 4] = erase ? 1 : 0;
     this.digest.word(x0).word(y0).word(x1).word(y1).word(width).byte(color[0]).byte(color[1]).byte(color[2]).byte(alpha).byte(erase ? 1 : 0); this.length++;
   }
-  *iterate(start = 0) {
-    int(start, 0, this.length, 'segment start');
-    for (let n = start; n < this.length; n++) { const c = this.chunks[div(n, CHUNK)], i = (n % CHUNK) * 5; yield { x0: c.geometry[i], y0: c.geometry[i + 1], x1: c.geometry[i + 2], y1: c.geometry[i + 3], width: c.geometry[i + 4], color: [c.style[i], c.style[i + 1], c.style[i + 2]], alpha: c.style[i + 3], mode: c.style[i + 4] ? 'erase' : 'over' }; }
+  *iterate(start = 0, end = this.length) {
+    int(start, 0, end, 'segment start'); int(end, start, this.length, 'segment end');
+    for (let n = start; n < end; n++) { const c = this.chunks[div(n, CHUNK)], i = (n % CHUNK) * 5; yield { x0: c.geometry[i], y0: c.geometry[i + 1], x1: c.geometry[i + 2], y1: c.geometry[i + 3], width: c.geometry[i + 4], color: [c.style[i], c.style[i + 1], c.style[i + 2]], alpha: c.style[i + 3], mode: c.style[i + 4] ? 'erase' : 'over' }; }
   }
   get bytes() { return this.chunks.length * CHUNK * 25; }
 }
 
 function paintedMask(field, gridWidth, gridHeight, cellSize) {
   if (!field.paint.length) return null;
-  const base = field.paint.some(p => p.value > 0) ? 0 : 256, values = new Map();
+  // Sparse 8x8 blocks reduce Map entries and retain exact cell-centre semantics.
+  const base = field.paint.some(p => p.value > 0) ? 0 : 256;
+  const columns = Math.ceil(gridWidth / 8), tiles = new Map(); let count = 0;
+  const sample = (gx, gy) => tiles.get((gy >>> 3) * columns + (gx >>> 3))?.values[(gy & 7) * 8 + (gx & 7)] ?? base;
   for (const p of field.paint) {
     const minX = clamp(div(p.x - p.radius, cellSize), 0, gridWidth - 1), maxX = clamp(div(p.x + p.radius, cellSize), 0, gridWidth - 1);
     const minY = clamp(div(p.y - p.radius, cellSize), 0, gridHeight - 1), maxY = clamp(div(p.y + p.radius, cellSize), 0, gridHeight - 1);
@@ -548,12 +556,19 @@ function paintedMask(field, gridWidth, gridHeight, cellSize) {
     for (let gy = minY; gy <= maxY; gy++) for (let gx = minX; gx <= maxX; gx++) {
       const dx = gx * cellSize * 2 + cellSize - p.x * 2, dy = gy * cellSize * 2 + cellSize - p.y * 2, d = dx * dx + dy * dy;
       if (d > rr) continue;
-      const index = gy * gridWidth + gx, weight = div(p.value * (rr - d), rr);
-      const next = clamp((values.get(index) ?? base) + weight, 0, 256);
-      if (next === base) values.delete(index); else values.set(index, next);
+      const key = (gy >>> 3) * columns + (gx >>> 3), index = (gy & 7) * 8 + (gx & 7);
+      let tile = tiles.get(key);
+      const previous = tile ? tile.values[index] : base;
+      const next = clamp(previous + div(p.value * (rr - d), rr), 0, 256);
+      if (next === previous) continue;
+      if (!tile) { tile = { values: new Uint16Array(64), count: 0 }; if (base) tile.values.fill(base); tiles.set(key, tile); }
+      if (previous === base) { count++; tile.count++; }
+      if (next === base) { count--; tile.count--; }
+      tile.values[index] = next;
+      if (!tile.count) tiles.delete(key);
     }
   }
-  return { base, values };
+  return { base, tiles, count, sample, bytes: tiles.size * 128, storageEstimate: tiles.size * 192 };
 }
 
 const AGENT_KEYS = ['x', 'y', 'vx', 'vy', 'age', 'material', 'population', 'energy', 'generation', 'transitions', 'id', 'root'];
@@ -568,10 +583,13 @@ class Simulation {
     this.branchQueue = new Int32Array(recipe.capacity * 8);
     this.gw = Math.ceil(recipe.width / recipe.environment.cellSize); this.gh = Math.ceil(recipe.height / recipe.environment.cellSize); this.cells = this.gw * this.gh;
     this.channels = Array.from({ length: 7 }, () => new Uint16Array(this.cells)); this.channels[1].fill(recipe.environment.nutrient);
+    // Memoization only: untouched channels are uniform, so diffusion/decay is a no-op.
+    this.channelActive = new Uint8Array(7);
     this.scratch = new Uint16Array(this.cells);
     this.anchorX = new Int32Array(this.cells); this.anchorY = new Int32Array(this.cells); this.anchorRoot = new Uint32Array(this.cells); this.anchorId = new Uint32Array(this.cells); this.anchorPopulation = new Uint8Array(this.cells);
     this.painted = recipe.fields.map(f => paintedMask(f, this.gw, this.gh, recipe.environment.cellSize));
     this.weights = new Int32Array(recipe.fields.length); this.orientation = new Uint32Array(8);
+    this.gradientScratch = new Int32Array(2); this.forceScratch = new Int32Array(2); this.responseScratch = new Int32Array(2);
     this.populations = new Uint32Array(4); this.lastRefusal = null;
   }
   cell(x, y) { return div(y, this.r.environment.cellSize) * this.gw + div(x, this.r.environment.cellSize); }
@@ -609,7 +627,7 @@ class Simulation {
     }
   }
   sample(channel, gx, gy) { return channel[clamp(gy, 0, this.gh - 1) * this.gw + clamp(gx, 0, this.gw - 1)]; }
-  gradient(channel, gx, gy, scale = 1) { return [this.sample(channel, gx + scale, gy) - this.sample(channel, gx - scale, gy), this.sample(channel, gx, gy + scale) - this.sample(channel, gx, gy - scale)]; }
+  gradient(channel, gx, gy, scale = 1) { const out = this.gradientScratch; out[0] = this.sample(channel, gx + scale, gy) - this.sample(channel, gx - scale, gy); out[1] = this.sample(channel, gx, gy + scale) - this.sample(channel, gx, gy - scale); return out; }
   fieldForce(x, y, population, gx, gy, index) {
     let fx = 0, fy = 0;
     const r = this.r, weights = this.weights;
@@ -618,7 +636,7 @@ class Simulation {
       let weight = f.weight;
       if (this.tick < f.start || this.tick >= f.end || (f.population >= 0 && f.population !== population) || x < mask[0] || x >= mask[2] || y < mask[1] || y >= mask[3]) weight = 0;
       if (weight && f.maskShape === 'ellipse') { const mw = mask[2] - mask[0], mh = mask[3] - mask[1], dx = x * 2 + 1 - mask[0] - mask[2], dy = y * 2 + 1 - mask[1] - mask[3]; if (dx * dx * mh * mh + dy * dy * mw * mw > mw * mw * mh * mh) weight = 0; }
-      if (weight && this.painted[fi]) { const p = this.painted[fi]; weight = div(weight * (p.values.get(index) ?? p.base), 256); }
+      if (weight && this.painted[fi]) { const p = this.painted[fi]; weight = div(weight * (p.sample(gx, gy)), 256); }
       if (f.parent >= 0) weight = div(weight * weights[f.parent], 256);
       weights[fi] = weight; if (!weight) continue;
       let vx = 0, vy = 0, strength = f.strength;
@@ -636,7 +654,7 @@ class Simulation {
         fx += div((qx - fx) * amount, 256); fy += div((qy - fy) * amount, 256); continue;
       } else {
         const channel = f.type === 'trail' ? this.channels[0] : f.type === 'resource' ? this.channels[1] : f.type === 'ridge' ? this.channels[2] : this.channels[3 + f.channel];
-        const [sx, sy] = this.gradient(channel, gx, gy, f.scale), norm = Math.abs(sx) + Math.abs(sy) + 32;
+        const gradient = this.gradient(channel, gx, gy, f.scale), sx = gradient[0], sy = gradient[1], norm = Math.abs(sx) + Math.abs(sy) + 32;
         vx = div((f.type === 'ridge' ? -sy : sx) * strength, norm); vy = div((f.type === 'ridge' ? sx : sy) * strength, norm);
       }
       if (f.blend === 'mix') { fx += div((vx - fx) * weight, 256); fy += div((vy - fy) * weight, 256); }
@@ -644,13 +662,15 @@ class Simulation {
       else { fx += div(vx * weight, 256); fy += div(vy * weight, 256); }
       fx = clamp(fx, -4096, 4096); fy = clamp(fy, -4096, 4096);
     }
-    return [fx, fy];
+    this.forceScratch[0] = fx; this.forceScratch[1] = fy; return this.forceScratch;
   }
   response(material, population, gx, gy) {
     let fx = this.r.environment.windX, fy = this.r.environment.windY;
-    for (const [coefficient, channel] of [[material.trail, this.channels[0]], [material.nutrient, this.channels[1]], [material.crowd, this.channels[3 + population]]]) {
+    for (let c = 0; c < 3; c++) {
+      const coefficient = c === 0 ? material.trail : c === 1 ? material.nutrient : material.crowd;
       if (!coefficient) continue;
-      const [dx, dy] = this.gradient(channel, gx, gy), norm = Math.abs(dx) + Math.abs(dy) + 32;
+      const channel = this.channels[c < 2 ? c : 3 + population];
+      const gradient = this.gradient(channel, gx, gy), dx = gradient[0], dy = gradient[1], norm = Math.abs(dx) + Math.abs(dy) + 32;
       fx += div(dx * coefficient, norm); fy += div(dy * coefficient, norm);
     }
     if (material.foreign) {
@@ -659,11 +679,11 @@ class Simulation {
       const norm = Math.abs(dx) + Math.abs(dy) + 32; fx += div(dx * material.foreign, norm); fy += div(dy * material.foreign, norm);
     }
     if (material.mode === 'sediment' || material.mode === 'fracture') {
-      const [dx, dy] = this.gradient(this.channels[2], gx, gy), norm = Math.abs(dx) + Math.abs(dy) + 32;
+      const gradient = this.gradient(this.channels[2], gx, gy), dx = gradient[0], dy = gradient[1], norm = Math.abs(dx) + Math.abs(dy) + 32;
       if (material.mode === 'sediment') { fx -= div(dx * 80, norm); fy += 24 - div(dy * 80, norm); }
       else { fx += div(-dy * 160, norm); fy += div(dx * 160, norm); }
     }
-    return [fx, fy];
+    this.responseScratch[0] = fx; this.responseScratch[1] = fy; return this.responseScratch;
   }
   connection(x, y, population, root, radius) {
     if (!radius) return -1;
@@ -687,6 +707,8 @@ class Simulation {
       this.channels[0][index] = Math.max(0, this.channels[0][index] - amount); this.channels[2][index] = Math.max(0, this.channels[2][index] - amount);
       for (let p = 3; p < 7; p++) this.channels[p][index] = Math.max(0, this.channels[p][index] - amount);
     } else {
+      if (material.reinforce) { this.channelActive[0] = 1; this.channelActive[3 + a.population[slot]] = 1; }
+      if (material.deposit) this.channelActive[2] = 1;
       this.channels[0][index] = Math.min(MAX_CHANNEL, this.channels[0][index] + material.reinforce);
       this.channels[2][index] = clamp(this.channels[2][index] + material.deposit - material.erosion, 0, MAX_CHANNEL);
       const pop = 3 + a.population[slot]; this.channels[pop][index] = Math.min(MAX_CHANNEL, this.channels[pop][index] + material.reinforce);
@@ -697,6 +719,9 @@ class Simulation {
   diffuse() {
     const env = this.r.environment, gw = this.gw, gh = this.gh;
     for (let c = 0; c < this.channels.length; c++) {
+      if (!this.channelActive[c]) continue;
+      let nonuniform = 0;
+      const uniform = c === 1 ? env.nutrient : 0;
       const source = this.channels[c], dest = this.scratch, diffusion = c === 2 ? div(env.diffusion, 8) : env.diffusion;
       for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) {
         const i = y * gw + x, v = source[i];
@@ -705,8 +730,9 @@ class Simulation {
         if (c === 1) next += next < env.nutrient ? Math.min(env.regeneration, env.nutrient - next) : 0;
         else next -= c === 2 ? env.erosion : env.decay;
         dest[i] = clamp(next, 0, MAX_CHANNEL);
+        nonuniform |= dest[i] ^ uniform;
       }
-      this.channels[c] = dest; this.scratch = source;
+      this.channels[c] = dest; this.scratch = source; this.channelActive[c] = nonuniform ? 1 : 0;
     }
   }
   step() {
@@ -743,6 +769,7 @@ class Simulation {
         const destination = this.cell(div(x1, Q), div(y1, Q));
         const consumed = Math.min(material.consume, this.channels[1][destination]);
         this.channels[1][destination] -= consumed;
+        if (consumed) this.channelActive[1] = 1;
         a.energy[slot] = clamp(a.energy[slot] + consumed * 8 - material.metabolism, 0, 2048);
         // Query and capture the previous trail before this tip replaces its cell's
         // anchor. Same-cell contacts are valid; the root check prevents self joins.
@@ -784,9 +811,10 @@ class Simulation {
   }
   pixels() { if (!this.raster) this.raster = createRaster(this.recipe); this.raster.append(this.journal.iterate(this.raster.count)); return this.raster.pixels(); }
   diagnostics() {
-    const paintCells = this.painted.reduce((s, p) => s + (p ? p.values.size : 0), 0);
-    const allocatedBytes = AGENT_KEYS.length * this.r.capacity * 4 + this.order.byteLength + this.nextOrder.byteLength + this.branchQueue.byteLength + this.channels.reduce((s, c) => s + c.byteLength, 0) + this.scratch.byteLength + this.cells * 17 + this.journal.bytes + (this.raster?.bytes ?? 0);
-    return { tick: this.tick, active: this.activeCount, populations: Array.from(this.populations), births: this.births, refusedBirths: this.refusedBirths, boundaryBirths: this.boundaryBirths, branches: this.branches, reconnections: this.reconnections, retired: this.retired, starved: this.starved, transitions: this.transitions, agentSteps: this.agentSteps, segments: this.journal.length, segmentCapacity: this.r.segmentCapacity, erased: this.erased, peakActive: this.peakActive, environmentCells: this.cells, paintedCells: paintCells, allocatedBytes, paintStorageEstimateBytes: paintCells * 32, refusal: this.lastRefusal };
+    const paintCells = this.painted.reduce((s, p) => s + (p ? p.count : 0), 0);
+    const paintBytes = this.painted.reduce((s, p) => s + (p ? p.bytes : 0), 0), paintStorage = this.painted.reduce((s, p) => s + (p ? p.storageEstimate : 0), 0);
+    const allocatedBytes = AGENT_KEYS.length * this.r.capacity * 4 + this.order.byteLength + this.nextOrder.byteLength + this.branchQueue.byteLength + this.channels.reduce((s, c) => s + c.byteLength, 0) + this.scratch.byteLength + this.channelActive.byteLength + this.cells * 17 + this.weights.byteLength + this.orientation.byteLength + this.gradientScratch.byteLength + this.forceScratch.byteLength + this.responseScratch.byteLength + this.journal.bytes + paintBytes + (this.raster?.bytes ?? 0);
+    return { tick: this.tick, active: this.activeCount, populations: Array.from(this.populations), births: this.births, refusedBirths: this.refusedBirths, boundaryBirths: this.boundaryBirths, branches: this.branches, reconnections: this.reconnections, retired: this.retired, starved: this.starved, transitions: this.transitions, agentSteps: this.agentSteps, segments: this.journal.length, segmentCapacity: this.r.segmentCapacity, erased: this.erased, peakActive: this.peakActive, environmentCells: this.cells, paintedCells: paintCells, allocatedBytes, paintStorageEstimateBytes: paintStorage, refusal: this.lastRefusal };
   }
   stateReceipt() {
     const environmentHash = this.environmentHash();
@@ -813,7 +841,7 @@ function create(input) {
     runTo(target) { int(target, simulation.tick, recipe.ticks, 'forward target tick'); while (simulation.tick < target) simulation.step(); return runner; },
     seek(target) { int(target, 0, recipe.ticks, 'seek tick'); if (target < simulation.tick) simulation = new Simulation(recipe); return runner.runTo(target); },
     pixels() { return simulation.pixels(); }, receipt() { return simulation.receipt(); }, stateReceipt() { return simulation.stateReceipt(); }, diagnostics() { return simulation.diagnostics(); },
-    iterateSegments(start = 0) { return simulation.journal.iterate(start); }, segments() { return Array.from(simulation.journal.iterate()); },
+    iterateSegments(start = 0) { const journal = simulation.journal; return journal.iterate(start, journal.length); }, segments() { return Array.from(simulation.journal.iterate()); },
     environment() { return { width: simulation.gw, height: simulation.gh, cellSize: recipe.environment.cellSize, trail: simulation.channels[0].slice(), nutrient: simulation.channels[1].slice(), sediment: simulation.channels[2].slice(), populations: simulation.channels.slice(3).map(c => c.slice()) }; }
   };
   return runner;
@@ -1380,7 +1408,7 @@ function startStudio() {
   let field = 0, material = 0, emitter = 0;
   let constraints = V.normalizeConstraints(recipe), pinned = [], variants = [];
   const history = [], future = [];
-  let generation = 0, playing = false, exportController = null, activeJob = 'idle';
+  let generation = 0, importRequest = 0, playing = false, exportController = null, activeJob = 'idle';
   let drag = null, cursor = [Math.floor(recipe.width / 2), Math.floor(recipe.height / 2)];
   let imageData = null, lastPixels = null, diagnostic = null, diagnosticTick = -1;
   let lastDraw = -Infinity, lastReceipt = null;
@@ -1491,21 +1519,25 @@ function startStudio() {
     const scale = recipe.width / Math.max(1, canvas.getBoundingClientRect().width);
     context.lineWidth = Math.max(1, scale);
     const view = $('diagnostic-view').value;
+    const caption = $('diagnostic-caption');
+    caption.hidden = view === 'artwork';
+    caption.textContent = view === 'density'
+      ? `Occupied-pixel density · tick ${diagnosticTick} · 8 × 8 spatial bins; warmer cells contain more occupied pixels.`
+      : view === 'regions'
+        ? `Density regions · ${(constraints.zones ?? []).map(zone => `${zone.name} [${zone.rect.join(', ')}] · target ${zone.occupancy.join('–')} ‰`).join('; ') || 'Add a named density region in the development controls.'}`
+        : '';
     if (view === 'density' && diagnostic) {
       for (let i = 0; i < 64; i++) {
         const strength = diagnostic[i] / 1000;
         context.fillStyle = `rgba(237,180,120,${0.07 + strength * 0.55})`;
         context.fillRect((i % 8) * recipe.width / 8, Math.floor(i / 8) * recipe.height / 8, recipe.width / 8, recipe.height / 8);
       }
-      context.fillStyle = '#f2dcc0'; context.font = `${Math.max(11, 11 * scale)}px system-ui`;
-      context.fillText(`Occupied-pixel density · tick ${diagnosticTick}`, 12 * scale, 20 * scale);
     }
     if (view === 'regions') {
       const zones = constraints.zones ?? [];
       for (const zone of zones) {
         const [l, t, r, b] = zone.rect; context.fillStyle = 'rgba(142,215,194,.10)'; context.fillRect(l, t, r - l, b - t);
         context.strokeStyle = '#8ed7c2'; context.strokeRect(l, t, r - l, b - t);
-        context.fillStyle = '#dcead9'; context.font = `${Math.max(11, 11 * scale)}px system-ui`; context.fillText(zone.name, l + 5 * scale, t + 16 * scale);
       }
     }
     if (!$('show-overlay').checked) return;
@@ -1639,12 +1671,16 @@ function startStudio() {
     const target = options.tick ?? ($('edit-behavior').value === 'current' ? Math.min(runner.tick, next.ticks) : 0);
     if (!Number.isSafeInteger(target) || target < 0 || target > next.ticks) throw new RangeError('Requested authoring view tick is invalid');
     const nextRunner = E.create(next), nextRaster = X.createRaster(next);
+    const nextPinned = options.pinned ? options.pinned.map(E.normalize) : pinned;
     const resume = options.resume ?? playing;
     if (options.record !== false) remember();
-    cancel(); recipe = next; constraints = nextConstraints;
-    field = Math.min(field, recipe.fields.length - 1); material = Math.min(material, recipe.materials.length - 1); emitter = Math.min(emitter, recipe.emitters.length - 1);
+    cancel(); recipe = next; constraints = nextConstraints; pinned = nextPinned; drag = null;
+    field = Math.min(options.selection?.field ?? field, recipe.fields.length - 1); material = Math.min(options.selection?.material ?? material, recipe.materials.length - 1); emitter = Math.min(options.selection?.emitter ?? emitter, recipe.emitters.length - 1);
+    if (options.clearVariants) { variants = []; $('family').replaceChildren(); }
+    if (options.resetExport) fullCrop();
     cursor = [Math.min(cursor[0], recipe.width - 1), Math.min(cursor[1], recipe.height - 1)];
     resetRunner(nextRunner, nextRaster); sync(); if (!draw(true)) return;
+    if (options.resetExport) matchingOutput('width');
     if (!target) status(`${message} · tick 0.`);
     else {
       status(`${message} · replaying the edited recipe to exact tick ${target}…`);
@@ -1742,6 +1778,7 @@ function startStudio() {
     const set = (key, value) => edit(`Environment ${key}`, next => { next.environment[key] = value; });
     enumInput(box, 'cellSize', 'Spatial cell size', [4, 8, 16, 32], environment.cellSize, value => set('cellSize', Number(value)));
     for (const [key, label, min, max] of [['decay', 'Memory decay', 0, 256], ['diffusion', 'Memory diffusion', 0, 256], ['regeneration', 'Resource regeneration', 0, 256], ['nutrient', 'Initial nutrient', 0, 4095], ['erosion', 'Background erosion', 0, 256], ['windX', 'Environmental wind X', -256, 256], ['windY', 'Environmental wind Y', -256, 256]]) numeric(box, key, label, environment[key], min, max, value => set(key, value));
+    numeric(box, 'capacity', 'Active agent capacity', recipe.capacity, 1, E.limits.agents, value => edit('Explicit active agent capacity', next => { next.capacity = value; }), 'Capacity changes which births are accepted and creates a new recipe identity. Tick-work and journal budgets still apply.');
     numeric(box, 'segmentCapacity', 'Journal capacity', recipe.segmentCapacity, Math.max(16, recipe.capacity * 2), E.limits.segments, value => edit('Explicit journal capacity', next => { next.segmentCapacity = value; }), 'Journal exhaustion refuses an entire tick; increasing this budget changes recipe identity.');
     const palette = $('palette-editor'); palette.replaceChildren();
     const colors = [{label: 'Background', value: recipe.background, index: -1}, ...recipe.palette.map((color, i) => ({label: `Colour ${i}`, value: color, index: i}))];
@@ -1788,15 +1825,12 @@ function startStudio() {
 
   // Core authoring controls.
   select($('original'), catalog.map((r, i) => ({value: i, label: `${String(i + 1).padStart(2, '0')} · ${r.title}`})), 0);
-  click('load-original', async () => {
-    const source = catalog[integer('original', 0, catalog.length - 1)]; variants = []; $('family').replaceChildren();
-    await adopt(source, 'Loaded authored original', {tick: 0, constraints: {}, resume: false}); fullCrop(); matchingOutput('width');
-  });
+  click('load-original', () => adopt(catalog[integer('original', 0, catalog.length - 1)], 'Loaded authored original', {tick: 0, constraints: {}, resume: false, clearVariants: true, resetExport: true}));
   change('title', () => edit('Composition title', next => { next.title = $('title').value; }));
   change('seed', () => edit('Explicit root seed', next => { next.seed = integer('seed', 0, 0xffffffff); }));
-  click('new-composition', async () => {
+  click('new-composition', () => {
     const next = E.defaultRecipe({title: 'Untitled composition', seed: integer('seed', 0, 0xffffffff), width: integer('new-width', 64, E.limits.width), height: integer('new-height', 64, E.limits.height), ticks: integer('new-ticks', 1, E.limits.ticks), capacity: integer('new-capacity', 1, E.limits.agents)});
-    variants = []; $('family').replaceChildren(); await adopt(next, 'Created new finite plate', {tick: 0, constraints: {}, resume: false}); fullCrop(); matchingOutput('width');
+    return adopt(next, 'Created new finite plate', {tick: 0, constraints: {}, resume: false, clearVariants: true, resetExport: true});
   });
   click('undo', async () => { if (!history.length) return; const prior = history.pop(); future.push(capture()); await adopt(prior.recipe, 'Undo', {tick: prior.tick, constraints: prior.constraints, record: false, resume: false}); });
   click('redo', async () => { if (!future.length) return; const next = future.pop(); history.push(capture()); await adopt(next.recipe, 'Redo', {tick: next.tick, constraints: next.constraints, record: false, resume: false}); });
@@ -1815,7 +1849,7 @@ function startStudio() {
     field = destination; await adopt(next, 'Reordered field evaluation', {constraints: movedConstraints});
   }
   click('field-up', () => moveField(-1)); click('field-down', () => moveField(1));
-  click('add-field', async () => { const index = recipe.fields.length; await edit('Add hierarchical field', next => { next.fields.push({...clone(next.fields[field]), parent: field, paint: []}); }); field = index; sync(); drawGuides(); });
+  click('add-field', () => { const index = recipe.fields.length; return edit('Add hierarchical field', next => { next.fields.push({...clone(next.fields[field]), parent: field, paint: []}); }, {selection: {field: index}}); });
   click('remove-field', () => {
     const index = field, next = A.removeField(recipe, index), nextConstraints = readConstraints();
     nextConstraints.lockedFields = nextConstraints.lockedFields.filter(i => i !== index).map(i => i > index ? i - 1 : i);
@@ -1823,13 +1857,13 @@ function startStudio() {
   });
   click('clear-paint', () => edit('Clear field brush edits', next => { next.fields[field].paint = []; }));
   click('pop-paint', () => edit('Remove last field brush dab', next => { next.fields[field].paint.pop(); }));
-  click('add-material', async () => { const index = recipe.materials.length; await edit('Duplicate material', next => { next.materials.push(clone(next.materials[material])); }); material = index; sync(); });
+  click('add-material', () => { const index = recipe.materials.length; return edit('Duplicate material', next => { next.materials.push(clone(next.materials[material])); }, {selection: {material: index}}); });
   click('remove-material', () => {
     const index = material, next = A.removeMaterial(recipe, index), nextConstraints = readConstraints();
     nextConstraints.lockedMaterials = nextConstraints.lockedMaterials.filter(i => i !== index).map(i => i > index ? i - 1 : i);
     return adopt(next, 'Removed unused material and remapped references', {constraints: nextConstraints});
   });
-  click('add-emitter', async () => { const index = recipe.emitters.length; await edit('Add emitter', next => { next.emitters.push({...clone(next.emitters[emitter]), x: cursor[0], y: cursor[1]}); }); emitter = index; sync(); drawGuides(); });
+  click('add-emitter', () => { const index = recipe.emitters.length; return edit('Add emitter', next => { next.emitters.push({...clone(next.emitters[emitter]), x: cursor[0], y: cursor[1]}); }, {selection: {emitter: index}}); });
   click('remove-emitter', () => {
     const index = emitter, next = A.removeEmitter(recipe, index), nextConstraints = readConstraints();
     nextConstraints.lockedEmitters = nextConstraints.lockedEmitters.filter(i => i !== index).map(i => i > index ? i - 1 : i);
@@ -1981,15 +2015,16 @@ function startStudio() {
   click('save-receipt', () => { cancel(); if (!draw(true)) return; saveJSON('fieldweaver-intelligence.receipt.json', lastReceipt); status(`Saved exact receipt at tick ${runner.tick}.`); });
   on('open', 'change', async () => {
     const file = $('open').files[0]; if (!file) return;
+    const request = ++importRequest, startedAt = generation;
     try {
       if (file.size > A.workspaceLimits.bytes) throw new RangeError('Input file exceeds the 8 MiB workspace budget');
-      const restored = A.parseWorkspace(await file.text());
-      // Parse, normalize and allocate before committing the imported state.
-      E.create(restored.recipe);
-      pinned = restored.pinned; variants = []; $('family').replaceChildren();
-      await adopt(restored.recipe, 'Imported exact workspace', {tick: restored.tick, constraints: restored.constraints, resume: false}); fullCrop(); matchingOutput('width');
+      const text = await file.text();
+      if (request !== importRequest) return;
+      if (generation !== startedAt) { status('Import cancelled because the composition changed while the file was being read. Reopen the file to apply it.'); return; }
+      const restored = A.parseWorkspace(text);
+      await adopt(restored.recipe, 'Imported exact workspace', {tick: restored.tick, constraints: restored.constraints, pinned: restored.pinned, resume: false, clearVariants: true, resetExport: true});
     } catch (error) { status(`Import refused; current work unchanged: ${error.message}`, true); }
-    finally { $('open').value = ''; }
+    finally { if (request === importRequest) $('open').value = ''; }
   });
   click('export-full', () => { fullCrop(); matchingOutput('width'); });
   click('export-native', () => { $('export-width').value = $('crop-width').value; $('export-height').value = $('crop-height').value; matchingOutput('width'); });
@@ -2036,11 +2071,11 @@ return {"startStudio": startStudio};
   </div>
   <main>
     <aside class="inspector" aria-label="Composition authoring">
-      <section class="panel composition-controls"><h2>Composition</h2><label>Title<input id="title" maxlength="100"></label><div class="two-col"><label>Explicit seed<input id="seed" type="number" min="0" max="4294967295" step="1"></label><label>After editing<select id="edit-behavior"><option value="current">Replay to current tick</option><option value="reset">Reset to tick zero</option></select></label></div><div class="button-row"><button id="undo">Undo</button><button id="redo">Redo</button><button id="reset">Reset</button></div>
+      <section class="panel composition-controls"><h2>Composition</h2><label>Title<input id="title" maxlength="120"></label><div class="two-col"><label>Explicit seed<input id="seed" type="number" min="0" max="4294967295" step="1"></label><label>After editing<select id="edit-behavior"><option value="current">Replay to current tick</option><option value="reset">Reset to tick zero</option></select></label></div><div class="button-row"><button id="undo">Undo</button><button id="redo">Redo</button><button id="reset">Reset</button></div>
         <details><summary>New plate and capacity</summary><div class="two-col"><label>World width<input id="new-width" type="number" min="64" value="640"></label><label>World height<input id="new-height" type="number" min="64" value="480"></label><label>Duration / ticks<input id="new-ticks" type="number" min="1" value="360"></label><label>Active agent capacity<input id="new-capacity" type="number" min="1" value="2048"></label></div><button id="new-composition">Create new composition</button><p class="hint">A new plate starts a new recipe. Capacity affects the result and is saved with it.</p></details>
       </section>
       <section class="panel"><h2>Environment and materials</h2><div class="inspector-tabs" role="tablist" aria-label="Authoring panels"><button role="tab" id="tab-fields" aria-controls="panel-fields" aria-selected="true">Fields</button><button role="tab" id="tab-materials" aria-controls="panel-materials" aria-selected="false" tabindex="-1">Materials</button><button role="tab" id="tab-emitters" aria-controls="panel-emitters" aria-selected="false" tabindex="-1">Emitters</button><button role="tab" id="tab-memory" aria-controls="panel-memory" aria-selected="false" tabindex="-1">Memory</button></div>
-        <div role="tabpanel" id="panel-fields" aria-labelledby="tab-fields"><label>Field layer<select id="field-select"></select></label><div class="button-row"><button id="field-up" title="Move field earlier in evaluation order">Earlier</button><button id="field-down" title="Move field later in evaluation order">Later</button><button id="add-field">Add</button><button id="remove-field">Remove</button></div><p class="hint">Ordered fields interact. A child is confined by its parent's support.</p><div id="field-editor" class="editor-grid"></div><div class="button-row"><button id="clear-paint">Clear brush edits</button><button id="pop-paint">Remove last brush stroke</button></div><p id="paint-summary" class="hint"></p></div>
+        <div role="tabpanel" id="panel-fields" aria-labelledby="tab-fields"><label>Field layer<select id="field-select"></select></label><div class="button-row"><button id="field-up" title="Move field earlier in evaluation order">Earlier</button><button id="field-down" title="Move field later in evaluation order">Later</button><button id="add-field">Add</button><button id="remove-field">Remove</button></div><p class="hint">Ordered fields interact. A child is confined by its parent's support.</p><div id="field-editor" class="editor-grid"></div><div class="button-row"><button id="clear-paint">Clear brush edits</button><button id="pop-paint">Remove last brush dab</button></div><p id="paint-summary" class="hint"></p></div>
         <div role="tabpanel" id="panel-materials" aria-labelledby="tab-materials" hidden><label>Material / population<select id="material-select"></select></label><div class="button-row"><button id="add-material">Duplicate</button><button id="remove-material">Remove unused</button></div><div id="material-editor" class="editor-grid"></div></div>
         <div role="tabpanel" id="panel-emitters" aria-labelledby="tab-emitters" hidden><label>Emitter<select id="emitter-select"></select></label><div class="button-row"><button id="add-emitter">Add</button><button id="remove-emitter">Remove</button></div><div id="emitter-editor" class="editor-grid"></div></div>
         <div role="tabpanel" id="panel-memory" aria-labelledby="tab-memory" hidden><p class="hint">Persistent environmental channels steer later growth. These values are canonical recipe inputs.</p><div id="environment-editor" class="editor-grid"></div><h3>Palette</h3><div id="palette-editor" class="editor-grid"></div><button id="add-color">Add colour</button></div>
@@ -2050,8 +2085,9 @@ return {"startStudio": startStudio};
     <article class="workbench" aria-label="Artboard and development">
       <section class="stage-panel panel">
         <div class="worktop"><div><p class="eyebrow" id="art-family">EXPERIMENTAL COMPOSITION</p><h2 id="art-title">Loading composition…</h2><p id="art-intent" class="hint"></p></div><label class="overlay-toggle"><input id="show-overlay" type="checkbox" checked>Authoring guides</label></div>
-        <div class="tool-strip"><label>Canvas tool<select id="canvas-tool"><option value="inspect">Inspect / cursor</option><option value="field">Place field</option><option value="emitter">Place emitter</option><option value="paint">Paint field mask</option><option value="erase">Erase field mask</option><option value="mask">Drag field support</option><option value="region">Drag evolution region</option></select></label><label>Brush radius<input id="brush-radius" type="number" min="1" max="256" value="18"></label><label>Brush weight<input id="brush-value" type="number" min="1" max="256" value="256"></label><label>Diagnostic view<select id="diagnostic-view"><option value="artwork">Artwork</option><option value="density">Density map</option><option value="regions">Region balance</option></select></label></div>
+        <div class="tool-strip"><label>Canvas tool<select id="canvas-tool"><option value="inspect">Inspect / cursor</option><option value="field">Place field</option><option value="emitter">Place emitter</option><option value="paint">Paint field mask</option><option value="erase">Erase field mask</option><option value="mask">Drag field support</option><option value="region">Drag evolution region</option></select></label><label>Brush radius<input id="brush-radius" type="number" min="1" max="512" value="18"></label><label>Brush weight<input id="brush-value" type="number" min="1" max="256" value="256"></label><label>Diagnostic view<select id="diagnostic-view"><option value="artwork">Artwork</option><option value="density">Density map</option><option value="regions">Region balance</option></select></label></div>
         <div class="stage" id="stage"><div id="plate-wrap"><canvas id="plate" aria-label="Exact experimental CPU artwork preview"></canvas><canvas id="overlay" tabindex="0" aria-label="Authoring canvas. Arrow keys move the cursor; Enter applies the selected tool. Shift moves ten pixels. Escape cancels a stroke."></canvas></div></div>
+        <p id="diagnostic-caption" class="diagnostic-caption" hidden></p>
         <div class="transport"><button id="play" class="primary">Play</button><button id="pause">Pause</button><button id="step">One tick</button><label>Exact tick<input id="seek" type="number" min="0" step="1" value="0"></label><button id="seek-go">Seek</button><label>Ticks / frame ceiling<input id="rate" type="number" min="1" max="64" value="8"></label><button id="cancel-work">Cancel work</button></div>
         <progress id="progress" value="0" max="360" aria-label="Simulation progress"></progress><p id="status" role="status" aria-live="polite">Starting instrument…</p><p class="preview-caption">Exact experimental CPU raster · CSS display scaling only · guides and diagnostic overlays never enter exports</p>
         <details id="diagnostics-panel" open><summary>Capacity and performance</summary><div id="metrics" class="metrics"></div><pre id="diagnostics"></pre></details>

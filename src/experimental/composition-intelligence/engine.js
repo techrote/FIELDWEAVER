@@ -1,4 +1,4 @@
-import { renderJournal, createRaster } from './render.js';
+import { createRaster } from './render.js';
 
 /** A separate, explicitly versioned finite-plate model. No legacy recipe is reinterpreted. */
 export const VERSION = 'fw-composition-intelligence-v3';
@@ -147,16 +147,19 @@ class Journal {
     c.style[g] = color[0]; c.style[g + 1] = color[1]; c.style[g + 2] = color[2]; c.style[g + 3] = alpha; c.style[g + 4] = erase ? 1 : 0;
     this.digest.word(x0).word(y0).word(x1).word(y1).word(width).byte(color[0]).byte(color[1]).byte(color[2]).byte(alpha).byte(erase ? 1 : 0); this.length++;
   }
-  *iterate(start = 0) {
-    int(start, 0, this.length, 'segment start');
-    for (let n = start; n < this.length; n++) { const c = this.chunks[div(n, CHUNK)], i = (n % CHUNK) * 5; yield { x0: c.geometry[i], y0: c.geometry[i + 1], x1: c.geometry[i + 2], y1: c.geometry[i + 3], width: c.geometry[i + 4], color: [c.style[i], c.style[i + 1], c.style[i + 2]], alpha: c.style[i + 3], mode: c.style[i + 4] ? 'erase' : 'over' }; }
+  *iterate(start = 0, end = this.length) {
+    int(start, 0, end, 'segment start'); int(end, start, this.length, 'segment end');
+    for (let n = start; n < end; n++) { const c = this.chunks[div(n, CHUNK)], i = (n % CHUNK) * 5; yield { x0: c.geometry[i], y0: c.geometry[i + 1], x1: c.geometry[i + 2], y1: c.geometry[i + 3], width: c.geometry[i + 4], color: [c.style[i], c.style[i + 1], c.style[i + 2]], alpha: c.style[i + 3], mode: c.style[i + 4] ? 'erase' : 'over' }; }
   }
   get bytes() { return this.chunks.length * CHUNK * 25; }
 }
 
 function paintedMask(field, gridWidth, gridHeight, cellSize) {
   if (!field.paint.length) return null;
-  const base = field.paint.some(p => p.value > 0) ? 0 : 256, values = new Map();
+  // Sparse 8x8 blocks reduce Map entries and retain exact cell-centre semantics.
+  const base = field.paint.some(p => p.value > 0) ? 0 : 256;
+  const columns = Math.ceil(gridWidth / 8), tiles = new Map(); let count = 0;
+  const sample = (gx, gy) => tiles.get((gy >>> 3) * columns + (gx >>> 3))?.values[(gy & 7) * 8 + (gx & 7)] ?? base;
   for (const p of field.paint) {
     const minX = clamp(div(p.x - p.radius, cellSize), 0, gridWidth - 1), maxX = clamp(div(p.x + p.radius, cellSize), 0, gridWidth - 1);
     const minY = clamp(div(p.y - p.radius, cellSize), 0, gridHeight - 1), maxY = clamp(div(p.y + p.radius, cellSize), 0, gridHeight - 1);
@@ -164,12 +167,19 @@ function paintedMask(field, gridWidth, gridHeight, cellSize) {
     for (let gy = minY; gy <= maxY; gy++) for (let gx = minX; gx <= maxX; gx++) {
       const dx = gx * cellSize * 2 + cellSize - p.x * 2, dy = gy * cellSize * 2 + cellSize - p.y * 2, d = dx * dx + dy * dy;
       if (d > rr) continue;
-      const index = gy * gridWidth + gx, weight = div(p.value * (rr - d), rr);
-      const next = clamp((values.get(index) ?? base) + weight, 0, 256);
-      if (next === base) values.delete(index); else values.set(index, next);
+      const key = (gy >>> 3) * columns + (gx >>> 3), index = (gy & 7) * 8 + (gx & 7);
+      let tile = tiles.get(key);
+      const previous = tile ? tile.values[index] : base;
+      const next = clamp(previous + div(p.value * (rr - d), rr), 0, 256);
+      if (next === previous) continue;
+      if (!tile) { tile = { values: new Uint16Array(64), count: 0 }; if (base) tile.values.fill(base); tiles.set(key, tile); }
+      if (previous === base) { count++; tile.count++; }
+      if (next === base) { count--; tile.count--; }
+      tile.values[index] = next;
+      if (!tile.count) tiles.delete(key);
     }
   }
-  return { base, values };
+  return { base, tiles, count, sample, bytes: tiles.size * 128, storageEstimate: tiles.size * 192 };
 }
 
 const AGENT_KEYS = ['x', 'y', 'vx', 'vy', 'age', 'material', 'population', 'energy', 'generation', 'transitions', 'id', 'root'];
@@ -184,10 +194,13 @@ class Simulation {
     this.branchQueue = new Int32Array(recipe.capacity * 8);
     this.gw = Math.ceil(recipe.width / recipe.environment.cellSize); this.gh = Math.ceil(recipe.height / recipe.environment.cellSize); this.cells = this.gw * this.gh;
     this.channels = Array.from({ length: 7 }, () => new Uint16Array(this.cells)); this.channels[1].fill(recipe.environment.nutrient);
+    // Memoization only: untouched channels are uniform, so diffusion/decay is a no-op.
+    this.channelActive = new Uint8Array(7);
     this.scratch = new Uint16Array(this.cells);
     this.anchorX = new Int32Array(this.cells); this.anchorY = new Int32Array(this.cells); this.anchorRoot = new Uint32Array(this.cells); this.anchorId = new Uint32Array(this.cells); this.anchorPopulation = new Uint8Array(this.cells);
     this.painted = recipe.fields.map(f => paintedMask(f, this.gw, this.gh, recipe.environment.cellSize));
     this.weights = new Int32Array(recipe.fields.length); this.orientation = new Uint32Array(8);
+    this.gradientScratch = new Int32Array(2); this.forceScratch = new Int32Array(2); this.responseScratch = new Int32Array(2);
     this.populations = new Uint32Array(4); this.lastRefusal = null;
   }
   cell(x, y) { return div(y, this.r.environment.cellSize) * this.gw + div(x, this.r.environment.cellSize); }
@@ -225,7 +238,7 @@ class Simulation {
     }
   }
   sample(channel, gx, gy) { return channel[clamp(gy, 0, this.gh - 1) * this.gw + clamp(gx, 0, this.gw - 1)]; }
-  gradient(channel, gx, gy, scale = 1) { return [this.sample(channel, gx + scale, gy) - this.sample(channel, gx - scale, gy), this.sample(channel, gx, gy + scale) - this.sample(channel, gx, gy - scale)]; }
+  gradient(channel, gx, gy, scale = 1) { const out = this.gradientScratch; out[0] = this.sample(channel, gx + scale, gy) - this.sample(channel, gx - scale, gy); out[1] = this.sample(channel, gx, gy + scale) - this.sample(channel, gx, gy - scale); return out; }
   fieldForce(x, y, population, gx, gy, index) {
     let fx = 0, fy = 0;
     const r = this.r, weights = this.weights;
@@ -234,7 +247,7 @@ class Simulation {
       let weight = f.weight;
       if (this.tick < f.start || this.tick >= f.end || (f.population >= 0 && f.population !== population) || x < mask[0] || x >= mask[2] || y < mask[1] || y >= mask[3]) weight = 0;
       if (weight && f.maskShape === 'ellipse') { const mw = mask[2] - mask[0], mh = mask[3] - mask[1], dx = x * 2 + 1 - mask[0] - mask[2], dy = y * 2 + 1 - mask[1] - mask[3]; if (dx * dx * mh * mh + dy * dy * mw * mw > mw * mw * mh * mh) weight = 0; }
-      if (weight && this.painted[fi]) { const p = this.painted[fi]; weight = div(weight * (p.values.get(index) ?? p.base), 256); }
+      if (weight && this.painted[fi]) { const p = this.painted[fi]; weight = div(weight * (p.sample(gx, gy)), 256); }
       if (f.parent >= 0) weight = div(weight * weights[f.parent], 256);
       weights[fi] = weight; if (!weight) continue;
       let vx = 0, vy = 0, strength = f.strength;
@@ -252,7 +265,7 @@ class Simulation {
         fx += div((qx - fx) * amount, 256); fy += div((qy - fy) * amount, 256); continue;
       } else {
         const channel = f.type === 'trail' ? this.channels[0] : f.type === 'resource' ? this.channels[1] : f.type === 'ridge' ? this.channels[2] : this.channels[3 + f.channel];
-        const [sx, sy] = this.gradient(channel, gx, gy, f.scale), norm = Math.abs(sx) + Math.abs(sy) + 32;
+        const gradient = this.gradient(channel, gx, gy, f.scale), sx = gradient[0], sy = gradient[1], norm = Math.abs(sx) + Math.abs(sy) + 32;
         vx = div((f.type === 'ridge' ? -sy : sx) * strength, norm); vy = div((f.type === 'ridge' ? sx : sy) * strength, norm);
       }
       if (f.blend === 'mix') { fx += div((vx - fx) * weight, 256); fy += div((vy - fy) * weight, 256); }
@@ -260,13 +273,15 @@ class Simulation {
       else { fx += div(vx * weight, 256); fy += div(vy * weight, 256); }
       fx = clamp(fx, -4096, 4096); fy = clamp(fy, -4096, 4096);
     }
-    return [fx, fy];
+    this.forceScratch[0] = fx; this.forceScratch[1] = fy; return this.forceScratch;
   }
   response(material, population, gx, gy) {
     let fx = this.r.environment.windX, fy = this.r.environment.windY;
-    for (const [coefficient, channel] of [[material.trail, this.channels[0]], [material.nutrient, this.channels[1]], [material.crowd, this.channels[3 + population]]]) {
+    for (let c = 0; c < 3; c++) {
+      const coefficient = c === 0 ? material.trail : c === 1 ? material.nutrient : material.crowd;
       if (!coefficient) continue;
-      const [dx, dy] = this.gradient(channel, gx, gy), norm = Math.abs(dx) + Math.abs(dy) + 32;
+      const channel = this.channels[c < 2 ? c : 3 + population];
+      const gradient = this.gradient(channel, gx, gy), dx = gradient[0], dy = gradient[1], norm = Math.abs(dx) + Math.abs(dy) + 32;
       fx += div(dx * coefficient, norm); fy += div(dy * coefficient, norm);
     }
     if (material.foreign) {
@@ -275,11 +290,11 @@ class Simulation {
       const norm = Math.abs(dx) + Math.abs(dy) + 32; fx += div(dx * material.foreign, norm); fy += div(dy * material.foreign, norm);
     }
     if (material.mode === 'sediment' || material.mode === 'fracture') {
-      const [dx, dy] = this.gradient(this.channels[2], gx, gy), norm = Math.abs(dx) + Math.abs(dy) + 32;
+      const gradient = this.gradient(this.channels[2], gx, gy), dx = gradient[0], dy = gradient[1], norm = Math.abs(dx) + Math.abs(dy) + 32;
       if (material.mode === 'sediment') { fx -= div(dx * 80, norm); fy += 24 - div(dy * 80, norm); }
       else { fx += div(-dy * 160, norm); fy += div(dx * 160, norm); }
     }
-    return [fx, fy];
+    this.responseScratch[0] = fx; this.responseScratch[1] = fy; return this.responseScratch;
   }
   connection(x, y, population, root, radius) {
     if (!radius) return -1;
@@ -303,6 +318,8 @@ class Simulation {
       this.channels[0][index] = Math.max(0, this.channels[0][index] - amount); this.channels[2][index] = Math.max(0, this.channels[2][index] - amount);
       for (let p = 3; p < 7; p++) this.channels[p][index] = Math.max(0, this.channels[p][index] - amount);
     } else {
+      if (material.reinforce) { this.channelActive[0] = 1; this.channelActive[3 + a.population[slot]] = 1; }
+      if (material.deposit) this.channelActive[2] = 1;
       this.channels[0][index] = Math.min(MAX_CHANNEL, this.channels[0][index] + material.reinforce);
       this.channels[2][index] = clamp(this.channels[2][index] + material.deposit - material.erosion, 0, MAX_CHANNEL);
       const pop = 3 + a.population[slot]; this.channels[pop][index] = Math.min(MAX_CHANNEL, this.channels[pop][index] + material.reinforce);
@@ -313,6 +330,9 @@ class Simulation {
   diffuse() {
     const env = this.r.environment, gw = this.gw, gh = this.gh;
     for (let c = 0; c < this.channels.length; c++) {
+      if (!this.channelActive[c]) continue;
+      let nonuniform = 0;
+      const uniform = c === 1 ? env.nutrient : 0;
       const source = this.channels[c], dest = this.scratch, diffusion = c === 2 ? div(env.diffusion, 8) : env.diffusion;
       for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) {
         const i = y * gw + x, v = source[i];
@@ -321,8 +341,9 @@ class Simulation {
         if (c === 1) next += next < env.nutrient ? Math.min(env.regeneration, env.nutrient - next) : 0;
         else next -= c === 2 ? env.erosion : env.decay;
         dest[i] = clamp(next, 0, MAX_CHANNEL);
+        nonuniform |= dest[i] ^ uniform;
       }
-      this.channels[c] = dest; this.scratch = source;
+      this.channels[c] = dest; this.scratch = source; this.channelActive[c] = nonuniform ? 1 : 0;
     }
   }
   step() {
@@ -359,6 +380,7 @@ class Simulation {
         const destination = this.cell(div(x1, Q), div(y1, Q));
         const consumed = Math.min(material.consume, this.channels[1][destination]);
         this.channels[1][destination] -= consumed;
+        if (consumed) this.channelActive[1] = 1;
         a.energy[slot] = clamp(a.energy[slot] + consumed * 8 - material.metabolism, 0, 2048);
         // Query and capture the previous trail before this tip replaces its cell's
         // anchor. Same-cell contacts are valid; the root check prevents self joins.
@@ -400,9 +422,10 @@ class Simulation {
   }
   pixels() { if (!this.raster) this.raster = createRaster(this.recipe); this.raster.append(this.journal.iterate(this.raster.count)); return this.raster.pixels(); }
   diagnostics() {
-    const paintCells = this.painted.reduce((s, p) => s + (p ? p.values.size : 0), 0);
-    const allocatedBytes = AGENT_KEYS.length * this.r.capacity * 4 + this.order.byteLength + this.nextOrder.byteLength + this.branchQueue.byteLength + this.channels.reduce((s, c) => s + c.byteLength, 0) + this.scratch.byteLength + this.cells * 17 + this.journal.bytes + (this.raster?.bytes ?? 0);
-    return { tick: this.tick, active: this.activeCount, populations: Array.from(this.populations), births: this.births, refusedBirths: this.refusedBirths, boundaryBirths: this.boundaryBirths, branches: this.branches, reconnections: this.reconnections, retired: this.retired, starved: this.starved, transitions: this.transitions, agentSteps: this.agentSteps, segments: this.journal.length, segmentCapacity: this.r.segmentCapacity, erased: this.erased, peakActive: this.peakActive, environmentCells: this.cells, paintedCells: paintCells, allocatedBytes, paintStorageEstimateBytes: paintCells * 32, refusal: this.lastRefusal };
+    const paintCells = this.painted.reduce((s, p) => s + (p ? p.count : 0), 0);
+    const paintBytes = this.painted.reduce((s, p) => s + (p ? p.bytes : 0), 0), paintStorage = this.painted.reduce((s, p) => s + (p ? p.storageEstimate : 0), 0);
+    const allocatedBytes = AGENT_KEYS.length * this.r.capacity * 4 + this.order.byteLength + this.nextOrder.byteLength + this.branchQueue.byteLength + this.channels.reduce((s, c) => s + c.byteLength, 0) + this.scratch.byteLength + this.channelActive.byteLength + this.cells * 17 + this.weights.byteLength + this.orientation.byteLength + this.gradientScratch.byteLength + this.forceScratch.byteLength + this.responseScratch.byteLength + this.journal.bytes + paintBytes + (this.raster?.bytes ?? 0);
+    return { tick: this.tick, active: this.activeCount, populations: Array.from(this.populations), births: this.births, refusedBirths: this.refusedBirths, boundaryBirths: this.boundaryBirths, branches: this.branches, reconnections: this.reconnections, retired: this.retired, starved: this.starved, transitions: this.transitions, agentSteps: this.agentSteps, segments: this.journal.length, segmentCapacity: this.r.segmentCapacity, erased: this.erased, peakActive: this.peakActive, environmentCells: this.cells, paintedCells: paintCells, allocatedBytes, paintStorageEstimateBytes: paintStorage, refusal: this.lastRefusal };
   }
   stateReceipt() {
     const environmentHash = this.environmentHash();
@@ -429,7 +452,7 @@ export function create(input) {
     runTo(target) { int(target, simulation.tick, recipe.ticks, 'forward target tick'); while (simulation.tick < target) simulation.step(); return runner; },
     seek(target) { int(target, 0, recipe.ticks, 'seek tick'); if (target < simulation.tick) simulation = new Simulation(recipe); return runner.runTo(target); },
     pixels() { return simulation.pixels(); }, receipt() { return simulation.receipt(); }, stateReceipt() { return simulation.stateReceipt(); }, diagnostics() { return simulation.diagnostics(); },
-    iterateSegments(start = 0) { return simulation.journal.iterate(start); }, segments() { return Array.from(simulation.journal.iterate()); },
+    iterateSegments(start = 0) { const journal = simulation.journal; return journal.iterate(start, journal.length); }, segments() { return Array.from(simulation.journal.iterate()); },
     environment() { return { width: simulation.gw, height: simulation.gh, cellSize: recipe.environment.cellSize, trail: simulation.channels[0].slice(), nutrient: simulation.channels[1].slice(), sediment: simulation.channels[2].slice(), populations: simulation.channels.slice(3).map(c => c.slice()) }; }
   };
   return runner;

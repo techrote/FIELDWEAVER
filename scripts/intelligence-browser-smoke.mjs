@@ -7,6 +7,7 @@ import {inflateSync} from 'node:zlib';
 import * as E from '../src/experimental/composition-intelligence/engine.js';
 import * as A from '../src/experimental/composition-intelligence/authoring.js';
 import * as X from '../src/experimental/composition-intelligence/render.js';
+import {originals} from '../src/experimental/composition-intelligence/originals.js';
 
 const browser = process.argv[2], mode = process.argv[3] ?? 'offline';
 if (!['chrome', 'firefox'].includes(browser) || !['offline', 'served'].includes(mode)) throw new Error('Usage: intelligence-browser-smoke.mjs <chrome|firefox> [offline|served]');
@@ -71,7 +72,7 @@ try {
   const property = (section, name, value) => exec("const n=document.querySelector('#'+arguments[0]+' [data-property=\"'+arguments[1]+'\"]');if(!n)throw Error('Property control missing');n.value=String(arguments[2]);n.dispatchEvent(new Event('change',{bubbles:true}));", [section, name, value]);
   snapshot = () => exec("return {ready:document.documentElement.dataset.intelligenceStudio,busy:document.documentElement.dataset.intelligenceBusy,identity:document.querySelector('#identity')?.dataset.recipeHash,status:document.querySelector('#status')?.textContent,error:document.querySelector('#status')?.dataset.error,tick:Number(document.querySelector('#seek')?.value),rgba:document.querySelector('#plate')?.dataset.rgbaHash,state:document.querySelector('#plate')?.dataset.stateHash,receiptTick:Number(document.querySelector('#plate')?.dataset.receiptTick),renderState:document.querySelector('#plate')?.dataset.renderState,candidates:document.querySelectorAll('.variant[data-recipe-hash]').length,selected:document.querySelectorAll('.variant.selected').length,pinned:document.querySelector('#pinned-count')?.textContent,a:document.querySelector('#caption-a')?.textContent,b:document.querySelector('#caption-b')?.textContent,exportStatus:document.querySelector('#export-status')?.textContent};");
   const idle = async () => wait(async () => { const state = await snapshot(); return state.busy === 'idle' ? state : null; });
-  const seek = async tick => { await set('seek', tick); await click('seek-go'); return wait(async () => { const state = await snapshot(); return state.busy === 'idle' && state.tick === tick && state.receiptTick === tick && state.status.includes('exact replay complete') ? state : null; }); };
+  const seek = async (tick, timeout = 30000) => { await set('seek', tick); await click('seek-go'); return wait(async () => { const state = await snapshot(); return state.busy === 'idle' && state.tick === tick && state.receiptTick === tick && state.status.includes('exact replay complete') ? state : null; }, timeout); };
   const keyActions = async (keys, id = 'keyboard') => { await call('POST', '/actions', {actions: [{type: 'key', id, actions: keys.flatMap(value => [{type: 'keyDown', value}, {type: 'keyUp', value}])}]}); await call('DELETE', '/actions'); };
   const keyboardClick = async id => { assert(await exec("const n=document.getElementById(arguments[0]);n.scrollIntoView({block:'center'});n.focus();return document.activeElement===n;", [id])); await keyActions(['\uE007'], 'download'); };
   const completeDownload = async (name, validate) => {
@@ -94,6 +95,13 @@ try {
   await set('title', 'Browser directed structure'); await idle();
   const fresh = await snapshot(); assert.notEqual(fresh.identity, initial.identity);
   await click('step'); const stepped = await idle(); assert.equal(stepped.tick, 1);
+  // A new authoring intent cancels replay without an older Add handler restoring
+  // its now-invalid selection into the replacement recipe.
+  await exec("document.getElementById('add-field').click();document.getElementById('new-composition').click();");
+  await delay(150);
+  const replacement = await idle(); assert.equal(replacement.tick, 0); assert.equal(replacement.error, 'false');
+  assert(await exec("const s=document.getElementById('field-select');return s.value!==''&&Number(s.value)<s.options.length"));
+  await set('title', 'Browser directed structure'); await idle(); await set('field-select', 0);
   const forward = await seek(35); await seek(11); const backwardReplay = await seek(35);
   assert.equal(backwardReplay.rgba, forward.rgba); assert.equal(backwardReplay.state, forward.state);
 
@@ -117,6 +125,8 @@ try {
   await call('POST', '/actions', {actions: [{type: 'pointer', id: 'paint-pointer', parameters: {pointerType: 'mouse'}, actions: [{type: 'pointerMove', duration: 0, origin: overlay, x: -30, y: -15}, {type: 'pointerDown', button: 0}, {type: 'pointerMove', duration: 240, origin: overlay, x: 30, y: 15}, {type: 'pointerUp', button: 0}]}]});
   await call('DELETE', '/actions'); const erased = await idle(); assert.notEqual(erased.identity, painted.identity);
   await click('tab-memory'); await property('environment-editor', 'diffusion', 32); await idle();
+  await property('environment-editor', 'capacity', 256); const expandedCapacity = await idle(); assert.equal(expandedCapacity.error, 'false');
+  assert(await exec("return document.querySelector('#environment-editor [data-property=\"capacity\"]').value==='256'"));
   await click('tab-materials'); await property('material-editor', 'life', 20); await idle(); await property('material-editor', 'nextMaterial', 1); await idle();
   await click('tab-emitters'); await property('emitter-editor', 'shape', 'ring'); await idle(); await property('emitter-editor', 'dx', 12); await idle(); await property('emitter-editor', 'dy', 8); await idle();
   await click('tab-fields');
@@ -143,16 +153,28 @@ try {
   await keyboardClick('save-recipe');
   const recipeFile = await completeDownload('fieldweaver-intelligence.recipe.json', bytes => { try { return E.recipeHash(E.parse(bytes.toString('utf8'))) === final.identity; } catch { return false; } });
   const saved = E.parse(recipeFile.bytes.toString('utf8'));
+  assert.equal(saved.capacity, 256);
   assert(saved.lineage.parents.length >= 2); assert(saved.fields.some(f => f.paint.some(p => p.value > 0))); assert(saved.fields.some(f => f.paint.some(p => p.value < 0)));
   const oracle = E.create(saved).runTo(45).receipt(); assert.equal(oracle.rgbaHash, final.rgba); assert.equal(oracle.stateHash, final.state);
   await keyboardClick('save-workspace');
   const workspaceFile = await completeDownload('fieldweaver-intelligence.workspace.json', bytes => { try { const work = A.parseWorkspace(bytes.toString('utf8')); return work.tick === 45 && E.recipeHash(work.recipe) === final.identity && work.pinned.length === 2; } catch { return false; } });
   const savedWorkspace = A.parseWorkspace(workspaceFile.bytes.toString('utf8')); assert.equal(savedWorkspace.constraints.zones.length, 1);
+  assert.deepEqual(await exec('return window.__intelligenceErrors'), []);
+  // A delayed file read may not overwrite edits made after the import started.
+  // Only the I/O completion is held; real file-picker input and editor controls
+  // still execute their ordinary application handlers.
+  await exec("window.__normalFileText=File.prototype.text;File.prototype.text=function(){const f=this;return new Promise(resolve=>{window.__finishImport=async()=>resolve(await window.__normalFileText.call(f));});};");
+  await upload(workspaceFile.path); await set('seed', 777); const newerEdit = await idle();
+  await exec('window.__finishImport();File.prototype.text=window.__normalFileText;');
+  const cancelledImport = await wait(async () => { const state = await snapshot(); return state.status.includes('Import cancelled') ? state : null; });
+  assert.equal(cancelledImport.identity, newerEdit.identity); assert.notEqual(cancelledImport.identity, final.identity);
 
   // Fresh page reopening, then native file-picker input, exercises persistence
   // without reusing the previous JavaScript model or transient raster cache.
   await call('POST', '/url', {url});
-  await wait(async () => (await snapshot()).ready === 'ready'); await upload(workspaceFile.path);
+  await wait(async () => (await snapshot()).ready === 'ready');
+  await exec("window.__intelligenceErrors=[];window.addEventListener('error',e=>window.__intelligenceErrors.push(e.message));window.addEventListener('unhandledrejection',e=>window.__intelligenceErrors.push(String(e.reason)));");
+  await upload(workspaceFile.path);
   const reopened = await wait(async () => { const state = await snapshot(); return state.busy === 'idle' && state.tick === 45 && state.identity === final.identity && state.status.includes('Imported exact workspace') ? state : null; });
   assert.equal(reopened.rgba, final.rgba); assert.equal(reopened.state, final.state); assert(reopened.pinned.startsWith('2 /'));
   const invalid = resolve(directory, 'incompatible-recipe.json'); await writeFile(invalid, '{"version":"fw-recipe-v1"}\n'); await upload(invalid);
@@ -170,6 +192,8 @@ try {
   const exported = await idle(); assert(exported.exportStatus.startsWith('Exported 320'));
   await click('export-full'); await set('export-width', 321); await click('save-render'); const invalidAspect = await snapshot(); assert(invalidAspect.status.includes('aspect ratio')); assert.equal(invalidAspect.identity, final.identity);
   await click('export-native'); await set('diagnostic-view', 'density'); await set('canvas-tool', 'inspect');
+  const diagnosticCaption = await exec("const n=document.getElementById('diagnostic-caption');return {text:n.textContent,hidden:n.hidden,font:parseFloat(getComputedStyle(n).fontSize),outsideRaster:!document.getElementById('plate-wrap').contains(n)}");
+  assert(diagnosticCaption.text.includes('Occupied-pixel density')); assert(!diagnosticCaption.hidden); assert(diagnosticCaption.font >= 11 && diagnosticCaption.font <= 16); assert(diagnosticCaption.outsideRaster);
   await exec("document.getElementById('stage').scrollIntoView({block:'center'});");
   await writeFile(resolve(directory, 'studio.png'), Buffer.from(await call('GET', '/screenshot'), 'base64'));
   await call('POST', '/window/rect', {width: 420, height: 900, x: 0, y: 0});
@@ -177,9 +201,40 @@ try {
   const narrow = await exec('return {width:innerWidth,scroll:document.documentElement.scrollWidth,body:document.body.scrollWidth}');
   assert(narrow.scroll <= narrow.width + 2, 'No horizontal document overflow in narrow viewport');
   await writeFile(resolve(directory, 'narrow.png'), Buffer.from(await call('GET', '/screenshot'), 'base64'));
+
+  // A substantial authored work runs without reducing its source populations,
+  // duration or image size. Cancellation must stop at an exact recoverable tick.
+  const authoredRecipe = originals()[18];
+  assert.equal(authoredRecipe.title, 'The Ocean Keeps Its Margins');
+  assert.equal(authoredRecipe.width, 640); assert.equal(authoredRecipe.height, 480); assert.equal(authoredRecipe.ticks, 360);
+  await call('POST', '/window/rect', {width: 1440, height: 1200, x: 0, y: 0});
+  await set('original', 18); await click('load-original'); await idle();
+  await set('diagnostic-view', 'artwork');
+  if (await exec("return document.getElementById('show-overlay').checked")) await click('show-overlay');
+  await set('rate', 1); await click('play');
+  await wait(async () => { const state = await snapshot(); return state.busy === 'replay' && state.tick > 0 && state.tick < 360; });
+  await click('cancel-work'); const cancelledAuthored = await idle();
+  assert(cancelledAuthored.status.includes('Cancelled pending work')); assert(cancelledAuthored.tick > 0 && cancelledAuthored.tick < 360);
+  assert.equal(cancelledAuthored.receiptTick, cancelledAuthored.tick);
+  const cancelledOracle = E.create(authoredRecipe).runTo(cancelledAuthored.tick).receipt();
+  assert.equal(cancelledAuthored.rgba, cancelledOracle.rgbaHash); assert.equal(cancelledAuthored.state, cancelledOracle.stateHash);
+  await delay(160); assert.equal((await snapshot()).tick, cancelledAuthored.tick);
+  await set('rate', 64);
+  const authoredStarted = Date.now(), authoredForward = await seek(360, 180000), authoredWallMs = Date.now() - authoredStarted;
+  await seek(120, 180000); const authoredReplayed = await seek(360, 180000);
+  const authoredOracle = E.create(authoredRecipe).runTo(360).receipt();
+  assert.equal(authoredForward.identity, E.recipeHash(authoredRecipe)); assert.equal(authoredReplayed.rgba, authoredForward.rgba); assert.equal(authoredReplayed.state, authoredForward.state);
+  assert.equal(authoredReplayed.rgba, authoredOracle.rgbaHash); assert.equal(authoredReplayed.state, authoredOracle.stateHash);
+  const authoredDisplay = await exec("return {width:document.getElementById('plate').width,height:document.getElementById('plate').height,view:document.getElementById('diagnostic-view').value,guides:document.getElementById('show-overlay').checked,captionHidden:document.getElementById('diagnostic-caption').hidden,diagnostics:document.getElementById('diagnostics').textContent}");
+  assert.equal(authoredDisplay.width, 640); assert.equal(authoredDisplay.height, 480); assert.equal(authoredDisplay.view, 'artwork'); assert(!authoredDisplay.guides); assert(authoredDisplay.captionHidden);
+  await exec("document.querySelector('.stage-panel').scrollIntoView({block:'start'});");
+  await writeFile(resolve(directory, 'authored-artwork.png'), Buffer.from(await call('GET', '/screenshot'), 'base64'));
+  await writeFile(resolve(directory, 'authored-receipt.json'), JSON.stringify(authoredOracle, null, 2));
+  const authored = {title:authoredRecipe.title,sourceRecipe:authoredRecipe,cancelled:cancelledAuthored,forward:authoredForward,replayed:authoredReplayed,display:authoredDisplay,replayWallMs:authoredWallMs};
   const resources = await exec('return performance.getEntriesByType("resource").map(r=>r.name)');
   assert(resources.every(resource => resource.startsWith(mode === 'offline' ? 'file:' : 'http://127.0.0.1:4173/') || resource.startsWith('data:') || resource.startsWith('blob:')));
-  await writeFile(resolve(directory, 'evidence.json'), JSON.stringify({browser, mode, url, capabilities: created.capabilities, initial, fresh, forward, backwardReplay, refusedOrder, reordered, painted, erased, ramped, recorded, comparison, family, diverse, developed, crossed, final, reopened, refused, exported, invalidAspect, narrow, resources, exactRecipe: recipeFile.path, exactWorkspace: workspaceFile.path, exactPNG: pngFile.path, exactProvenance: provenanceFile.path, rgbaHash: expected.hash, pngBytes: pngFile.bytes.length}, null, 2));
+  assert.deepEqual(await exec('return window.__intelligenceErrors'), []);
+  await writeFile(resolve(directory, 'evidence.json'), JSON.stringify({browser, mode, url, capabilities: created.capabilities, initial, fresh, replacement, forward, backwardReplay, refusedOrder, reordered, painted, erased, expandedCapacity, ramped, recorded, comparison, family, diverse, developed, crossed, final, cancelledImport, reopened, refused, exported, invalidAspect, diagnosticCaption, narrow, authored, resources, exactRecipe: recipeFile.path, exactWorkspace: workspaceFile.path, exactPNG: pngFile.path, exactProvenance: provenanceFile.path, rgbaHash: expected.hash, pngBytes: pngFile.bytes.length}, null, 2));
   console.log('Composition intelligence browser qualification PASS', browser, mode);
 } catch (error) {
   if (session && call) {
